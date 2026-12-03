@@ -1,0 +1,34 @@
+---
+title: Writing and outreach
+permalink: /writing/
+description: Research articles in SIAM News, opinion pieces, and features by and about Kachinga Silwimba.
+redirect_from:
+  - /newsletter/
+---
+
+<div class="page-shell">
+  <header class="page-head">
+    <p class="kicker"><span class="signal" aria-hidden="true"></span> Research · Writing</p>
+    <h1>Writing and outreach</h1>
+    <p>Research explained for a broader audience, plus opinion pieces on climate and public health.</p>
+    {% include portfolio-subnav.html %}
+  </header>
+
+  <section class="collection-section" aria-labelledby="siam-title">
+    <h2 id="siam-title">Research articles</h2>
+    <ol class="publication-list">
+      {% for entry in site.data.research.writing %}
+        {% include portfolio-research-entry.html item=entry %}
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="collection-section" aria-labelledby="outreach-title">
+    <h2 id="outreach-title">Opinion and features</h2>
+    <ol class="publication-list">
+      {% for entry in site.data.activities.outreach %}
+        {% include portfolio-research-entry.html item=entry %}
+      {% endfor %}
+    </ol>
+  </section>
+</div>

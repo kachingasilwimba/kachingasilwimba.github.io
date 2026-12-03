@@ -1,0 +1,237 @@
+# Talks, training, public writing, and archived data/software.
+# Rendered by _includes/portfolio-activity-entry.html. Newest entries first.
+
+talks:
+  - title: Understanding Parameter Uncertainty in CLM5 with Machine Learning for Enhanced Hydrological Predictions
+    year: 2025
+    date: February 18, 2025
+    event: Scientific Computing and Data Science (SPUDS) Seminar
+    event_url: https://sites.google.com/boisestate.edu/spuds/home#h.j6w9uj5xhnh
+    location: Boise, ID
+    kind: Seminar
+    points:
+      - Evaluated soil moisture variability across the contiguous U.S. using EOF analysis.
+      - Clustered moisture patterns with EOF–SOM to refine parameter calibration.
+      - Quantified epistemic and aleatoric uncertainty in leaf area index with evidential neural networks.
+      - Extended the evidential framework to predict hydrological variables in ungauged basins.
+
+  - title: Emulating and Evaluating Uncertainty in CLM5 Simulations Using Evidential Deep Neural Networks
+    year: 2024
+    date: December 2024
+    event: American Geophysical Union Annual Meeting
+    event_url: https://www.agu.org/annual-meeting-2024
+    location: Washington, D.C.
+    kind: Conference
+    points:
+      - Showed how evidential neural networks deliver richer uncertainty estimates for CLM5 simulations at a fraction of the computational cost.
+
+  - title: Assessing Soil Hydraulic Parameter Impacts and Performing Uncertainty Quantification in Climate Model Simulations Using Advanced Analytical Techniques
+    year: 2024
+    date: October 22, 2024
+    event: Scientific Computing and Data Science (SPUDS) Seminar
+    event_url: https://sites.google.com/boisestate.edu/spuds/home#h.wst0qqe51wrf
+    location: Boise, ID
+    kind: Seminar
+    points:
+      - Identified dominant modes of soil moisture variability with EOF analysis.
+      - Clustered EOF modes by soil texture and climate using self-organizing maps.
+      - Captured aleatoric and epistemic uncertainty in perturbed-parameter ensembles.
+      - Tested how well the methods transfer to CAMELS basins.
+
+  - title: Emulating and Evaluating Uncertainty Estimates in CLM5 Terrestrial Water Storage Simulations Using Evidential Deep Neural Networks
+    year: 2024
+    date: June 2024
+    event: 29th Annual CESM Workshop
+    event_url: https://www.cesm.ucar.edu/events/351/agenda
+    location: Boulder, CO
+    kind: Workshop
+    points:
+      - Highlighted how locating high-uncertainty regions guides model refinement and decision-making.
+
+  - title: History Matching with Evidential Deep Neural Networks to Improve Terrestrial Water Storage Simulations in the Community Land Model
+    year: 2024
+    date: May 2024
+    event: HydroML 2024 Symposium
+    event_url: https://www.pnnl.gov/events/hydroml-2024-symposium
+    location: Richland, WA
+    kind: Symposium
+    points:
+      - Introduced an evidential history-matching method that improves confidence in terrestrial water storage simulations.
+
+  - title: Combining Empirical Orthogonal Functions and Self-Organizing Maps to Understand Soil Parameter Influence in CLM5
+    year: 2023
+    date: November 2023
+    event: College of Engineering Fall Design Showcase
+    event_url: https://www.boisestate.edu/coen/news-events/annual-design-showcase/
+    location: Boise, ID
+    kind: Poster
+    points:
+      - Related soil properties to moisture dynamics in CLM5 using EOF and SOM analysis.
+
+  - title: Assessing the Effect of Soil Parameter Setups on Soil Moisture in CLM5 over the Continental U.S. Using EOF Analysis
+    year: 2023
+    date: April 2023
+    event: Boise State University Graduate Showcase
+    event_url: https://www.boisestate.edu/graduatecollege/showcase/
+    location: Boise, ID
+    kind: Poster
+    points:
+      - Demonstrated how soil parameter configurations alter moisture patterns, informing model calibration.
+
+  - title: Integrating Empirical Orthogonal Functions into Machine Learning Workflows
+    year: 2023
+    date: April 2023
+    event: Research Computing Days
+    event_url: https://www.boisestate.edu/rcs/research-computing-day/
+    location: Boise, ID
+    kind: Workshop
+    points:
+      - Showcased EOF-based feature extraction for climate data and organized a coding competition for participants.
+
+training:
+  - title: URSSI Summer School in Open Science and Research Software Engineering
+    year: 2024
+    date: Summer 2024
+    event: URSSI Summer School
+    event_url: https://bssw.io/events/urssi-summer-school-in-open-science-and-research-software-engineering-at-uiuc
+    location: Urbana-Champaign, IL
+    kind: Summer school
+    links:
+      - label: Course materials
+        url: https://github.com/si2-urssi
+    points:
+      - Software design, testing, packaging, and peer code review in Python.
+      - Collaborative development with Git and GitHub.
+      - Documentation, licensing, reproducibility, and release practices.
+
+  - title: Learning the Earth with Artificial Intelligence and Physics (LEAP) Momentum Bootcamp
+    year: 2024
+    date: Winter 2024
+    event: LEAP Momentum Bootcamps
+    event_url: https://leap.columbia.edu/education/bootcamp/
+    location: New York, NY
+    kind: Bootcamp
+    links:
+      - label: Course outline
+        url: https://github.com/leap-stc/LEAP-bootcamps
+    points:
+      - Accessing climate data and computing climate statistics and diagnostics.
+      - Machine learning on spatiotemporal climate data.
+      - Interactive visualization and reproducible cloud computing.
+
+  - title: Cyberinfrastructure-Enabled Machine Learning (CIML) Summer Institute
+    year: 2023
+    date: Summer 2023
+    event: San Diego Supercomputer Center
+    event_url: https://www.sdsc.edu/education/training-programs/CIML.html
+    location: San Diego, CA
+    kind: Summer institute
+    links:
+      - label: Course materials
+        url: https://github.com/ciml-org/ciml-summer-institute-2023
+    points:
+      - Machine learning workflows, batch scheduling, and data management on HPC.
+      - GPU computing, containerization, and scalable deep learning, including LLM inference.
+
+  - title: The LeaderShape Institute
+    year: 2023
+    date: Summer 2023
+    event: LeaderShape
+    event_url: https://leadershape.org/
+    location: Cascade, ID
+    kind: Leadership program
+    points:
+      - Leading high-performance teams, ethical decision-making, and managing uncertainty and change.
+
+  - title: Trustworthy AI for Environmental Science
+    year: 2022
+    date: Summer 2022
+    event: TAI4ES Summer School, NSF NCAR
+    event_url: https://www.cisl.ucar.edu/events/tai4es-2022-summer-school
+    location: Boulder, CO
+    kind: Summer school
+    links:
+      - label: Trust-a-thon
+        url: https://github.com/ai2es/tai4es-trustathon-2022
+    points:
+      - Explainable AI, robustness evaluation, and ethics for environmental machine learning.
+
+  - title: Community Terrestrial Systems Model (CTSM) Tutorial
+    year: 2022
+    date: Winter 2022
+    event: NSF NCAR CTSM Tutorial
+    event_url: https://www.cesm.ucar.edu/events/tutorials/ctsm/2022
+    location: Boulder, CO
+    kind: Tutorial
+    links:
+      - label: CTSM repository
+        url: https://github.com/ESCOMP/ctsm
+    points:
+      - Running, modifying, and analyzing CTSM simulations in containerized, reproducible environments.
+
+  - title: Weather Research and Forecasting (WRF) Tutorial
+    year: 2022
+    date: Winter 2022
+    event: NSF NCAR WRF Tutorial
+    event_url: https://www.mmm.ucar.edu/events/tutorials/wrf/2022-winter
+    location: Online
+    kind: Tutorial
+    links:
+      - label: WRF repository
+        url: https://github.com/wrf-model/WRF
+    points:
+      - Compiling WRF and WPS, configuring real and idealized cases, nesting domains, and choosing physics schemes.
+
+outreach:
+  - title: Can Foot-Flush Reduce Cholera Spreading?
+    year: 2024
+    date: December 5, 2024
+    venue: Zambia Daily Mail
+    url: https://www.daily-mail.co.zm/2024/12/05/can-foot-flush-reduce-cholera-spreading/
+    kind: Opinion
+    summary: Proposes a foot-operated toilet valve, drawn from my undergraduate thesis, to reduce hand contact and curb cholera transmission.
+
+  - title: Africa Needs More Investment in Climate Action
+    year: 2024
+    date: December 3, 2024
+    venue: Zambia Daily Mail
+    url: https://www.daily-mail.co.zm/2024/12/03/africa-needs-more-investment-in-climate-action/
+    kind: Opinion
+    summary: Argues that a US$52.7 billion annual adaptation funding gap leaves African nations exposed to drought and power crises, and calls for closer work between researchers and policymakers.
+
+  - title: 'Research Highlight: Efficient Analysis of Large Climate Datasets'
+    year: 2023
+    date: November 29, 2023
+    venue: Boise State Research Computing
+    url: https://www.boisestate.edu/rcs/2023/11/29/research-highlight-efficient-analysis-of-large-climate-datasets/
+    kind: Feature
+    summary: Profiles how I combined model emulation and EOF analysis on HPC to make large CLM5 studies faster and cheaper.
+
+software:
+  - title: Evidential Deep-Learning Emulator for Land Surface Models with Uncertainty Quantification and Seasonal Sensitivity Analysis
+    year: 2025
+    venue: Zenodo
+    url: https://zenodo.org/records/17418678
+    kind: Software
+    summary: Code for the evidential emulator, uncertainty quantification, and seasonal sensitivity analysis published in JAMES (2026).
+
+  - title: Global Total Projected Leaf Area Index Subset from the CLM5 Perturbed-Parameter Ensemble, 1850–2015
+    year: 2025
+    venue: Zenodo
+    url: https://zenodo.org/records/15170936
+    kind: Dataset
+    summary: Leaf area index output from CLM5 perturbed-parameter ensemble members used to train the land-surface emulator.
+
+  - title: Soil Moisture Subset from CLM5 for the Soil Parameter Model Intercomparison Project (SP-MIP) over CONUS, 1980–2010
+    year: 2025
+    venue: Zenodo
+    url: https://zenodo.org/records/15078448
+    kind: Dataset
+    summary: Simulated soil moisture under alternative soil parameterizations, supporting the 2025 Geoscientific Model Development study.
+
+  - title: 'SPMIP-EOF-Analysis: CLM5 SP-MIP EOF Analysis'
+    year: 2025
+    venue: Zenodo
+    url: https://zenodo.org/records/14888812
+    kind: Software
+    summary: Analysis code for the empirical orthogonal function study of soil moisture sensitivity to soil parameters.

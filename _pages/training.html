@@ -1,0 +1,25 @@
+---
+title: Research training
+permalink: /training/
+description: Summer schools, bootcamps, and technical tutorials Kachinga Silwimba has completed in machine learning, HPC, research software, and Earth system modeling.
+redirect_from:
+  - /summerschool/
+---
+
+<div class="page-shell">
+  <header class="page-head">
+    <p class="kicker"><span class="signal" aria-hidden="true"></span> Research · Training</p>
+    <h1>Research training</h1>
+    <p>Summer schools, bootcamps, and tutorials in machine learning on HPC, research software engineering, and Earth system modeling.</p>
+    {% include portfolio-subnav.html %}
+  </header>
+
+  <section class="collection-section" aria-labelledby="training-title">
+    <h2 id="training-title" class="visually-hidden">All training</h2>
+    <ol class="publication-list">
+      {% for entry in site.data.activities.training %}
+        {% include portfolio-activity-entry.html item=entry %}
+      {% endfor %}
+    </ol>
+  </section>
+</div>

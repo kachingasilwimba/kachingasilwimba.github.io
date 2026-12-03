@@ -7,14 +7,15 @@ description: Kachinga Silwimba’s journal articles, preprints, datasets, softwa
 
 <div class="page-shell">
   <header class="page-head">
+    <p class="kicker"><span class="signal" aria-hidden="true"></span> Research · Publications</p>
     <h1>Research and publications</h1>
     <p>My research examines how to make scientific models faster, how to measure their uncertainty, and how to evaluate them against observations.</p>
-    <nav class="page-jump" aria-label="On this page">
+    {% include portfolio-subnav.html %}
+    <nav class="page-jump on-this-page" aria-label="On this page">
       <a href="#journal-articles">Journal articles</a>
       <a href="#other-research">Preprints and academic work</a>
       <a href="#research-writing">Research writing</a>
-      <a href="#archive">More resources</a>
-      <a href="https://scholar.google.com/citations?user=UluXFnQAAAAJ&amp;hl=en">Google Scholar</a>
+      <a href="{{ site.author.scholar }}">Google Scholar ↗</a>
     </nav>
   </header>
 
@@ -51,10 +52,10 @@ description: Kachinga Silwimba’s journal articles, preprints, datasets, softwa
   <section class="collection-section" id="archive" aria-labelledby="archive-title">
     <h2 id="archive-title">More resources</h2>
     <ul class="archive-grid">
-      <li><a href="{{ '/presentations/' | relative_url }}">Talks and presentations<span>Seminars, workshops, and conference presentations</span></a></li>
-      <li><a href="{{ '/zenodo/' | relative_url }}">Data and software<span>Archived code and reproducible research datasets</span></a></li>
-      <li><a href="{{ '/newsletter/' | relative_url }}">Writing and outreach<span>Public-facing articles and research features</span></a></li>
-      <li><a href="{{ '/summerschool/' | relative_url }}">Research training<span>Summer schools and technical workshops</span></a></li>
+      <li><a href="{{ '/talks/' | relative_url }}">Talks and presentations<span>Seminars, workshops, and conference presentations</span></a></li>
+      <li><a href="{{ '/software/' | relative_url }}">Data and software<span>Archived code and reproducible research datasets</span></a></li>
+      <li><a href="{{ '/writing/' | relative_url }}">Writing and outreach<span>SIAM News articles, opinion pieces, and features</span></a></li>
+      <li><a href="{{ '/training/' | relative_url }}">Research training<span>Summer schools and technical workshops</span></a></li>
     </ul>
   </section>
 </div>

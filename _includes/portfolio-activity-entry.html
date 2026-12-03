@@ -1,0 +1,19 @@
+{% assign item = include.item %}
+<li class="publication-item">
+  <span class="publication-year">{{ item.year }}</span>
+  <article>
+    <p class="publication-type">{{ item.kind | escape }}{% if item.date %} · {{ item.date | escape }}{% endif %}{% if item.location %} · {{ item.location | escape }}{% endif %}</p>
+    <h3>{{ item.title | escape }}</h3>
+    {% if item.event %}<p class="publication-authors">{% if item.event_url %}<a href="{{ item.event_url | escape }}">{{ item.event | escape }}</a>{% else %}{{ item.event | escape }}{% endif %}</p>{% endif %}
+    {% if item.points %}
+      <ul class="activity-points">
+        {% for point in item.points %}<li>{{ point | escape }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% if item.links %}
+      <div class="resource-links">
+        {% for link in item.links %}<a href="{{ link.url | escape }}">{{ link.label | escape }}</a>{% endfor %}
+      </div>
+    {% endif %}
+  </article>
+</li>

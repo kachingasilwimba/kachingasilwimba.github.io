@@ -1,0 +1,27 @@
+---
+title: Data and software
+permalink: /software/
+description: Archived code and research datasets by Kachinga Silwimba, published on Zenodo.
+redirect_from:
+  - /zenodo/
+---
+
+<div class="page-shell">
+  <header class="page-head">
+    <p class="kicker"><span class="signal" aria-hidden="true"></span> Research · Data and software</p>
+    <h1>Data and software</h1>
+    <p>Code and datasets archived on Zenodo so others can reproduce and extend the published results.</p>
+    {% include portfolio-subnav.html %}
+  </header>
+
+  <section class="collection-section" aria-labelledby="software-title">
+    <h2 id="software-title" class="visually-hidden">All data and software</h2>
+    <ol class="publication-list">
+      {% for entry in site.data.activities.software %}
+        {% include portfolio-research-entry.html item=entry %}
+      {% endfor %}
+    </ol>
+  </section>
+
+  <p class="page-footnote">More projects on <a href="https://github.com/kachingasilwimba">GitHub</a>.</p>
+</div>

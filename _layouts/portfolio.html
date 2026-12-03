@@ -16,6 +16,8 @@
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:image" content="{{ social_image | absolute_url }}">
   <meta name="twitter:card" content="summary_large_image">
+  {% if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
+  {% if page.sitemap == false %}<meta name="robots" content="noindex">{% endif %}
   <link rel="icon" type="image/png" href="{{ '/assets/portfolio/icon.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/portfolio/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {% if page.url == "/" %}
@@ -46,9 +48,11 @@
   <header class="masthead">
     <div class="shell masthead-inner">
       <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark" aria-hidden="true">KS</span><span>Kachinga Silwimba</span></a>
+      {% assign research_urls = "/publications/,/talks/,/software/,/writing/,/training/" | split: "," %}
       <nav class="nav" aria-label="Main navigation">
         <a href="{{ '/' | relative_url }}#work">Work</a>
-        <a href="{{ '/publications/' | relative_url }}"{% if page.url == '/publications/' %} aria-current="page"{% endif %}>Research</a>
+        <a href="{{ '/publications/' | relative_url }}"{% if research_urls contains page.url %} aria-current="page"{% endif %}>Research</a>
+        <a href="{{ '/terratorch-learning-lab/' | relative_url }}">Lab</a>
         <a href="{{ '/cv/' | relative_url }}"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>Résumé</a>
         <a class="nav-contact" href="{{ '/contact/' | relative_url }}"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a>
       </nav>
@@ -61,11 +65,12 @@
     <div class="shell footer-inner">
       <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark" aria-hidden="true">KS</span><span>Kachinga Silwimba</span></a>
       <nav aria-label="Professional profiles">
-        <a href="https://www.linkedin.com/in/kachinga-silwimba/">LinkedIn</a>
-        <a href="https://github.com/kachingasilwimba">GitHub</a>
-        <a href="https://scholar.google.com/citations?user=UluXFnQAAAAJ&amp;hl=en">Google Scholar</a>
-        <a href="https://orcid.org/0009-0005-9013-1032">ORCID</a>
+        <a href="{{ site.author.linkedin }}">LinkedIn</a>
+        <a href="{{ site.author.github }}">GitHub</a>
+        <a href="{{ site.author.scholar | escape }}">Google Scholar</a>
+        <a href="{{ site.author.orcid }}">ORCID</a>
       </nav>
+      <p class="footer-note">© {{ site.time | date: "%Y" }} Kachinga Silwimba</p>
     </div>
   </footer>
 </body>

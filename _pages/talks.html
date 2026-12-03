@@ -1,7 +1,25 @@
 ---
-layout: archive
-title: "Talks and presentations"
+title: Talks and presentations
 permalink: /talks/
-author_profile: true
+description: Seminars, conference presentations, and workshops by Kachinga Silwimba on machine learning, uncertainty quantification, and land-surface modeling.
+redirect_from:
+  - /presentations/
 ---
 
+<div class="page-shell">
+  <header class="page-head">
+    <p class="kicker"><span class="signal" aria-hidden="true"></span> Research · Talks</p>
+    <h1>Talks and presentations</h1>
+    <p>Seminars, conference talks, and workshops on evidential deep learning, uncertainty quantification, and land-surface modeling.</p>
+    {% include portfolio-subnav.html %}
+  </header>
+
+  <section class="collection-section" aria-labelledby="talks-title">
+    <h2 id="talks-title" class="visually-hidden">All talks</h2>
+    <ol class="publication-list">
+      {% for entry in site.data.activities.talks %}
+        {% include portfolio-activity-entry.html item=entry %}
+      {% endfor %}
+    </ol>
+  </section>
+</div>

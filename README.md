@@ -1,79 +1,33 @@
-# Kachinga Silwimba’s Personal Website
+# kachingasilwimba.com
 
-[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)]()
+Personal site of Kachinga Silwimba: data scientist working on machine learning, geospatial data, and scientific computing. Built with Jekyll and served by GitHub Pages.
 
-Welcome to the source repository for **kachingasilwimba.github.io**, hosted using Jekyll with the Minimal Mistakes theme. This site features my portfolio, publications, teaching, talks, and research highlights.
+## Structure
 
----
+| Path | What it holds |
+| --- | --- |
+| `_pages/` | Pages: home (`about.html`), research, talks, data and software, writing, training, résumé, contact, 404 |
+| `_data/research.yml` | Publications, preprints, and SIAM News articles |
+| `_data/research_gallery.yml` | Research highlights carousel on the homepage |
+| `_data/activities.yml` | Talks, training, outreach, and Zenodo data/software |
+| `_layouts/portfolio.html` | The single site layout (header, nav, footer, meta tags) |
+| `_includes/` | Entry templates, research sub-navigation, gallery |
+| `assets/portfolio/` | Stylesheet, fonts, images, gallery script |
+| `assets/Kachinga_Silwimba_Resume.pdf` | Downloadable résumé |
+| `terratorch-learning-lab/` | Standalone TerraTorch / Prithvi-EO learning lab |
 
-##  Getting Started
+## Updating content
 
-### 1. Clone the repo
+Most updates only need a YAML edit:
 
-```bash
-git clone https://github.com/kachingasilwimba/kachingasilwimba.github.io.git
-cd kachingasilwimba.github.io
-```
+- **New paper:** add an entry at the top of `publications:` in `_data/research.yml`. Use `kind: Journal article` to list it under journal articles; anything else lists under preprints.
+- **New talk, training, article, or dataset:** add an entry at the top of the matching list in `_data/activities.yml`.
 
-### 2. Install dependencies
+## Preview locally
 
-Make sure you have Ruby and Bundler installed. Then:
-
-```bash
+```sh
 bundle install
-```
-
-### 3. Run locally with Jekyll
-
-```bash
 bundle exec jekyll serve
 ```
 
-Then visit `http://localhost:4000` to preview the site locally.
-
----
-
-##  Repository Structure
-
-* `_config.yml` — main Jekyll site configuration
-* `_pages/`, `_posts/`, `_articles/`, `_talks/`, `_teaching/`, etc. — content directories
-* `_layouts/`, `_includes/`, `_sass/` — theme and styling
-* `assets/` and `images/` — media assets used on the site
-* `CHANGELOG.md` — history of changes and updates
-* `LICENSE` — this site's source is published under the MIT License
----
-
-## Features
-
-* **Minimal Mistakes** Jekyll theme with responsive layout
-* SEO-optimized content: portfolio, publications, teaching, talks
-* Multi-page structure: collections for articles, teaching, and talks
-* Site search powered by Jekyll
-* Easy customization via `_config.yml`
-
----
-
-## Customization Tips
-
-* To **update navigation**: edit `_data/navigation.yml`.
-* To **change styles or colors**: customize Sass in `_sass/` or override through `_includes/`.
-* For **new page templates**: edit or copy files in `_layouts/`.
-
----
-
-## Build & Deploy
-
-Site is built automatically on GitHub Pages from the `main` branch.
-To test locally:
-
-```bash
-bundle exec jekyll build  # for production build output
-bundle exec jekyll serve  # for live preview
-```
----
-
-## Resources
-
-* [Minimal Mistakes Documentation](https://mmistakes.github.io/minimal-mistakes/)
-* [Jekyll Official Docs](https://jekyllrb.com/docs/)
-* GitHub Pages Guides
+Then open http://localhost:4000.

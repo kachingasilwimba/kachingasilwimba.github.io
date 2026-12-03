@@ -1,9 +1,0 @@
-main:
-  - title: Work
-    url: /#work
-  - title: Research
-    url: /publications/
-  - title: Résumé
-    url: /cv/
-  - title: Contact
-    url: /contact/

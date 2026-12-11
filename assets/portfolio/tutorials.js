@@ -267,7 +267,7 @@
     for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
     return n;
   };
-  const COLORS = { s1: "#257de0", s2: "#f47230", s3: "#00b894", other: "#a3abb8", grid: "#e4e8ee", axis: "#8a93a3", ink: "#182236", muted: "#525d70" };
+  const COLORS = { s1: "#338ced", s2: "#e76624", s3: "#00a888", other: "#7d8aa6", grid: "#263b63", axis: "#5f739c", ink: "#eef2fb", muted: "#b3bfd6", ring: "#172a4d" };
   const fmt = (v, d = 2) => (v === null || v === undefined ? "–" : Number(v).toFixed(d));
   const pfmt = (p) => (p === null || p === undefined ? "" : p < 0.001 ? "p < 0.001" : `p = ${p.toFixed(p < 0.01 ? 3 : 2)}`);
 
@@ -421,7 +421,7 @@
       const labs = dodge(series.map(([k, label]) => ({ label, y: y(end[k]) + 4 })));
       series.forEach(([k, , c], j) => {
         s.append(svg("path", { d: rows.map((d, jj) => `${jj ? "L" : "M"}${x(d.t)},${y(d[k])}`).join(""), fill: "none", stroke: c, "stroke-width": 2, "stroke-linejoin": "round" }));
-        s.append(svg("circle", { cx: x(r.t), cy: y(r[k]), r: 5, fill: c, stroke: "#fffefa", "stroke-width": 2 }));
+        s.append(svg("circle", { cx: x(r.t), cy: y(r[k]), r: 5, fill: c, stroke: COLORS.ring, "stroke-width": 2 }));
         const t = svg("text", { x: w - m.r + 8, y: labs[j].y, class: "viz-direct" }); t.textContent = labs[j].label; s.append(t);
       });
       const hit = svg("rect", { x: m.l, y: m.t, width: w - m.l - m.r, height: h - m.t - m.b, fill: "transparent", style: "cursor:crosshair" });
@@ -472,7 +472,7 @@
         const band = pts.map((p, j) => `${j ? "L" : "M"}${x(p.fraction)},${y(p.mean + p.sd)}`).join("") + pts.slice().reverse().map((p) => `L${x(p.fraction)},${y(p.mean - p.sd)}`).join("") + "Z";
         s.append(svg("path", { d: band, fill: c, opacity: 0.12 }));
         s.append(svg("path", { d: pts.map((p, j) => `${j ? "L" : "M"}${x(p.fraction)},${y(p.mean)}`).join(""), fill: "none", stroke: c, "stroke-width": 2 }));
-        pts.forEach((p) => s.append(svg("circle", { cx: x(p.fraction), cy: y(p.mean), r: 4.5, fill: c, stroke: "#fffefa", "stroke-width": 2 })));
+        pts.forEach((p) => s.append(svg("circle", { cx: x(p.fraction), cy: y(p.mean), r: 4.5, fill: c, stroke: COLORS.ring, "stroke-width": 2 })));
         if (m.r > 100) {
           const last = pts[pts.length - 1];
           void last; const t = svg("text", { x: w - m.r + 10, y: ends[ai].y, class: "viz-direct" }); t.textContent = label.replace(" (ImageNet)", "").replace(" (from scratch)", ""); s.append(t);
@@ -540,7 +540,7 @@
       s.setAttribute("aria-label", `${st.name}: storm effect of each ${st.unit} against ${xKey}.`);
       s.append(svg("line", { x1: m.l, x2: w - m.r, y1: y(0), y2: y(0), stroke: COLORS.axis, "stroke-width": 1, "stroke-dasharray": "4 3" }));
       ["other", "control", "hit"].forEach((g) => pts.filter((u) => u.group === g).forEach((u) => {
-        const c = svg("circle", { cx: x(u[xKey]), cy: y(u.effect), r: g === "other" ? 5 : 6.5, fill: G[g][1], stroke: "#fffefa", "stroke-width": 2, tabindex: 0, class: "viz-dot" });
+        const c = svg("circle", { cx: x(u[xKey]), cy: y(u.effect), r: g === "other" ? 5 : 6.5, fill: G[g][1], stroke: COLORS.ring, "stroke-width": 2, tabindex: 0, class: "viz-dot" });
         const show = () => tip.show(x(u[xKey]), y(u.effect), `${u.name} (${G[g][0].replace(/^10 /, "").replace(/ units$/, "")})`,
           [[null, "storm effect", fmt(u.effect, 4)], [null, "m/s gust", u.gust === null ? "–" : fmt(u.gust, 1)],
            [null, "customers out", u.outage === null ? "–" : `${Math.round(u.outage * 100)}%`], [null, "clear patches", u.patches.toLocaleString()]]);

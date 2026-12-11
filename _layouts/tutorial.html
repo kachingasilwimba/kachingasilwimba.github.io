@@ -1,0 +1,29 @@
+---
+layout: portfolio
+---
+{% assign track = site.data.tutorials.tracks | where: "id", page.track | first %}
+{% assign items = track.items %}
+{% for it in items %}{% if it.url == page.url %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}
+{% assign prev_i = idx | minus: 1 %}
+{% assign next_i = idx | plus: 1 %}
+<div class="page-shell tutorial-page">
+  <header class="page-head tutorial-head">
+    <p class="kicker"><span class="signal" aria-hidden="true"></span> <a href="{{ '/tutorials/' | relative_url }}#{{ track.id }}">Tutorials · {{ track.title }}</a></p>
+    <p class="tutorial-number">Tutorial {{ page.number }}</p>
+    <h1>{{ page.title }}</h1>
+    <p class="tutorial-links">
+      <a href="{{ page.source }}">View on GitHub</a>
+      <span aria-hidden="true">·</span>
+      <a href="{{ track.repo_tutorials }}">All tutorials in the repository</a>
+    </p>
+  </header>
+
+  <article class="content-prose tutorial-body">
+    {{ content }}
+  </article>
+
+  <nav class="tutorial-pager" aria-label="Tutorial navigation">
+    {% if idx > 0 %}{% assign p = items[prev_i] %}<a class="pager-prev" href="{{ p.url | relative_url }}"><span>Previous</span>{{ p.number }}. {{ p.title }}</a>{% else %}<span></span>{% endif %}
+    {% if next_i < items.size %}{% assign n = items[next_i] %}<a class="pager-next" href="{{ n.url | relative_url }}"><span>Next</span>{{ n.number }}. {{ n.title }}</a>{% else %}<a class="pager-next" href="{{ '/tutorials/' | relative_url }}"><span>Done</span>All tutorials</a>{% endif %}
+  </nav>
+</div>

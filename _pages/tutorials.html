@@ -1,0 +1,33 @@
+---
+title: Tutorials
+permalink: /tutorials/
+description: Step-by-step tutorials on analysing Prithvi-EO-2.0 geospatial foundation models for landslide mapping, crop mapping and hurricane damage, with code and real results.
+---
+
+<div class="page-shell">
+  <header class="page-head">
+    <p class="kicker"><span class="signal" aria-hidden="true"></span> Research · Tutorials</p>
+    <h1>Tutorials</h1>
+    <p>Step-by-step guides to analysing the Prithvi-EO-2.0 geospatial foundation model. Each one asks a single question, explains the method in plain terms, shows the key code and reads the real results.</p>
+    {% include portfolio-subnav.html %}
+  </header>
+
+  {% for track in site.data.tutorials.tracks %}
+  <section class="collection-section tutorial-track" id="{{ track.id }}" aria-labelledby="{{ track.id }}-title">
+    <h2 id="{{ track.id }}-title">{{ track.title }}</h2>
+    <p class="tutorial-track-blurb">{{ track.blurb }} <a href="{{ track.repo_tutorials }}">Code and notebooks on GitHub</a>.</p>
+    <ol class="tutorial-list">
+      {% for it in track.items %}
+      <li class="tutorial-card">
+        <span class="tutorial-card-number">{{ it.number }}</span>
+        <div>
+          <h3><a href="{{ it.url | relative_url }}">{{ it.title }}</a></h3>
+          <p>{% if it.question != "" %}{{ it.question }}{% else %}{{ it.summary }}{% endif %}</p>
+          {% if it.level != "" %}<p class="tutorial-meta">{{ it.level }}{% if it.compute != "" %} · {{ it.compute }}{% endif %}</p>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+</div>

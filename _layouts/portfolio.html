@@ -48,10 +48,10 @@
   <header class="masthead">
     <div class="shell masthead-inner">
       <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark" aria-hidden="true">KS</span><span>Kachinga Silwimba</span></a>
-      {% assign research_urls = "/publications/,/talks/,/software/,/writing/,/training/" | split: "," %}
+      {% assign research_urls = "/publications/,/talks/,/software/,/writing/,/training/,/tutorials/" | split: "," %}
       <nav class="nav" aria-label="Main navigation">
         <a href="{{ '/' | relative_url }}#work">Work</a>
-        <a href="{{ '/publications/' | relative_url }}"{% if research_urls contains page.url %} aria-current="page"{% endif %}>Research</a>
+        <a href="{{ '/publications/' | relative_url }}"{% if research_urls contains page.url or page.layout == 'tutorial' %} aria-current="page"{% endif %}>Research</a>
         <a href="{{ '/terratorch-learning-lab/' | relative_url }}">Lab</a>
         <a href="{{ '/cv/' | relative_url }}"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>Résumé</a>
         <a class="nav-contact" href="{{ '/contact/' | relative_url }}"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a>

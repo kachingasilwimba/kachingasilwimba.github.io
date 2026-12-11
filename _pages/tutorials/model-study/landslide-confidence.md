@@ -5,7 +5,7 @@ permalink: /tutorials/model-study/landslide-confidence/
 description: "A map is more useful when it also says where it is unsure. This tutorial checks whether the model's probabilities mean what they say, and whether \"unsure\" pixels are where the mistakes are."
 track: model-study
 number: 11
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/11_landslide_confidence.md
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/11_landslide_confidence.md
 image: /assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-figures-A8-landslide-confidence-A8-1-landslide-calibration.webp
 ---
 {% raw %}
@@ -14,7 +14,7 @@ image: /assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-fig
 
 | **Question** | Are the 600M-TL landslide probabilities calibrated, and can they flag errors for review? |
 | **Data** | Saved test probabilities (800 tiles, about 13 million pixels) |
-| **Notebook** | [`landslide/additional_600m_tl/A8_landslide_confidence.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/landslide/additional_600m_tl/A8_landslide_confidence.ipynb) |
+| **Notebook** | [`landslide/additional_600m_tl/A8_landslide_confidence.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/landslide/additional_600m_tl/A8_landslide_confidence.ipynb) |
 | **Compute** | CPU, under 1 minute |
 | **Level** | Beginner |
 

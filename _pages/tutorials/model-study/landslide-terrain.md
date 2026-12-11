@@ -5,7 +5,7 @@ permalink: /tutorials/model-study/landslide-terrain/
 description: "The landslide model sees only six optical bands, but the dataset also has slope and elevation. Are the model's false alarms on terrain where landslides are unlikely, and would a simple slope rule remove them?"
 track: model-study
 number: 10
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/10_landslide_terrain.md
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/10_landslide_terrain.md
 image: /assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-figures-A2-errors-by-slope-A2-1-errors-by-terrain.webp
 ---
 {% raw %}
@@ -14,7 +14,7 @@ image: /assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-fig
 
 | **Question** | Where (by slope and elevation) are the false alarms and misses? Does a slope filter help? |
 | **Data** | Saved test probabilities (800 tiles), slope and elevation layers of Landslide4Sense, validation predictions from the same checkpoint |
-| **Notebook** | [`landslide/additional_600m_tl/A2_errors_by_slope.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/landslide/additional_600m_tl/A2_errors_by_slope.ipynb) |
+| **Notebook** | [`landslide/additional_600m_tl/A2_errors_by_slope.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/landslide/additional_600m_tl/A2_errors_by_slope.ipynb) |
 | **Compute** | GPU once (validation predictions, then cached), about 2 minutes |
 | **Level** | Intermediate |
 

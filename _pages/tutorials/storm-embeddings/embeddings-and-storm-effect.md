@@ -5,7 +5,7 @@ permalink: /tutorials/storm-embeddings/embeddings-and-storm-effect/
 description: "Cut every composite into 224 × 224 chips, run the frozen Prithvi encoder on each, and turn the before/after embeddings into a storm effect that removes normal seasonal change."
 track: storm-embeddings
 number: 2
-source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/tutorials/02_embeddings_and_storm_effect.md
+source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/tutorials/02_embeddings_and_storm_effect.md
 image: /assets/portfolio/tutorials/storm-embeddings--figures-ida2021-prithvi-eo-v2-300-tl-fig3-tile-T15RYP.webp
 ---
 {% raw %}
@@ -14,7 +14,7 @@ image: /assets/portfolio/tutorials/storm-embeddings--figures-ida2021-prithvi-eo-
 
 | **Question** | How do we turn four images of a place into one number for "how much more did it change than usual"? |
 | **Data** | The four composites per tile from Tutorial 1; for Ida, 5,376 chips × 4 windows |
-| **Code** | [`scripts/03_embed.py`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/scripts/03_embed.py) |
+| **Code** | [`scripts/03_embed.py`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/scripts/03_embed.py) |
 | **Compute** | 1 GPU, about 7 minutes for Ida with 300M-TL (9 minutes with 600M-TL) |
 | **Level** | Beginner |
 

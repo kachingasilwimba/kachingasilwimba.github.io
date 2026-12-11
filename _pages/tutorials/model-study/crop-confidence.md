@@ -5,7 +5,7 @@ permalink: /tutorials/model-study/crop-confidence/
 description: "For every pixel, the crop model reports how sure it is of the class it picked. If that confidence tracks accuracy, it can tell users which pixels, and which chips, to check."
 track: model-study
 number: 15
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/15_crop_confidence.md
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/15_crop_confidence.md
 image: /assets/portfolio/tutorials/model-study--multicrop-additional-600m-tl-figures-A8-crop-confidence-A8-1-crop-confidence.webp
 ---
 {% raw %}
@@ -14,7 +14,7 @@ image: /assets/portfolio/tutorials/model-study--multicrop-additional-600m-tl-fig
 
 | **Question** | Is the confidence calibrated, and can it flag wrong pixels and bad chips? |
 | **Data** | Saved test predictions and confidences of the 600M-TL crop model (771 chips, about 38 million pixels) |
-| **Notebook** | [`multicrop/additional_600m_tl/A8_crop_confidence.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/multicrop/additional_600m_tl/A8_crop_confidence.ipynb) |
+| **Notebook** | [`multicrop/additional_600m_tl/A8_crop_confidence.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/multicrop/additional_600m_tl/A8_crop_confidence.ipynb) |
 | **Compute** | CPU, under 1 minute |
 | **Level** | Beginner |
 

@@ -5,7 +5,7 @@ permalink: /tutorials/model-study/crop-step-by-step/
 description: "Follow one HLS chip, seen on three dates of the 2022 season, through the fine-tuned Prithvi-EO-2.0-600M-TL crop model: why three dates matter, how dates and location enter, what the encoder describes, and how good the map is."
 track: model-study
 number: 7
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/07_crop_step_by_step.md
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/07_crop_step_by_step.md
 image: /assets/portfolio/tutorials/model-study--multicrop-explained-600m-tl-figures-C1-the-data.webp
 ---
 {% raw %}
@@ -14,7 +14,7 @@ image: /assets/portfolio/tutorials/model-study--multicrop-explained-600m-tl-figu
 
 | **Question** | How does the model turn a season of images into a crop map, and does it really use the season? |
 | **Data** | One test chip chosen by a fixed rule, plus the saved predictions and result tables of the 600M-TL crop run |
-| **Notebook** | [`multicrop/explained_600m_tl/multicrop_600m_tl_step_by_step.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/multicrop/explained_600m_tl/multicrop_600m_tl_step_by_step.ipynb) |
+| **Notebook** | [`multicrop/explained_600m_tl/multicrop_600m_tl_step_by_step.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/multicrop/explained_600m_tl/multicrop_600m_tl_step_by_step.ipynb) |
 | **Compute** | 1 GPU for a few minutes (nothing is trained) |
 | **Level** | Beginner |
 

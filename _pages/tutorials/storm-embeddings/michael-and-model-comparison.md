@@ -5,7 +5,7 @@ permalink: /tutorials/storm-embeddings/michael-and-model-comparison/
 description: "Run the same pipeline on Hurricane Michael in Florida, the first storm outside Louisiana, compare the three storms, and test whether the bigger 600M-TL encoder measures damage any better than 300M-TL."
 track: storm-embeddings
 number: 5
-source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/tutorials/05_michael_and_model_comparison.md
+source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/tutorials/05_michael_and_model_comparison.md
 image: /assets/portfolio/tutorials/storm-embeddings--figures-michael2018-prithvi-eo-v2-300-tl-fig7-patch-level.webp
 ---
 {% raw %}
@@ -14,7 +14,7 @@ image: /assets/portfolio/tutorials/storm-embeddings--figures-michael2018-prithvi
 
 | **Question** | Does the method transfer to a new state and storm type, and does model size matter? |
 | **Data** | Michael 2018 composites (baseline 2021), Florida counties; the same pipeline run with both encoders for every storm |
-| **Notebooks** | [`notebooks/michael2018/prithvi_eo_v2_300_tl/michael2018_storm_embeddings_prithvi_eo_v2_300_tl.ipynb`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/notebooks/michael2018/prithvi_eo_v2_300_tl/michael2018_storm_embeddings_prithvi_eo_v2_300_tl.ipynb), [`notebooks/<storm>/model_comparison/`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/notebooks/michael2018/model_comparison/michael2018_model_comparison.ipynb) |
+| **Notebooks** | [`notebooks/michael2018/prithvi_eo_v2_300_tl/michael2018_storm_embeddings_prithvi_eo_v2_300_tl.ipynb`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/notebooks/michael2018/prithvi_eo_v2_300_tl/michael2018_storm_embeddings_prithvi_eo_v2_300_tl.ipynb), [`notebooks/<storm>/model_comparison/`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/notebooks/michael2018/model_comparison/michael2018_model_comparison.ipynb) |
 | **Compute** | Download, composites and embeddings as in Tutorials 1–2; notebooks on CPU |
 | **Level** | Intermediate |
 

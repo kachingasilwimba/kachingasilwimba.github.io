@@ -5,7 +5,7 @@ permalink: /tutorials/storm-embeddings/embeddings-step-by-step/
 description: "Rebuild the storm signal in the simplest possible way: two single satellite images per year, one tile, one chip at a time, showing every step from pixels to a damage map."
 track: storm-embeddings
 number: 8
-source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/tutorials/08_embeddings_step_by_step.md
+source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/tutorials/08_embeddings_step_by_step.md
 image: /assets/portfolio/tutorials/storm-embeddings--figures-michael2018-explained-e1-fig2-tile-overview.webp
 ---
 {% raw %}
@@ -14,7 +14,7 @@ image: /assets/portfolio/tutorials/storm-embeddings--figures-michael2018-explain
 
 | **Question** | What exactly happens between a satellite image and a "storm effect" number? |
 | **Data** | Hurricane Michael, tile T16RFU (Panama City, Mexico Beach, Tyndall AFB); four single HLS overpasses (Ida is also run) |
-| **Code** | [`scripts/07_scout_scenes.py`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/scripts/07_scout_scenes.py), [`notebooks/michael2018/explained/01_embeddings_step_by_step.ipynb`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/notebooks/michael2018/explained/01_embeddings_step_by_step.ipynb) |
+| **Code** | [`scripts/07_scout_scenes.py`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/scripts/07_scout_scenes.py), [`notebooks/michael2018/explained/01_embeddings_step_by_step.ipynb`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/notebooks/michael2018/explained/01_embeddings_step_by_step.ipynb) |
 | **Compute** | 1 GPU for a few minutes |
 | **Level** | Beginner |
 

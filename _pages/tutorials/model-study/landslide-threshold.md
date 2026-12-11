@@ -5,7 +5,7 @@ permalink: /tutorials/model-study/landslide-threshold/
 description: "A segmentation model outputs a probability for every pixel; a map needs a yes/no. Where you cut decides which landslides you find and how many false alarms you accept."
 track: model-study
 number: 8
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/08_landslide_threshold.md
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/08_landslide_threshold.md
 image: /assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-figures-A4-threshold-and-small-landslides-A4-1-threshold-tradeoff.webp
 ---
 {% raw %}
@@ -14,7 +14,7 @@ image: /assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-fig
 
 | **Question** | How does the threshold trade small-landslide detection against false alarms? |
 | **Data** | Saved test probabilities of the fine-tuned 600M-TL landslide model (800 tiles) |
-| **Notebook** | [`landslide/additional_600m_tl/A4_threshold_and_small_landslides.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/landslide/additional_600m_tl/A4_threshold_and_small_landslides.ipynb) |
+| **Notebook** | [`landslide/additional_600m_tl/A4_threshold_and_small_landslides.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/landslide/additional_600m_tl/A4_threshold_and_small_landslides.ipynb) |
 | **Compute** | CPU, under 1 minute |
 | **Level** | Beginner |
 

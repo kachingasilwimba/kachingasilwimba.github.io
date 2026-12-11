@@ -5,7 +5,7 @@ permalink: /tutorials/model-study/crop-field-edges/
 description: "Many crop-map errors sit on the border between two classes, where a 30 m pixel mixes both and the label itself is uncertain. Separating those from errors inside fields shows what the model really gets wrong."
 track: model-study
 number: 13
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/13_crop_field_edges.md
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/13_crop_field_edges.md
 image: /assets/portfolio/tutorials/model-study--multicrop-additional-600m-tl-figures-A6-field-edges-A6-1-field-edges.webp
 ---
 {% raw %}
@@ -14,7 +14,7 @@ image: /assets/portfolio/tutorials/model-study--multicrop-additional-600m-tl-fig
 
 | **Question** | How many errors are at class boundaries, and how good is the model away from them? |
 | **Data** | Saved test predictions of the four Prithvi crop models (771 chips) |
-| **Notebook** | [`multicrop/additional_600m_tl/A6_field_edges.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/multicrop/additional_600m_tl/A6_field_edges.ipynb) |
+| **Notebook** | [`multicrop/additional_600m_tl/A6_field_edges.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/multicrop/additional_600m_tl/A6_field_edges.ipynb) |
 | **Compute** | CPU, under 1 minute |
 | **Level** | Beginner |
 

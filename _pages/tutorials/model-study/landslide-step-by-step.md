@@ -5,7 +5,7 @@ permalink: /tutorials/model-study/landslide-step-by-step/
 description: "Follow one Sentinel-2 tile through the fine-tuned Prithvi-EO-2.0-600M-TL model: bands in, patches, tokens inside the encoder, probabilities out, and a landslide map. Then see how the model does on all 800 test tiles."
 track: model-study
 number: 6
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/06_landslide_step_by_step.md
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/06_landslide_step_by_step.md
 image: /assets/portfolio/tutorials/model-study--landslide-explained-600m-tl-figures-L1-the-data.webp
 ---
 {% raw %}
@@ -14,7 +14,7 @@ image: /assets/portfolio/tutorials/model-study--landslide-explained-600m-tl-figu
 
 | **Question** | What happens inside the fine-tuned model, and where does it work or fail? |
 | **Data** | One test tile chosen by a fixed rule, plus the saved test predictions of the 600M-TL run |
-| **Notebook** | [`landslide/explained_600m_tl/landslide_600m_tl_step_by_step.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/landslide/explained_600m_tl/landslide_600m_tl_step_by_step.ipynb) |
+| **Notebook** | [`landslide/explained_600m_tl/landslide_600m_tl_step_by_step.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/landslide/explained_600m_tl/landslide_600m_tl_step_by_step.ipynb) |
 | **Compute** | 1 GPU for a few minutes (nothing is trained; the checkpoint from Tutorial 1 is loaded) |
 | **Level** | Beginner |
 

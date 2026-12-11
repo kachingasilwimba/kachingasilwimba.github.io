@@ -5,7 +5,7 @@ permalink: /tutorials/model-study/landslide-small-vs-baselines/
 description: "Prithvi finds few landslides smaller than 0.1 ha. Before blaming its coarse patches, compare it with models that see every pixel, under fair conditions."
 track: model-study
 number: 9
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/09_landslide_small_vs_baselines.md
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/09_landslide_small_vs_baselines.md
 image: /assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-figures-A3-small-landslides-vs-baselines-A3-1-size-recall-as-run.webp
 ---
 {% raw %}
@@ -14,7 +14,7 @@ image: /assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-fig
 
 | **Question** | Do models with full-resolution features (U-Net, ResNet) find more small landslides than Prithvi? |
 | **Data** | Saved results and test probabilities of every landslide run in the study: 4 Prithvi backbones, seed repeats, and the ResNet-50 and U-Net baselines at 100% and 5% of the labels |
-| **Notebook** | [`landslide/additional_600m_tl/A3_small_landslides_vs_baselines.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/landslide/additional_600m_tl/A3_small_landslides_vs_baselines.ipynb) |
+| **Notebook** | [`landslide/additional_600m_tl/A3_small_landslides_vs_baselines.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/landslide/additional_600m_tl/A3_small_landslides_vs_baselines.ipynb) |
 | **Compute** | CPU, about 2 minutes |
 | **Level** | Intermediate |
 

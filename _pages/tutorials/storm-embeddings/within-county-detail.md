@@ -5,7 +5,7 @@ permalink: /tutorials/storm-embeddings/within-county-detail/
 description: "At county level the embedding mostly re-measures the wind. Downscaling county outage predictions needs something else: a signal that varies *inside* counties, where the 2.5 km gust field is nearly flat. This tutorial puts the patch storm effect on the gust grid and tests whether its detail is real."
 track: storm-embeddings
 number: 6
-source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/tutorials/06_within_county_detail.md
+source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/tutorials/06_within_county_detail.md
 image: /assets/portfolio/tutorials/storm-embeddings--figures-ida2021-prithvi-eo-v2-300-tl-fig8-within-county.webp
 ---
 {% raw %}
@@ -15,7 +15,7 @@ image: /assets/portfolio/tutorials/storm-embeddings--figures-ida2021-prithvi-eo-
 
 | **Question** | Does the storm effect vary inside parishes/counties more than noise does, and differently from gust? |
 | **Data** | Good patches from Tutorial 4; hourly URMA 10 m gust on its 2.5 km grid |
-| **Code** | [`scripts/05_within_county.py`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/scripts/05_within_county.py) (run inside each storm notebook as section 10 by `append_within_county.py`) |
+| **Code** | [`scripts/05_within_county.py`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/scripts/05_within_county.py) (run inside each storm notebook as section 10 by `append_within_county.py`) |
 | **Compute** | CPU, minutes per storm |
 | **Level** | Advanced |
 

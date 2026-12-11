@@ -5,7 +5,7 @@ permalink: /tutorials/model-study/baselines-label-efficiency/
 description: "Compare Prithvi-EO-2.0-300M with two standard baselines, an ImageNet ResNet-50 and a U-Net trained from scratch, using all the training labels and only 5%, 10% or 25% of them. 72 training runs in total."
 track: model-study
 number: 5
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/05_baselines_label_efficiency.md
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/05_baselines_label_efficiency.md
 image: /assets/portfolio/tutorials/model-study--multicrop-label-efficiency-figures-figL2-label-efficiency-curves.webp
 ---
 {% raw %}
@@ -14,7 +14,7 @@ image: /assets/portfolio/tutorials/model-study--multicrop-label-efficiency-figur
 
 | **Question** | Is a geospatial foundation model better than ordinary models, especially when labels are scarce? |
 | **Data** | Both tasks; training sets subsampled to 5, 10, 25 and 100%, 3 seeds per point; full validation and test sets |
-| **Notebooks** | [`landslide/label_efficiency/landslide_baselines_and_label_efficiency.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/landslide/label_efficiency/landslide_baselines_and_label_efficiency.ipynb), [`multicrop/label_efficiency/multicrop_baselines_and_label_efficiency.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/multicrop/label_efficiency/multicrop_baselines_and_label_efficiency.ipynb) |
+| **Notebooks** | [`landslide/label_efficiency/landslide_baselines_and_label_efficiency.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/landslide/label_efficiency/landslide_baselines_and_label_efficiency.ipynb), [`multicrop/label_efficiency/multicrop_baselines_and_label_efficiency.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/multicrop/label_efficiency/multicrop_baselines_and_label_efficiency.ipynb) |
 | **Compute** | 72 GPU training runs, packed into 7 Slurm jobs |
 | **Level** | Advanced |
 

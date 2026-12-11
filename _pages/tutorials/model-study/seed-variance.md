@@ -5,7 +5,7 @@ permalink: /tutorials/model-study/seed-variance/
 description: "Training the same model twice with a different random seed gives a slightly different score. A comparison between two models is only convincing if their gap is larger than that run-to-run noise."
 track: model-study
 number: 16
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/16_seed_variance.md
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/16_seed_variance.md
 image: /assets/portfolio/tutorials/model-study--multicrop-model-comparison-seed-variance-figures-A9-1-crop-seed-variance.webp
 ---
 {% raw %}
@@ -14,7 +14,7 @@ image: /assets/portfolio/tutorials/model-study--multicrop-model-comparison-seed-
 
 | **Question** | Is the 600M model's advantage over 300M on crop mapping larger than seed-to-seed variation? |
 | **Data** | 3 training runs each of Prithvi-EO-2.0 300M and 600M (seeds 0, 1, 2), 771 test chips |
-| **Notebooks** | Seed runs: `multicrop/<model>/seed_<N>/multicrop_<model>_seed<N>.ipynb`; summary: [`multicrop/model_comparison/seed_variance/multicrop_seed_variance.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/multicrop/model_comparison/seed_variance/multicrop_seed_variance.ipynb) |
+| **Notebooks** | Seed runs: `multicrop/<model>/seed_<N>/multicrop_<model>_seed<N>.ipynb`; summary: [`multicrop/model_comparison/seed_variance/multicrop_seed_variance.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/multicrop/model_comparison/seed_variance/multicrop_seed_variance.ipynb) |
 | **Compute** | 4 GPU training runs (about 1.2 h for 300M and 2 h for 600M on an A100, run in parallel), then CPU, under 1 minute |
 | **Level** | Advanced |
 

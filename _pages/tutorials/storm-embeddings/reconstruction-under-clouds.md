@@ -5,7 +5,7 @@ permalink: /tutorials/storm-embeddings/reconstruction-under-clouds/
 description: "Prithvi was pre-trained to repaint hidden patches. Here the full masked autoencoder (encoder + decoder) is given cloudy post-storm images, and controlled tests with known answers ask whether what it paints under a cloud shows real storm damage."
 track: storm-embeddings
 number: 9
-source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/tutorials/09_reconstruction_under_clouds.md
+source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/tutorials/09_reconstruction_under_clouds.md
 image: /assets/portfolio/tutorials/storm-embeddings--figures-ida2021-explained-e2-fig1-warmup-clear.webp
 ---
 {% raw %}
@@ -15,7 +15,7 @@ image: /assets/portfolio/tutorials/storm-embeddings--figures-ida2021-explained-e
 
 | **Question** | If clouds hide part of a post-storm image, does Prithvi's reconstruction recover the damage? |
 | **Data** | Single-date HLS chips of all three storms (clear and partly cloudy, before and after landfall) |
-| **Notebooks** | [`notebooks/<storm>/explained/02_reconstruction_before_after.ipynb`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/notebooks/ida2021/explained/02_reconstruction_before_after.ipynb) (Ida, Laura, Michael) |
+| **Notebooks** | [`notebooks/<storm>/explained/02_reconstruction_before_after.ipynb`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/notebooks/ida2021/explained/02_reconstruction_before_after.ipynb) (Ida, Laura, Michael) |
 | **Compute** | 1 GPU, minutes per storm |
 | **Level** | Intermediate |
 

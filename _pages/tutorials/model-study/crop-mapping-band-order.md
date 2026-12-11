@@ -5,7 +5,7 @@ permalink: /tutorials/model-study/crop-mapping-band-order/
 description: "Fine-tune Prithvi-EO-2.0 on three HLS images from one growing season to map 13 crop and land-cover classes. Along the way, find and fix a bug in TerraTorch that scrambles the bands and dates, and measure what it cost."
 track: model-study
 number: 2
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/02_crop_mapping_band_order.md
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/02_crop_mapping_band_order.md
 image: /assets/portfolio/tutorials/model-study--multicrop-prithvi-eo-v2-300-tl-figures-fig3-phenology.webp
 ---
 {% raw %}
@@ -14,7 +14,7 @@ image: /assets/portfolio/tutorials/model-study--multicrop-prithvi-eo-v2-300-tl-f
 
 | **Question** | How well does Prithvi-EO-2.0 map crops from a three-date time series, and does it use the dates? |
 | **Data** | HLS multi-temporal crop classification (contiguous US, 2022): 224 × 224 chips of 30 m pixels, 3 dates × 6 bands, 13 USDA Cropland Data Layer classes |
-| **Notebooks** | [`multicrop/prithvi_eo_v2_300_tl/multicrop_prithvi_eo_v2_300_tl.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/multicrop/prithvi_eo_v2_300_tl/multicrop_prithvi_eo_v2_300_tl.ipynb); bug control run in [`terratorch_original_band_order/`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/multicrop/prithvi_eo_v2_300_tl/terratorch_original_band_order/multicrop_prithvi_eo_v2_300_tl_original_band_order.ipynb) |
+| **Notebooks** | [`multicrop/prithvi_eo_v2_300_tl/multicrop_prithvi_eo_v2_300_tl.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/multicrop/prithvi_eo_v2_300_tl/multicrop_prithvi_eo_v2_300_tl.ipynb); bug control run in [`terratorch_original_band_order/`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/multicrop/prithvi_eo_v2_300_tl/terratorch_original_band_order/multicrop_prithvi_eo_v2_300_tl_original_band_order.ipynb) |
 | **Compute** | 1 A100 GPU, about 70 minutes for 50 epochs (300M-TL) |
 | **Level** | Intermediate |
 

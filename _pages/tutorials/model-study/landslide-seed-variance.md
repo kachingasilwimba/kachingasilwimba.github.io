@@ -5,7 +5,7 @@ permalink: /tutorials/model-study/landslide-seed-variance/
 description: "The backbone comparison used one training run per model. Here 300M and 600M-TL are each trained four times with different random seeds, to measure how much a score moves when nothing but the seed changes."
 track: model-study
 number: 4
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/04_landslide_seed_variance.md
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/04_landslide_seed_variance.md
 image: /assets/portfolio/tutorials/model-study--landslide-model-comparison-seed-variance-figures-figS1-seed-scores.webp
 ---
 {% raw %}
@@ -14,7 +14,7 @@ image: /assets/portfolio/tutorials/model-study--landslide-model-comparison-seed-
 
 | **Question** | Is seed-to-seed variation as large as the gaps between backbones, and does 600M-TL still beat 300M once it is counted? |
 | **Data** | Landslide4Sense, 800 test tiles; 4 seeds each of 300M and 600M-TL |
-| **Notebook** | [`landslide/model_comparison/seed_variance/landslide_seed_variance.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/landslide/model_comparison/seed_variance/landslide_seed_variance.ipynb) |
+| **Notebook** | [`landslide/model_comparison/seed_variance/landslide_seed_variance.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/landslide/model_comparison/seed_variance/landslide_seed_variance.ipynb) |
 | **Compute** | 6 extra training runs (seeds 1–3 for each model, about 1 h each), then CPU |
 | **Level** | Intermediate |
 

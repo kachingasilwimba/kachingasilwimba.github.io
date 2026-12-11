@@ -5,7 +5,7 @@ permalink: /tutorials/storm-embeddings/publication-figures/
 description: "Nine figures summarise the project: five on storm embeddings (E1–E5) and four on reconstruction under clouds (R1–R4). This tutorial shows how they are made from the pipeline's outputs and what each one says."
 track: storm-embeddings
 number: 10
-source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/tutorials/10_publication_figures.md
+source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/tutorials/10_publication_figures.md
 image: /assets/portfolio/tutorials/storm-embeddings--figures-publication-E1-how-an-embedding-is-made.webp
 ---
 {% raw %}
@@ -14,7 +14,7 @@ image: /assets/portfolio/tutorials/storm-embeddings--figures-publication-E1-how-
 
 | **Question** | How do the project's results fit into a small set of figures, and where does each one come from? |
 | **Data** | Single-date Michael chips (E1–E3, R1–R3, computed live); saved patch and parish tables of all three storms (E4, E5, R4) |
-| **Code** | [`scripts/make_pub_figures.py`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/scripts/make_pub_figures.py), [`notebooks/publication/publication_figures.ipynb`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/notebooks/publication/publication_figures.ipynb) |
+| **Code** | [`scripts/make_pub_figures.py`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/scripts/make_pub_figures.py), [`notebooks/publication/publication_figures.ipynb`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/notebooks/publication/publication_figures.ipynb) |
 | **Compute** | 1 GPU, a few minutes |
 | **Level** | Beginner |
 

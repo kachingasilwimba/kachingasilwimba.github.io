@@ -5,7 +5,7 @@ permalink: /tutorials/storm-embeddings/laura-patch-level/
 description: "The whole-chip filter that worked for Ida leaves Laura's landfall parishes with no usable chip. Scoring parishes from individual 480 m patches that were clear in all four windows recovers them, and shows where the method's limits are."
 track: storm-embeddings
 number: 4
-source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/tutorials/04_laura_patch_level.md
+source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/tutorials/04_laura_patch_level.md
 image: /assets/portfolio/tutorials/storm-embeddings--figures-laura2020-prithvi-eo-v2-300-tl-fig7-patch-level.webp
 ---
 {% raw %}
@@ -15,7 +15,7 @@ image: /assets/portfolio/tutorials/storm-embeddings--figures-laura2020-prithvi-e
 
 | **Question** | Can we score a storm when scattered clouds remove whole chips, and does Laura's result match Ida's? |
 | **Data** | Laura 2020 composites (baseline 2022), patch tokens saved by `03_embed.py`, parish gust and outages |
-| **Code** | [`scripts/04_patches.py`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/scripts/04_patches.py); notebook section 8 of [`laura2020_storm_embeddings_prithvi_eo_v2_300_tl.ipynb`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/notebooks/laura2020/prithvi_eo_v2_300_tl/laura2020_storm_embeddings_prithvi_eo_v2_300_tl.ipynb) |
+| **Code** | [`scripts/04_patches.py`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/scripts/04_patches.py); notebook section 8 of [`laura2020_storm_embeddings_prithvi_eo_v2_300_tl.ipynb`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/notebooks/laura2020/prithvi_eo_v2_300_tl/laura2020_storm_embeddings_prithvi_eo_v2_300_tl.ipynb) |
 | **Compute** | CPU, minutes (no new model runs) |
 | **Level** | Intermediate |
 

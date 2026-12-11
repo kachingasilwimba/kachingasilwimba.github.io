@@ -5,7 +5,7 @@ permalink: /tutorials/storm-embeddings/getting-started/
 description: "Do Prithvi-EO-2.0 embeddings see hurricane damage? This tutorial explains the question, the study design shared by every analysis, where the code and data live, and how the pipeline runs on the cluster."
 track: storm-embeddings
 number: 0
-source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/tutorials/00_getting_started.md
+source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/tutorials/00_getting_started.md
 ---
 {% raw %}
 > Do Prithvi-EO-2.0 embeddings see hurricane damage? This tutorial explains the question, the study design shared by

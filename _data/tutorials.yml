@@ -4,7 +4,7 @@ tracks:
     title: "Prithvi-EO-2.0 backbone study: landslides and crops"
     blurb: "Fine-tuning the four Prithvi-EO-2.0 backbones for landslide mapping (Landslide4Sense) and multi-temporal crop mapping (HLS, contiguous US), from the first runs to the follow-up analyses: the band-order bug, backbone comparison, seed variance, baselines and label efficiency, a step-by-step look inside the models, thresholds, small objects, terrain, calibration, dates, field edges and regions."
     repo: https://github.com/kachingasilwimba/prithvi-eo2-model-study
-    repo_tutorials: https://github.com/kachingasilwimba/prithvi-eo2-model-study/tree/additional-analyses/tutorials
+    repo_tutorials: https://github.com/kachingasilwimba/prithvi-eo2-model-study/tree/main/tutorials
     items:
       - number: 0
         title: "Getting started"
@@ -129,7 +129,7 @@ tracks:
     title: "Prithvi storm embeddings"
     blurb: "Measuring hurricane damage with frozen Prithvi-EO-2.0 embeddings for Hurricanes Ida, Laura and Michael, from the HLS download and cloud-free composites to gust and outage statistics, within-county detail, pre-storm exposure, reconstruction under clouds and encoder depth."
     repo: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings
-    repo_tutorials: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/tree/encoder-block-analysis/tutorials
+    repo_tutorials: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/tree/main/tutorials
     items:
       - number: 0
         title: "Getting started with the storm-embeddings project"

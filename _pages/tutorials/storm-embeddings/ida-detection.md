@@ -5,7 +5,7 @@ permalink: /tutorials/storm-embeddings/ida-detection/
 description: "Score every Louisiana parish with the storm effect, then ask three questions: are hit parishes different from controls, does the effect rise with gust, and does it add anything beyond gust for predicting power outages?"
 track: storm-embeddings
 number: 3
-source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/tutorials/03_ida_detection.md
+source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/tutorials/03_ida_detection.md
 image: /assets/portfolio/tutorials/storm-embeddings--figures-ida2021-prithvi-eo-v2-300-tl-fig5-hit-vs-control.webp
 ---
 {% raw %}
@@ -14,7 +14,7 @@ image: /assets/portfolio/tutorials/storm-embeddings--figures-ida2021-prithvi-eo-
 
 | **Question** | Does the embedding change detect Ida, follow its gust, and help explain outages? |
 | **Data** | Chip storm effects from Tutorial 2; parish gust (URMA) and peak share of customers out (EAGLE-I) |
-| **Notebook** | [`notebooks/ida2021/prithvi_eo_v2_300_tl/ida2021_storm_embeddings_prithvi_eo_v2_300_tl.ipynb`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/notebooks/ida2021/prithvi_eo_v2_300_tl/ida2021_storm_embeddings_prithvi_eo_v2_300_tl.ipynb) |
+| **Notebook** | [`notebooks/ida2021/prithvi_eo_v2_300_tl/ida2021_storm_embeddings_prithvi_eo_v2_300_tl.ipynb`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/notebooks/ida2021/prithvi_eo_v2_300_tl/ida2021_storm_embeddings_prithvi_eo_v2_300_tl.ipynb) |
 | **Compute** | CPU, a few minutes |
 | **Level** | Intermediate |
 

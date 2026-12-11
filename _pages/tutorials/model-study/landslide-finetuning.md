@@ -5,7 +5,7 @@ permalink: /tutorials/model-study/landslide-finetuning/
 description: "Take a pre-trained Prithvi-EO-2.0 encoder, add a decoder, train both on Landslide4Sense, and evaluate the result honestly: pixel scores with confidence intervals, a threshold tuned on validation, and a count of individual landslides found."
 track: model-study
 number: 1
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/01_landslide_finetuning.md
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/01_landslide_finetuning.md
 image: /assets/portfolio/tutorials/model-study--landslide-prithvi-eo-v2-600-tl-figures-fig1-dataset-overview.webp
 ---
 {% raw %}
@@ -15,7 +15,7 @@ image: /assets/portfolio/tutorials/model-study--landslide-prithvi-eo-v2-600-tl-f
 
 | **Question** | How well does a fine-tuned Prithvi-EO-2.0 model map landslides in Sentinel-2 imagery? |
 | **Data** | Landslide4Sense: 3,799 training, 245 validation and 800 test tiles (128 × 128 px, ~10 m) |
-| **Notebook** | [`landslide/prithvi_eo_v2_600_tl/landslide_prithvi_eo_v2_600_tl.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/landslide/prithvi_eo_v2_600_tl/landslide_prithvi_eo_v2_600_tl.ipynb) (one per backbone) |
+| **Notebook** | [`landslide/prithvi_eo_v2_600_tl/landslide_prithvi_eo_v2_600_tl.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/landslide/prithvi_eo_v2_600_tl/landslide_prithvi_eo_v2_600_tl.ipynb) (one per backbone) |
 | **Compute** | 1 A100 GPU, about 70 minutes for 40 epochs (600M-TL) |
 | **Level** | Beginner |
 

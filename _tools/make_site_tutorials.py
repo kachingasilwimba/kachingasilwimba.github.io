@@ -11,8 +11,8 @@ from pathlib import Path
 from PIL import Image
 
 ms, se, site = map(Path, sys.argv[1:4])
-GH = {"model-study": ("https://github.com/kachingasilwimba/prithvi-eo2-model-study", "additional-analyses", ms),
-      "storm-embeddings": ("https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings", "encoder-block-analysis", se)}
+GH = {"model-study": ("https://github.com/kachingasilwimba/prithvi-eo2-model-study", "main", ms),
+      "storm-embeddings": ("https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings", "main", se)}
 TRACK_TITLE = {"model-study": "Prithvi-EO-2.0 backbone study: landslides and crops", "storm-embeddings": "Prithvi storm embeddings"}
 TRACK_BLURB = {
     "model-study": "Fine-tuning the four Prithvi-EO-2.0 backbones for landslide mapping (Landslide4Sense) and "

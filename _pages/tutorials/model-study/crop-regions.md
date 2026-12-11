@@ -5,7 +5,7 @@ permalink: /tutorials/model-study/crop-regions/
 description: "A single test score averages over very different places. Splitting it by region, and by distance to the nearest training chip, shows where the model can be trusted."
 track: model-study
 number: 14
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/14_crop_regions.md
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/14_crop_regions.md
 image: /assets/portfolio/tutorials/model-study--multicrop-additional-600m-tl-figures-A7-regional-accuracy-A7-1-regional-accuracy.webp
 ---
 {% raw %}
@@ -14,7 +14,7 @@ image: /assets/portfolio/tutorials/model-study--multicrop-additional-600m-tl-fig
 
 | **Question** | Does accuracy differ by region, and does it drop far from the training data? |
 | **Data** | Per-chip confusion matrices of the 600M-TL crop run, chip coordinates, US Census county boundaries |
-| **Notebook** | [`multicrop/additional_600m_tl/A7_regional_accuracy.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/multicrop/additional_600m_tl/A7_regional_accuracy.ipynb) |
+| **Notebook** | [`multicrop/additional_600m_tl/A7_regional_accuracy.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/multicrop/additional_600m_tl/A7_regional_accuracy.ipynb) |
 | **Compute** | CPU, about 1 minute (optional GPU part: about 1 minute more) |
 | **Level** | Intermediate |
 

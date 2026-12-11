@@ -5,7 +5,7 @@ permalink: /tutorials/storm-embeddings/prestorm-exposure/
 description: "Post-storm change only exists after landfall. A forecast needs information available *before* landfall. This tutorial asks whether the pre-storm embedding, a description of what is on the ground, explains outages beyond gust and beyond the exposure features an outage model already has."
 track: storm-embeddings
 number: 7
-source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/tutorials/07_prestorm_exposure.md
+source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/tutorials/07_prestorm_exposure.md
 image: /assets/portfolio/tutorials/storm-embeddings--figures-cross-storm-prithvi-eo-v2-300-tl-fig-prestorm-exposure.webp
 ---
 {% raw %}
@@ -15,7 +15,7 @@ image: /assets/portfolio/tutorials/storm-embeddings--figures-cross-storm-prithvi
 
 | **Question** | Do pre-storm Prithvi embeddings capture vulnerability, and do they improve outage prediction for a new storm? |
 | **Data** | 149 unit × storm rows (63 Ida, 52 Laura, 34 Michael); storm-year pre-window embeddings; TC-OPM exposure rasters (tree canopy, canopy height, population, distribution-line density) |
-| **Code** | [`scripts/06_prestorm_exposure.py`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/scripts/06_prestorm_exposure.py), [`notebooks/cross_storm/prithvi_eo_v2_300_tl/prestorm_exposure_prithvi_eo_v2_300_tl.ipynb`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/notebooks/cross_storm/prithvi_eo_v2_300_tl/prestorm_exposure_prithvi_eo_v2_300_tl.ipynb) |
+| **Code** | [`scripts/06_prestorm_exposure.py`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/scripts/06_prestorm_exposure.py), [`notebooks/cross_storm/prithvi_eo_v2_300_tl/prestorm_exposure_prithvi_eo_v2_300_tl.ipynb`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/notebooks/cross_storm/prithvi_eo_v2_300_tl/prestorm_exposure_prithvi_eo_v2_300_tl.ipynb) |
 | **Compute** | CPU, minutes |
 | **Level** | Advanced |
 

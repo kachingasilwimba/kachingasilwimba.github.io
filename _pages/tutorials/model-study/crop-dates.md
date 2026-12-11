@@ -5,7 +5,7 @@ permalink: /tutorials/model-study/crop-dates/
 description: "The crop model sees three images from one growing season. Changing the inputs at test time, without retraining, reveals which image carries the signal and whether the model relies on their order."
 track: model-study
 number: 12
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/12_crop_dates.md
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/12_crop_dates.md
 image: /assets/portfolio/tutorials/model-study--multicrop-additional-600m-tl-figures-A5-which-date-matters-A5-1-which-date-matters.webp
 ---
 {% raw %}
@@ -14,7 +14,7 @@ image: /assets/portfolio/tutorials/model-study--multicrop-additional-600m-tl-fig
 
 | **Question** | Which of the three dates matters most, and does the model use the order of the dates? |
 | **Data** | 771 test chips of the multi-temporal crop dataset, the fine-tuned 600M-TL checkpoint |
-| **Notebook** | [`multicrop/additional_600m_tl/A5_which_date_matters.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/multicrop/additional_600m_tl/A5_which_date_matters.ipynb) |
+| **Notebook** | [`multicrop/additional_600m_tl/A5_which_date_matters.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/multicrop/additional_600m_tl/A5_which_date_matters.ipynb) |
 | **Compute** | GPU, about 3 minutes |
 | **Level** | Intermediate |
 

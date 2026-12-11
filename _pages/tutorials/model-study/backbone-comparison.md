@@ -5,7 +5,7 @@ permalink: /tutorials/model-study/backbone-comparison/
 description: "Fine-tune all four Prithvi-EO-2.0 encoders (300M, 300M-TL, 600M, 600M-TL) with an identical recipe, then compare them with a paired bootstrap, per-class scores, test-time ablations and compute cost."
 track: model-study
 number: 3
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/03_backbone_comparison.md
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/03_backbone_comparison.md
 image: /assets/portfolio/tutorials/model-study--multicrop-model-comparison-figures-figC1-multicrop-scores-by-model.webp
 ---
 {% raw %}
@@ -14,7 +14,7 @@ image: /assets/portfolio/tutorials/model-study--multicrop-model-comparison-figur
 
 | **Question** | Does a bigger encoder, or date/location pre-training (-TL), give better landslide or crop maps? |
 | **Data** | The test sets of Tutorials 1 and 2 (800 landslide tiles, 771 crop chips) |
-| **Notebooks** | [`landslide/model_comparison/landslide_model_comparison.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/landslide/model_comparison/landslide_model_comparison.ipynb), [`multicrop/model_comparison/multicrop_model_comparison.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/multicrop/model_comparison/multicrop_model_comparison.ipynb) |
+| **Notebooks** | [`landslide/model_comparison/landslide_model_comparison.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/landslide/model_comparison/landslide_model_comparison.ipynb), [`multicrop/model_comparison/multicrop_model_comparison.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/multicrop/model_comparison/multicrop_model_comparison.ipynb) |
 | **Compute** | 8 training runs (one per backbone and task, 70–110 min each); the comparison notebooks run on CPU in minutes |
 | **Level** | Intermediate |
 

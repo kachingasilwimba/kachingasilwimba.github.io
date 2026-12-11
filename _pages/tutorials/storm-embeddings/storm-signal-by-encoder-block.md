@@ -5,7 +5,7 @@ permalink: /tutorials/storm-embeddings/storm-signal-by-encoder-block/
 description: "The storm study measures how much each 480 m patch changed across a hurricane, using the **last** layer of the frozen Prithvi encoder. This tutorial repeats the measurement at four depths and asks whether an earlier layer sees the storm better."
 track: storm-embeddings
 number: 11
-source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/tutorials/11_storm_signal_by_encoder_block.md
+source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/tutorials/11_storm_signal_by_encoder_block.md
 image: /assets/portfolio/tutorials/storm-embeddings--notebooks-cross-storm-encoder-blocks-figures-A1-storm-signal-by-block.webp
 ---
 {% raw %}
@@ -16,7 +16,7 @@ image: /assets/portfolio/tutorials/storm-embeddings--notebooks-cross-storm-encod
 | **Question** | Is the hurricane signal stronger at an intermediate encoder block than at the last one? |
 | **Data** | Cloud-free HLS composites for Hurricanes Ida (2021), Laura (2020) and Michael (2018), the study's patch tables, URMA gusts and power-outage records |
 | **Model** | Prithvi-EO-2.0-300M-TL, **frozen** (no fine-tuning), 24 transformer blocks |
-| **Code** | [`scripts/08_embed_blocks.py`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/scripts/08_embed_blocks.py) and [`notebooks/cross_storm/encoder_blocks/storm_signal_by_encoder_block.ipynb`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/notebooks/cross_storm/encoder_blocks/storm_signal_by_encoder_block.ipynb) |
+| **Code** | [`scripts/08_embed_blocks.py`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/scripts/08_embed_blocks.py) and [`notebooks/cross_storm/encoder_blocks/storm_signal_by_encoder_block.ipynb`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/notebooks/cross_storm/encoder_blocks/storm_signal_by_encoder_block.ipynb) |
 | **Compute** | GPU, about 5–7 minutes per storm; notebook on CPU, a few minutes |
 | **Level** | Intermediate |
 

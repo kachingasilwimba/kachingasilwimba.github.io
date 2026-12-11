@@ -5,7 +5,7 @@ permalink: /tutorials/storm-embeddings/hls-download-and-composites/
 description: "Find every Harmonized Landsat–Sentinel-2 (HLS) image of the storm area in four windows, download only the bands Prithvi needs, and combine each window into one cloud-free median image per tile."
 track: storm-embeddings
 number: 1
-source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/tutorials/01_hls_download_and_composites.md
+source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/tutorials/01_hls_download_and_composites.md
 image: /assets/portfolio/tutorials/storm-embeddings--figures-ida2021-prithvi-eo-v2-300-tl-fig2-composite-quality.webp
 ---
 {% raw %}
@@ -14,7 +14,7 @@ image: /assets/portfolio/tutorials/storm-embeddings--figures-ida2021-prithvi-eo-
 
 | **Question** | How do we get one clean, comparable image of every tile before and after the storm, and in a normal year? |
 | **Data** | NASA HLS v2.0 (S30 = Sentinel-2, L30 = Landsat), 30 m, MGRS tiles of ~110 km; for Ida, 21 tiles and 1,002 images |
-| **Code** | [`scripts/estimate_download_size.py`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/scripts/estimate_download_size.py), [`scripts/01_download_hls.py`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/scripts/01_download_hls.py), [`scripts/02_composite.py`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/scripts/02_composite.py) |
+| **Code** | [`scripts/estimate_download_size.py`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/scripts/estimate_download_size.py), [`scripts/01_download_hls.py`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/scripts/01_download_hls.py), [`scripts/02_composite.py`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/scripts/02_composite.py) |
 | **Compute** | CPU only: download up to a day (16 parallel streams), composites a few hours on 8 cores |
 | **Level** | Beginner |
 

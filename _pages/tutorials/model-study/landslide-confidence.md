@@ -4,9 +4,9 @@ title: "Can the landslide probabilities be trusted?"
 permalink: /tutorials/model-study/landslide-confidence/
 description: "A map is more useful when it also says where it is unsure. This tutorial checks whether the model's probabilities mean what they say, and whether \"unsure\" pixels are where the mistakes are."
 track: model-study
-number: 4
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/04_landslide_confidence.md
-image: /assets/portfolio/tutorials/A8_1_landslide_calibration.webp
+number: 11
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/11_landslide_confidence.md
+image: /assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-figures-A8-landslide-confidence-A8-1-landslide-calibration.webp
 ---
 {% raw %}
 > A map is more useful when it also says where it is unsure. This tutorial checks whether the model's probabilities
@@ -67,7 +67,7 @@ for w in np.arange(0.02, 0.30, 0.02):
 
 ## Results
 
-![Landslide calibration](/assets/portfolio/tutorials/A8_1_landslide_calibration.webp){: loading="lazy"}
+![Landslide calibration](/assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-figures-A8-landslide-confidence-A8-1-landslide-calibration.webp){: loading="lazy"}
 
 | Probability bin | Mean probability | Observed landslide share |
 |---|---|---|
@@ -109,5 +109,5 @@ for w in np.arange(0.02, 0.30, 0.02):
   the errors.
 - Summed probabilities overestimate area where there are no landslides.
 
-**Previous:** [Tutorial 3](/tutorials/model-study/landslide-terrain/) · **Next:** [Tutorial 5: Which date matters?](/tutorials/model-study/crop-dates/)
+**Previous:** [Tutorial 10](/tutorials/model-study/landslide-terrain/) · **Next:** [Tutorial 12: Which date matters?](/tutorials/model-study/crop-dates/)
 {% endraw %}

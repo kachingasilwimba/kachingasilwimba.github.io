@@ -4,9 +4,9 @@ title: "Choosing a threshold for landslide maps"
 permalink: /tutorials/model-study/landslide-threshold/
 description: "A segmentation model outputs a probability for every pixel; a map needs a yes/no. Where you cut decides which landslides you find and how many false alarms you accept."
 track: model-study
-number: 1
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/01_landslide_threshold.md
-image: /assets/portfolio/tutorials/A4_1_threshold_tradeoff.webp
+number: 8
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/08_landslide_threshold.md
+image: /assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-figures-A4-threshold-and-small-landslides-A4-1-threshold-tradeoff.webp
 ---
 {% raw %}
 > A segmentation model outputs a probability for every pixel; a map needs a yes/no. Where you cut decides which
@@ -81,7 +81,7 @@ It matches **0.325**, not 0.5. This is also why two IoU values circulate for the
 
 ## Results
 
-![Threshold trade-off](/assets/portfolio/tutorials/A4_1_threshold_tradeoff.webp){: loading="lazy"}
+![Threshold trade-off](/assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-figures-A4-threshold-and-small-landslides-A4-1-threshold-tradeoff.webp){: loading="lazy"}
 
 **How to read it.** Each panel has the same x-axis (threshold). The black dotted line is the validation-tuned 0.325, the
 grey one is 0.5.
@@ -102,7 +102,7 @@ grey one is 0.5.
 
 - **Small landslides are not rescued by a lower threshold.** Finding half of them needs a threshold of 0.10, which more
   than doubles the false alarms and drops pixel F1 to 0.43. The model does not rank small landslides much above the
-  background; it mostly does not see them. [Tutorial 2](/tutorials/model-study/landslide-small-vs-baselines/) asks whether other models do
+  background; it mostly does not see them. [Tutorial 9](/tutorials/model-study/landslide-small-vs-baselines/) asks whether other models do
   better.
 - **Report the threshold with every number.** A map at 0.5 and a map at 0.325 have nearly the same IoU but very
   different object counts.
@@ -122,5 +122,5 @@ grey one is 0.5.
 - Between 0.3 and 0.5 the headline IoU barely moves, while small-landslide detection halves.
 - Figure L5(b) uses the validation-tuned threshold (0.325), not 0.5.
 
-**Next:** [Tutorial 2: Small landslides vs baselines](/tutorials/model-study/landslide-small-vs-baselines/)
+**Previous:** [Tutorial 7](/tutorials/model-study/crop-step-by-step/) · **Next:** [Tutorial 9: Small landslides vs baselines](/tutorials/model-study/landslide-small-vs-baselines/)
 {% endraw %}

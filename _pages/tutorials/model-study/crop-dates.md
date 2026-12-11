@@ -4,9 +4,9 @@ title: "Which date matters for crop mapping?"
 permalink: /tutorials/model-study/crop-dates/
 description: "The crop model sees three images from one growing season. Changing the inputs at test time, without retraining, reveals which image carries the signal and whether the model relies on their order."
 track: model-study
-number: 5
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/05_crop_dates.md
-image: /assets/portfolio/tutorials/A5_1_which_date_matters.webp
+number: 12
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/12_crop_dates.md
+image: /assets/portfolio/tutorials/model-study--multicrop-additional-600m-tl-figures-A5-which-date-matters-A5-1-which-date-matters.webp
 ---
 {% raw %}
 > The crop model sees three images from one growing season. Changing the inputs at test time, without retraining,
@@ -71,7 +71,7 @@ class's IoU.
 
 ## Results
 
-![Which date matters](/assets/portfolio/tutorials/A5_1_which_date_matters.webp){: loading="lazy"}
+![Which date matters](/assets/portfolio/tutorials/model-study--multicrop-additional-600m-tl-figures-A5-which-date-matters-A5-1-which-date-matters.webp){: loading="lazy"}
 
 | Variant | mIoU | Change from normal [95% interval] |
 |---|---|---|
@@ -99,7 +99,7 @@ Sorghum (−0.31) lose the most; Corn and Soybeans lose about 0.2. Wetlands depe
 
 1. **Swap only the first two dates.** Is the drop smaller than for a full reversal?
 2. **Shift the date inputs by ±30 days** without touching the images. If the model ignored dates, nothing changes.
-3. Combine with [Tutorial 7](/tutorials/model-study/crop-regions/): is the late date more important in the South, where the season starts
+3. Combine with [Tutorial 14](/tutorials/model-study/crop-regions/): is the late date more important in the South, where the season starts
    earlier?
 
 ## Key takeaways
@@ -108,5 +108,5 @@ Sorghum (−0.31) lose the most; Corn and Soybeans lose about 0.2. Wetlands depe
 - The late-season image matters most (−0.185 mIoU when removed).
 - The model uses the **position** of each image, not the date inputs, to know the season.
 
-**Previous:** [Tutorial 4](/tutorials/model-study/landslide-confidence/) · **Next:** [Tutorial 6: Field edges vs real confusions](/tutorials/model-study/crop-field-edges/)
+**Previous:** [Tutorial 11](/tutorials/model-study/landslide-confidence/) · **Next:** [Tutorial 13: Field edges vs real confusions](/tutorials/model-study/crop-field-edges/)
 {% endraw %}

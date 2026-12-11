@@ -4,9 +4,9 @@ title: "Field edges or real confusions?"
 permalink: /tutorials/model-study/crop-field-edges/
 description: "Many crop-map errors sit on the border between two classes, where a 30 m pixel mixes both and the label itself is uncertain. Separating those from errors inside fields shows what the model really gets wrong."
 track: model-study
-number: 6
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/06_crop_field_edges.md
-image: /assets/portfolio/tutorials/A6_1_field_edges.webp
+number: 13
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/13_crop_field_edges.md
+image: /assets/portfolio/tutorials/model-study--multicrop-additional-600m-tl-figures-A6-field-edges-A6-1-field-edges.webp
 ---
 {% raw %}
 > Many crop-map errors sit on the border between two classes, where a 30 m pixel mixes both and the label itself is
@@ -61,7 +61,7 @@ intervals. Repeat for the other Prithvi backbones.
 
 ## Results
 
-![Field edges](/assets/portfolio/tutorials/A6_1_field_edges.webp){: loading="lazy"}
+![Field edges](/assets/portfolio/tutorials/model-study--multicrop-additional-600m-tl-figures-A6-field-edges-A6-1-field-edges.webp){: loading="lazy"}
 
 | Distance to boundary | Share of pixels | Share of errors | Error rate |
 |---|---|---|---|
@@ -108,5 +108,5 @@ intervals. Repeat for the other Prithvi backbones.
 - 93% of errors are within 1 px of a label boundary; interior mIoU is 0.84.
 - Interior scores describe the easy 27% of pixels; report them alongside, not instead of, the overall score.
 
-**Previous:** [Tutorial 5](/tutorials/model-study/crop-dates/) · **Next:** [Tutorial 7: Accuracy across US regions](/tutorials/model-study/crop-regions/)
+**Previous:** [Tutorial 12](/tutorials/model-study/crop-dates/) · **Next:** [Tutorial 14: Accuracy across US regions](/tutorials/model-study/crop-regions/)
 {% endraw %}

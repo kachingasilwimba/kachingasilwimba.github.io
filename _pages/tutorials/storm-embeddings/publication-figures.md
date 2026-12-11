@@ -1,0 +1,96 @@
+---
+layout: tutorial
+title: "The publication figures, and how to read them"
+permalink: /tutorials/storm-embeddings/publication-figures/
+description: "Nine figures summarise the project: five on storm embeddings (E1–E5) and four on reconstruction under clouds (R1–R4). This tutorial shows how they are made from the pipeline's outputs and what each one says."
+track: storm-embeddings
+number: 10
+source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/tutorials/10_publication_figures.md
+image: /assets/portfolio/tutorials/storm-embeddings--figures-publication-E1-how-an-embedding-is-made.webp
+---
+{% raw %}
+> Nine figures summarise the project: five on storm embeddings (E1–E5) and four on reconstruction under clouds
+> (R1–R4). This tutorial shows how they are made from the pipeline's outputs and what each one says.
+
+| **Question** | How do the project's results fit into a small set of figures, and where does each one come from? |
+| **Data** | Single-date Michael chips (E1–E3, R1–R3, computed live); saved patch and parish tables of all three storms (E4, E5, R4) |
+| **Code** | [`scripts/make_pub_figures.py`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/scripts/make_pub_figures.py), [`notebooks/publication/publication_figures.ipynb`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/notebooks/publication/publication_figures.ipynb) |
+| **Compute** | 1 GPU, a few minutes |
+| **Level** | Beginner |
+
+## What you will learn
+
+- How to build figures that can be rebuilt from code, with captions stored next to them.
+- What each figure shows, and which pipeline step made its data.
+
+## Step 1: Build the figures
+
+The notebook runs exactly the code of `make_pub_figures.py`, one figure per section, with a note before each figure
+naming its data and the step that made it. Every figure is saved as a 300 dpi PNG and a PDF in `figures/publication/`,
+and its caption goes into `captions.md`. Each figure carries a label naming its hurricane.
+
+```bash
+python build_pub_figures_notebook.py            # rebuild the notebook after changing the script
+sbatch --gres=gpu:1 --export=ALL run_step.sbatch notebook ../notebooks/publication/publication_figures.ipynb
+```
+
+## The embedding figures
+
+**E1: how an embedding is made.** A 6.7 km chip, 196 patches of 480 m, the frozen encoder, 1,024 numbers per patch
+([Tutorial 8](/tutorials/storm-embeddings/embeddings-step-by-step/)).
+
+![E1](/assets/portfolio/tutorials/storm-embeddings--figures-publication-E1-how-an-embedding-is-made.webp){: loading="lazy"}
+
+**E2: before/after change** of forest along the Apalachicola River, 2 days after Michael. **E3: removing seasonal
+change**: the same chip in 2021, a storm-free year, changes far less.
+
+![E3](/assets/portfolio/tutorials/storm-embeddings--figures-publication-E3-removing-seasonal-change.webp){: loading="lazy"}
+
+**E4: one map per storm**, per 480 m patch, from monthly composites ([Tutorials 2](/tutorials/storm-embeddings/embeddings-and-storm-effect/)
+and [4](/tutorials/storm-embeddings/laura-patch-level/)).
+
+![E4 Michael](/assets/portfolio/tutorials/storm-embeddings--figures-publication-E4-map-michael2018.webp){: loading="lazy"}
+
+**E5: hit vs far, all storms.** The storm effect is larger in the 10 hardest-hit units than in 10 far from the storm for
+Ida and Michael; for Laura only the landfall core stands out ([Tutorials 3–5](/tutorials/storm-embeddings/ida-detection/)).
+
+![E5](/assets/portfolio/tutorials/storm-embeddings--figures-publication-E5-hit-vs-far-all-storms.webp){: loading="lazy"}
+
+## The reconstruction figures
+
+**R1: how Prithvi learned** (75% of patches hidden and painted back). **R2: filling real clouds** four days after
+Michael, when 44% of patches are cloud or shadow. **R3: Prithvi cannot see hidden damage**: with the after-image
+hidden, it paints back the healthy pre-storm forest.
+
+![R3](/assets/portfolio/tutorials/storm-embeddings--figures-publication-R3-prithvi-cannot-see-hidden-damage.webp){: loading="lazy"}
+
+**R4: how much damage Prithvi paints back**, on clear chips where the true answer is known (patches that lost more than
+0.1 NDVI; median reconstructed / median true change):
+
+| Storm | Before only (after-image hidden) | Before + part of the after-image |
+|---|---|---|
+| Ida | 0.09 [0.08–0.09] | 0.96 [0.91–1.02] |
+| Laura | 0.05 [0.02–0.07] | 0.94 [0.85–1.07] |
+| Michael | 0.08 [0.08–0.09] | 0.97 [0.94–0.99] |
+
+![R4](/assets/portfolio/tutorials/storm-embeddings--figures-publication-R4-how-much-damage-prithvi-paints-back.webp){: loading="lazy"}
+
+## Interpreting the figures
+
+- E1–E5 make one argument: a frozen foundation model, with a storm-free baseline year, maps hurricane damage without
+  labels, clearly for Ida and Michael and only at the core for Laura.
+- R1–R4 make a second one: reconstruction under clouds is inference from visible neighbours, not observation
+  ([Tutorial 9](/tutorials/storm-embeddings/reconstruction-under-clouds/)).
+
+## Try it yourself
+
+1. Change the hurricane in E1–E3 to Ida (the explained notebooks include an Ida chip set). Which chip would you follow?
+2. Add a figure E6 from the within-county analysis ([Tutorial 6](/tutorials/storm-embeddings/within-county-detail/)) in the same style.
+
+## Key takeaways
+
+- Every figure is rebuilt from code, with its caption, data source and pipeline step recorded.
+- E-figures: the storm signal, and why the baseline matters. R-figures: what reconstruction can and cannot show.
+
+**Previous:** [Tutorial 9](/tutorials/storm-embeddings/reconstruction-under-clouds/) · **Next:** [Tutorial 11: Storm signal by encoder block](/tutorials/storm-embeddings/storm-signal-by-encoder-block/)
+{% endraw %}

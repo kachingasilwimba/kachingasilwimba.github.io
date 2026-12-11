@@ -4,9 +4,9 @@ title: "Measuring hurricane damage at different depths of the Prithvi encoder"
 permalink: /tutorials/storm-embeddings/storm-signal-by-encoder-block/
 description: "The storm study measures how much each 480 m patch changed across a hurricane, using the **last** layer of the frozen Prithvi encoder. This tutorial repeats the measurement at four depths and asks whether an earlier layer sees the storm better."
 track: storm-embeddings
-number: 1
-source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/tutorials/01_storm_signal_by_encoder_block.md
-image: /assets/portfolio/tutorials/A1_storm_signal_by_block.webp
+number: 11
+source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/encoder-block-analysis/tutorials/11_storm_signal_by_encoder_block.md
+image: /assets/portfolio/tutorials/storm-embeddings--notebooks-cross-storm-encoder-blocks-figures-A1-storm-signal-by-block.webp
 ---
 {% raw %}
 > The storm study measures how much each 480 m patch changed across a hurricane, using the **last** layer of the frozen
@@ -117,7 +117,7 @@ rho, p = stats.spearmanr(effect, outage)
 
 ## Results
 
-![Storm signal by encoder block](/assets/portfolio/tutorials/A1_storm_signal_by_block.webp){: loading="lazy"}
+![Storm signal by encoder block](/assets/portfolio/tutorials/storm-embeddings--notebooks-cross-storm-encoder-blocks-figures-A1-storm-signal-by-block.webp){: loading="lazy"}
 
 | Storm | Block | Hit vs control AUC [95% interval] | ρ with outage | Partial ρ given gust |
 |---|---|---|---|---|
@@ -153,5 +153,5 @@ rho, p = stats.spearmanr(effect, outage)
 - Compare layers with scale-free statistics (AUC, ranks), not raw distances.
 - For hurricane damage, the block barely changes the result; Ida's block 6 outage signal is a lead to test on more storms.
 
-**Back to the [tutorial index](/tutorials/#storm-embeddings)**
+**Previous:** [Tutorial 10](/tutorials/storm-embeddings/publication-figures/) · **Back to the [tutorial index](/tutorials/#storm-embeddings)**
 {% endraw %}

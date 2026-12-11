@@ -4,9 +4,9 @@ title: "Landslide errors by terrain"
 permalink: /tutorials/model-study/landslide-terrain/
 description: "The landslide model sees only six optical bands, but the dataset also has slope and elevation. Are the model's false alarms on terrain where landslides are unlikely, and would a simple slope rule remove them?"
 track: model-study
-number: 3
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/03_landslide_terrain.md
-image: /assets/portfolio/tutorials/A2_1_errors_by_terrain.webp
+number: 10
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/10_landslide_terrain.md
+image: /assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-figures-A2-errors-by-slope-A2-1-errors-by-terrain.webp
 ---
 {% raw %}
 > The landslide model sees only six optical bands, but the dataset also has slope and elevation. Are the model's false
@@ -63,7 +63,7 @@ small share of true landslide pixels.
 
 ## Results
 
-![Errors by terrain](/assets/portfolio/tutorials/A2_1_errors_by_terrain.webp){: loading="lazy"}
+![Errors by terrain](/assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-figures-A2-errors-by-slope-A2-1-errors-by-terrain.webp){: loading="lazy"}
 
 | Slope quintile | Landslide pixels | False alarms | False-alarm rate | Miss rate | Precision |
 |---|---|---|---|---|---|
@@ -73,9 +73,9 @@ small share of true landslide pixels.
 | Q4 | 24% | 21% | 1.0% | 31% | 0.60 |
 | Q5 (steepest) | 28% | 21% | 1.0% | 35% | 0.63 |
 
-![Slope by outcome](/assets/portfolio/tutorials/A2_2_slope_by_outcome.webp){: loading="lazy"}
+![Slope by outcome](/assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-figures-A2-errors-by-slope-A2-2-slope-by-outcome.webp){: loading="lazy"}
 
-![Slope filter](/assets/portfolio/tutorials/A2_3_slope_filter.webp){: loading="lazy"}
+![Slope filter](/assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-figures-A2-errors-by-slope-A2-3-slope-filter.webp){: loading="lazy"}
 
 The filter chosen on validation (slope ≥ 0.49) changes test scores by:
 
@@ -113,5 +113,5 @@ False-alarm objects go **up**, from 1,305 to 1,456, and 3 of 2,074 real landslid
 - Choose any post-processing rule on validation and test it once, with a paired interval.
 - For this model, slope does not separate false alarms from real landslides.
 
-**Previous:** [Tutorial 2](/tutorials/model-study/landslide-small-vs-baselines/) · **Next:** [Tutorial 4: Can the landslide probabilities be trusted?](/tutorials/model-study/landslide-confidence/)
+**Previous:** [Tutorial 9](/tutorials/model-study/landslide-small-vs-baselines/) · **Next:** [Tutorial 11: Can the landslide probabilities be trusted?](/tutorials/model-study/landslide-confidence/)
 {% endraw %}

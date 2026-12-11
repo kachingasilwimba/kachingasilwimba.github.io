@@ -4,9 +4,9 @@ title: "Does crop accuracy hold up across US regions?"
 permalink: /tutorials/model-study/crop-regions/
 description: "A single test score averages over very different places. Splitting it by region, and by distance to the nearest training chip, shows where the model can be trusted."
 track: model-study
-number: 7
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/07_crop_regions.md
-image: /assets/portfolio/tutorials/A7_1_regional_accuracy.webp
+number: 14
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/14_crop_regions.md
+image: /assets/portfolio/tutorials/model-study--multicrop-additional-600m-tl-figures-A7-regional-accuracy-A7-1-regional-accuracy.webp
 ---
 {% raw %}
 > A single test score averages over very different places. Splitting it by region, and by distance to the nearest
@@ -67,7 +67,7 @@ Rerun the test set with the date and location inputs removed and compare per reg
 
 ## Results
 
-![Regional accuracy](/assets/portfolio/tutorials/A7_1_regional_accuracy.webp){: loading="lazy"}
+![Regional accuracy](/assets/portfolio/tutorials/model-study--multicrop-additional-600m-tl-figures-A7-regional-accuracy-A7-1-regional-accuracy.webp){: loading="lazy"}
 
 | Region | Test chips | Training chips | mIoU [95% interval] | Overall accuracy |
 |---|---|---|---|---|
@@ -108,5 +108,5 @@ Removing the date and location inputs changes regional mIoU by −0.002 to −0.
 - Regional mIoU ranges from 0.40 (Northeast) to 0.55 (Midwest), partly because of different crop mixes.
 - There is no general drop in accuracy with distance; only the few chips more than 40 km away score lower.
 
-**Previous:** [Tutorial 6](/tutorials/model-study/crop-field-edges/) · **Next:** [Tutorial 8: Can the crop confidence be trusted?](/tutorials/model-study/crop-confidence/)
+**Previous:** [Tutorial 13](/tutorials/model-study/crop-field-edges/) · **Next:** [Tutorial 15: Can the crop confidence be trusted?](/tutorials/model-study/crop-confidence/)
 {% endraw %}

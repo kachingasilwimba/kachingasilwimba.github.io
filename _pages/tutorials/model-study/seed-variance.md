@@ -4,9 +4,9 @@ title: "Is a bigger model really better? Seed variance"
 permalink: /tutorials/model-study/seed-variance/
 description: "Training the same model twice with a different random seed gives a slightly different score. A comparison between two models is only convincing if their gap is larger than that run-to-run noise."
 track: model-study
-number: 9
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/09_seed_variance.md
-image: /assets/portfolio/tutorials/A9_1_crop_seed_variance.webp
+number: 16
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/16_seed_variance.md
+image: /assets/portfolio/tutorials/model-study--multicrop-model-comparison-seed-variance-figures-A9-1-crop-seed-variance.webp
 ---
 {% raw %}
 > Training the same model twice with a different random seed gives a slightly different score. A comparison between
@@ -73,7 +73,7 @@ obs, lo, hi, p = su.two_level_bootstrap(cms_300, cms_600, miou, n_boot=2000)
 
 ## Results
 
-![Seed variance](/assets/portfolio/tutorials/A9_1_crop_seed_variance.webp){: loading="lazy"}
+![Seed variance](/assets/portfolio/tutorials/model-study--multicrop-model-comparison-seed-variance-figures-A9-1-crop-seed-variance.webp){: loading="lazy"}
 
 | Model | Seed 0 | Seed 1 | Seed 2 | Mean | SD |
 |---|---|---|---|---|---|
@@ -107,5 +107,5 @@ obs, lo, hi, p = su.two_level_bootstrap(cms_300, cms_600, miou, n_boot=2000)
 - A two-level bootstrap accounts for both seed and test-set uncertainty.
 - For crop mapping, 600M beats 300M by +0.023 mIoU [+0.019, +0.026], well beyond seed noise.
 
-**Previous:** [Tutorial 8](/tutorials/model-study/crop-confidence/) · **Back to the [tutorial index](/tutorials/#model-study)**
+**Previous:** [Tutorial 15](/tutorials/model-study/crop-confidence/) · **Back to the [tutorial index](/tutorials/#model-study)**
 {% endraw %}

@@ -13,15 +13,20 @@ from PIL import Image
 ms, se, site = map(Path, sys.argv[1:4])
 GH = {"model-study": ("https://github.com/kachingasilwimba/prithvi-eo2-model-study", "additional-analyses", ms),
       "storm-embeddings": ("https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings", "encoder-block-analysis", se)}
-TRACK_TITLE = {"model-study": "Inside fine-tuned Prithvi-EO-2.0 models", "storm-embeddings": "Prithvi storm embeddings"}
+TRACK_TITLE = {"model-study": "Prithvi-EO-2.0 backbone study: landslides and crops", "storm-embeddings": "Prithvi storm embeddings"}
 TRACK_BLURB = {
-    "model-study": "Follow-up analyses of the fine-tuned Prithvi-EO-2.0-600M-TL models for landslide mapping "
-                   "(Landslide4Sense) and multi-temporal crop mapping (HLS, contiguous US): thresholds, small objects, "
-                   "terrain, calibration, which date matters, field edges, regions and seed variance.",
+    "model-study": "Fine-tuning the four Prithvi-EO-2.0 backbones for landslide mapping (Landslide4Sense) and "
+                   "multi-temporal crop mapping (HLS, contiguous US), from the first runs to the follow-up analyses: "
+                   "the band-order bug, backbone comparison, seed variance, baselines and label efficiency, a step-by-step "
+                   "look inside the models, thresholds, small objects, terrain, calibration, dates, field edges and regions.",
     "storm-embeddings": "Measuring hurricane damage with frozen Prithvi-EO-2.0 embeddings for Hurricanes Ida, Laura and "
-                        "Michael, and relating it to gusts and power outages."}
+                        "Michael, from the HLS download and cloud-free composites to gust and outage statistics, "
+                        "within-county detail, pre-storm exposure, reconstruction under clouds and encoder depth."}
 IMG_OUT = site / "assets" / "portfolio" / "tutorials"; IMG_OUT.mkdir(parents=True, exist_ok=True)
 PAGES = site / "_pages" / "tutorials"
+# Start clean, so renamed or removed tutorials and figures leave nothing behind
+for old in list(IMG_OUT.glob("*.webp")) + list(PAGES.glob("*/*.md")):
+    old.unlink()
 
 
 def slug_of(fname):
@@ -50,7 +55,8 @@ def convert(track):
         def img(mm):
             alt, rel = mm.group(1), mm.group(2)
             src = (Path(f).parent / rel).resolve()
-            out = IMG_OUT / (src.stem + ".webp")
+            # name by the figure's path in its repo: many figures share a file name across folders
+            out = IMG_OUT / (track + "--" + re.sub(r"[^A-Za-z0-9]+", "-", str(src.relative_to(root.resolve()).with_suffix(""))).strip("-") + ".webp")
             im = Image.open(src).convert("RGB"); im.thumbnail((2000, 2000)); im.save(out, "WEBP", quality=86, method=6)
             return f"![{alt}](/assets/portfolio/tutorials/{out.name}){{: loading=\"lazy\"}}"
         body = re.sub(r"!\[([^\]]*)\]\(([^)]+\.png)\)", img, body)

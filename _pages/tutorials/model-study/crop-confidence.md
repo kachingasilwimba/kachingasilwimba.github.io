@@ -4,9 +4,9 @@ title: "Can the crop model's confidence be trusted?"
 permalink: /tutorials/model-study/crop-confidence/
 description: "For every pixel, the crop model reports how sure it is of the class it picked. If that confidence tracks accuracy, it can tell users which pixels, and which chips, to check."
 track: model-study
-number: 8
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/08_crop_confidence.md
-image: /assets/portfolio/tutorials/A8_1_crop_confidence.webp
+number: 15
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/15_crop_confidence.md
+image: /assets/portfolio/tutorials/model-study--multicrop-additional-600m-tl-figures-A8-crop-confidence-A8-1-crop-confidence.webp
 ---
 {% raw %}
 > For every pixel, the crop model reports how sure it is of the class it picked. If that confidence tracks accuracy,
@@ -26,7 +26,7 @@ image: /assets/portfolio/tutorials/A8_1_crop_confidence.webp
 
 ## Background
 
-[Tutorial 4](/tutorials/model-study/landslide-confidence/) introduced reliability diagrams and ECE for a two-class model. With 13 classes,
+[Tutorial 11](/tutorials/model-study/landslide-confidence/) introduced reliability diagrams and ECE for a two-class model. With 13 classes,
 the model outputs 13 probabilities per pixel; its **confidence** is the largest one, and the pixel is **correct** if
 that class matches the label. A calibrated model is right 70% of the time on pixels with confidence 0.7.
 
@@ -55,7 +55,7 @@ Average confidence per chip and correlate it with chip accuracy. Then ask how we
 
 ## Results
 
-![Crop confidence](/assets/portfolio/tutorials/A8_1_crop_confidence.webp){: loading="lazy"}
+![Crop confidence](/assets/portfolio/tutorials/model-study--multicrop-additional-600m-tl-figures-A8-crop-confidence-A8-1-crop-confidence.webp){: loading="lazy"}
 
 - **Calibration:** mean confidence 0.739 vs accuracy 0.699; **ECE 0.040**. The model is slightly over-confident overall
   **(a)**.
@@ -84,9 +84,9 @@ Average confidence per chip and correlate it with chip accuracy. Then ask how we
 
 ## Try it yourself
 
-1. Repeat the reliability diagram separately for edge and interior pixels (see [Tutorial 6](/tutorials/model-study/crop-field-edges/)).
+1. Repeat the reliability diagram separately for edge and interior pixels (see [Tutorial 13](/tutorials/model-study/crop-field-edges/)).
    Is the over-confidence mainly at boundaries?
-2. Combine chip confidence and region ([Tutorial 7](/tutorials/model-study/crop-regions/)): are low-confidence chips concentrated in the
+2. Combine chip confidence and region ([Tutorial 14](/tutorials/model-study/crop-regions/)): are low-confidence chips concentrated in the
    West and Northeast?
 
 ## Key takeaways
@@ -95,5 +95,5 @@ Average confidence per chip and correlate it with chip accuracy. Then ask how we
 - Confidence ranks pixels well: the top 50% are 89% accurate.
 - Chip mean confidence identifies the worst chips almost perfectly (AUROC 0.97).
 
-**Previous:** [Tutorial 7](/tutorials/model-study/crop-regions/) · **Next:** [Tutorial 9: Seed variance](/tutorials/model-study/seed-variance/)
+**Previous:** [Tutorial 14](/tutorials/model-study/crop-regions/) · **Next:** [Tutorial 16: Seed variance](/tutorials/model-study/seed-variance/)
 {% endraw %}

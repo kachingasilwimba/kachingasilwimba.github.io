@@ -4,9 +4,9 @@ title: "Small landslides — a Prithvi problem or everyone's problem?"
 permalink: /tutorials/model-study/landslide-small-vs-baselines/
 description: "Prithvi finds few landslides smaller than 0.1 ha. Before blaming its coarse patches, compare it with models that see every pixel, under fair conditions."
 track: model-study
-number: 2
-source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/02_landslide_small_vs_baselines.md
-image: /assets/portfolio/tutorials/A3_1_size_recall_as_run.webp
+number: 9
+source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/additional-analyses/tutorials/09_landslide_small_vs_baselines.md
+image: /assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-figures-A3-small-landslides-vs-baselines-A3-1-size-recall-as-run.webp
 ---
 {% raw %}
 > Prithvi finds few landslides smaller than 0.1 ha. Before blaming its coarse patches, compare it with models that see
@@ -69,7 +69,7 @@ Every run is scored on the same 2,074 landslides. The difference between two mod
 
 ## Results
 
-![As run](/assets/portfolio/tutorials/A3_1_size_recall_as_run.webp){: loading="lazy"}
+![As run](/assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-figures-A3-small-landslides-vs-baselines-A3-1-size-recall-as-run.webp){: loading="lazy"}
 
 **As run** (each at its own threshold), all training labels, landslides < 0.1 ha found:
 
@@ -82,7 +82,7 @@ Every run is scored on the same 2,074 landslides. The difference between two mod
 | Prithvi 300M-TL | 13% | 1 |
 | Prithvi 300M | 12% | 4 |
 
-![Equal precision](/assets/portfolio/tutorials/A3_2_size_recall_equal_precision.webp){: loading="lazy"}
+![Equal precision](/assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-figures-A3-small-landslides-vs-baselines-A3-2-size-recall-equal-precision.webp){: loading="lazy"}
 
 **At equal precision (0.60):** every model finds **8–11%** of the smallest landslides. U-Net minus Prithvi-300M is
 +0.4 percentage points, 95% interval [−2.0, +2.8]: no difference.
@@ -108,5 +108,5 @@ Every run is scored on the same 2,074 landslides. The difference between two mod
 - At equal precision, all six models find about the same 8–11% of landslides under 0.1 ha.
 - Improving small-landslide detection needs better data (resolution, labels), not a different backbone.
 
-**Previous:** [Tutorial 1](/tutorials/model-study/landslide-threshold/) · **Next:** [Tutorial 3: Errors by terrain](/tutorials/model-study/landslide-terrain/)
+**Previous:** [Tutorial 8](/tutorials/model-study/landslide-threshold/) · **Next:** [Tutorial 10: Errors by terrain](/tutorials/model-study/landslide-terrain/)
 {% endraw %}

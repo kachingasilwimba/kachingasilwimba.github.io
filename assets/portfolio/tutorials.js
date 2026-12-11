@@ -508,6 +508,8 @@
   // ------------------------------------------------------------------ explorer 3: hurricanes
   function stormsExplorer(slot, data) {
     let sid = "michael2018", xKey = "gust";
+    // Keep the original values and ranks. The source includes ratios greater than one.
+    const outageLabel = v => v === null ? "–" : fmt(v, 3) + (v > 1 ? " *" : "");
     const G = { hit: ["10 highest-gust units", COLORS.s2], control: ["10 lowest-gust units", COLORS.s1], other: ["other units", COLORS.other] };
     const chartHost = el("div", { class: "viz-chart" });
     const stats = el("div", { class: "viz-tiles" });
@@ -521,6 +523,7 @@
       el("div", { class: "viz-control viz-control-row" },
         segmented("Hurricane", Object.entries(data).map(([k, v]) => [k, `${v.name} ${v.year}`]), sid, (v) => { sid = v; update(); }),
         segmented("Compare with", [["gust", "Storm gust"], ["outage", "Power outages"]], xKey, (v) => { xKey = v; update(); })),
+      el("p", { class: "viz-note", text: "* Some recorded outage ratios exceed 1. Their denominators need verification. The chart and correlations use the original ratios, so treat outage comparisons as provisional." }),
       stats, legend(Object.values(G).map(([l, c]) => [c, l, "dot"])), chartHost, note, tableSlot);
 
     const tip = tooltip(chartHost);
@@ -534,8 +537,8 @@
       const h = 320, m = { l: 56, r: 18, t: 22, b: 42 };
       const x = linear(xlo - pad, xhi + pad, m.l, w - m.r), y = linear(-ylim, ylim, h - m.b, m.t);
       const s = frame(chartHost, { w, h, m, x, y, xTicks: niceTicks(xlo - pad, xhi + pad, 5), yTicks: niceTicks(-ylim, ylim, 4),
-        xFmt: (v) => (xKey === "outage" ? `${Math.round(v * 100)}%` : `${v}`), yFmt: (v) => v.toFixed(3),
-        xLabel: xKey === "gust" ? "storm gust (m/s)" : "peak share of customers without power", yLabel: "storm effect" });
+        xFmt: (v) => (xKey === "outage" ? fmt(v, 2) : `${v}`), yFmt: (v) => v.toFixed(3),
+        xLabel: xKey === "gust" ? "storm gust (m/s)" : "recorded outage ratio", yLabel: "storm effect" });
       s.setAttribute("role", "img");
       s.setAttribute("aria-label", `${st.name}: storm effect of each ${st.unit} against ${xKey}.`);
       s.append(svg("line", { x1: m.l, x2: w - m.r, y1: y(0), y2: y(0), stroke: COLORS.axis, "stroke-width": 1, "stroke-dasharray": "4 3" }));
@@ -543,7 +546,7 @@
         const c = svg("circle", { cx: x(u[xKey]), cy: y(u.effect), r: g === "other" ? 5 : 6.5, fill: G[g][1], stroke: COLORS.ring, "stroke-width": 2, tabindex: 0, class: "viz-dot" });
         const show = () => tip.show(x(u[xKey]), y(u.effect), `${u.name} (${G[g][0].replace(/^10 /, "").replace(/ units$/, "")})`,
           [[null, "storm effect", fmt(u.effect, 4)], [null, "m/s gust", u.gust === null ? "–" : fmt(u.gust, 1)],
-           [null, "customers out", u.outage === null ? "–" : `${Math.round(u.outage * 100)}%`], [null, "clear patches", u.patches.toLocaleString()]]);
+           [null, "outage ratio", outageLabel(u.outage)], [null, "clear patches", u.patches.toLocaleString()]]);
         c.addEventListener("pointerenter", show); c.addEventListener("focus", show);
         c.addEventListener("pointerleave", () => tip.hide()); c.addEventListener("blur", () => tip.hide());
         s.append(c);
@@ -565,8 +568,8 @@
         laura2020: "Laura: only the landfall core (Cameron, Calcasieu, Vermilion) stands out. Inland hit parishes in rice and pasture country are negative, so the 10-vs-10 test is not significant (p = 0.43).",
         michael2018: "Michael: the clearest footprint, and the effect follows the wind field (ρ = 0.72 with gust). But gust alone explains Michael's outages, so the embedding adds nothing beyond it (partial ρ = 0.04).",
       }[sid];
-      tableSlot.replaceChildren(tableView(`Hurricane ${st.name} ${st.year}: storm effect per ${st.unit}`, [st.unit[0].toUpperCase() + st.unit.slice(1), "Group", "Storm effect", "Gust (m/s)", "Customers out", "Clear patches"],
-        st.units.slice().sort((a, b) => b.effect - a.effect).map((u) => [u.name, u.group, fmt(u.effect, 4), u.gust === null ? "–" : fmt(u.gust, 1), u.outage === null ? "–" : `${Math.round(u.outage * 100)}%`, u.patches.toLocaleString()])));
+      tableSlot.replaceChildren(tableView(`Hurricane ${st.name} ${st.year}: storm effect per ${st.unit}`, [st.unit[0].toUpperCase() + st.unit.slice(1), "Group", "Storm effect", "Gust (m/s)", "Outage ratio", "Clear patches"],
+        st.units.slice().sort((a, b) => b.effect - a.effect).map((u) => [u.name, u.group, fmt(u.effect, 4), u.gust === null ? "–" : fmt(u.gust, 1), outageLabel(u.outage), u.patches.toLocaleString()])));
       redraw();
     }
     update();

@@ -1,27 +1,30 @@
 # kachingasilwimba.com
 
-Personal site of Kachinga Silwimba: data scientist working on machine learning, geospatial data, and scientific computing. Built with Jekyll and served by GitHub Pages.
+Kachinga Silwimba’s research portfolio and tutorials run on Jekyll and GitHub Pages.
 
 ## Structure
 
-| Path | What it holds |
+| Path | Purpose |
 | --- | --- |
-| `_pages/` | Pages: home (`about.html`), research, talks, data and software, writing, training, résumé, contact, 404 |
-| `_data/research.yml` | Publications, preprints, and SIAM News articles |
-| `_data/research_gallery.yml` | Research highlights carousel on the homepage |
-| `_data/activities.yml` | Talks, training, outreach, and Zenodo data/software |
-| `_layouts/portfolio.html` | The single site layout (header, nav, footer, meta tags) |
-| `_includes/` | Entry templates, research sub-navigation, gallery |
-| `assets/portfolio/` | Stylesheet, fonts, images, gallery script |
-| `assets/Kachinga_Silwimba_Resume.pdf` | Downloadable résumé |
-| `terratorch-learning-lab/` | Standalone TerraTorch / Prithvi-EO learning lab |
+| `_layouts/portfolio.html` | Shared navigation, metadata and footer |
+| `_includes/home-intro.html`, `_pages/about.html` | Homepage introduction, projects, satellite comparison and profile |
+| `_data/research.yml` | Publications and research writing, including citation details |
+| `_data/research_gallery.yml`, `_layouts/study.html` | Case studies, figure descriptions, credits and links |
+| `_data/activities.yml` | Talks, training, outreach, datasets and software |
+| `_pages/cv.html`, `assets/Kachinga_Silwimba_Resume.pdf` | Web and downloadable résumés |
+| `_data/tutorials.yml`, `_pages/tutorials/`, `_layouts/tutorial.html` | Tutorial index, lesson content and template |
+| `assets/portfolio/` | Fonts, images, styles, JavaScript and chart data |
+| `terratorch-learning-lab/` | Standalone TerraTorch and Prithvi-EO learning lab |
 
 ## Updating content
 
-Most updates only need a YAML edit:
+- Add a paper to `publications` in `_data/research.yml`. Set `kind: Journal article` for journal articles. Use a consistent topic and list authors in publication order, separated by commas with “, and ” before the last author. The library builds its filters and citations from these fields.
+- Set the optional `study` field to the matching project ID to link a publication to a case study. For a new project, add its figures to `_data/research_gallery.yml` and a page under `_pages/` using `emulation.html` as a template. Keep project and figure IDs stable for shared links.
+- Add talks, training and datasets to the matching lists in `_data/activities.yml`. Keep the web résumé and PDF in sync.
+- The homepage and tutorial charts share `assets/portfolio/tutorials/data/explorers.json`. Some recorded outage ratios exceed one. Verify the denominators before interpreting ratios as percentages or removing the provisional notice. The homepage uses wind gust and storm effect only.
+- The public tutorials link to private project repositories. Keep access labels up to date if their visibility changes.
 
-- **New paper:** add an entry at the top of `publications:` in `_data/research.yml`. Use `kind: Journal article` to list it under journal articles; anything else lists under preprints.
-- **New talk, training, article, or dataset:** add an entry at the top of the matching list in `_data/activities.yml`.
+The homepage photograph shows Hurricane Ida on August 28, 2021, taken from the International Space Station. Credit to [NASA / Johnson Space Center, ISS065-E-319769](https://images.nasa.gov/details/iss065e319769).
 
 ## Preview locally
 
@@ -30,4 +33,4 @@ bundle install
 bundle exec jekyll serve
 ```
 
-Then open http://localhost:4000.
+Open http://localhost:4000. Run `JEKYLL_ENV=production bundle exec jekyll build` to check the production build.

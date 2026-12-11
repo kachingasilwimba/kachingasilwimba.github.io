@@ -1,16 +1,20 @@
 {% assign item = include.item %}
-<li class="publication-item">
+<li class="publication-item" data-topic="{{ item.topic | escape }}" data-venue="{{ item.venue | escape }}" data-kind="{{ item.kind | escape }}">
   <span class="publication-year">{{ item.year }}</span>
   <article>
     <p class="publication-type">{{ item.venue | escape }} · {{ item.kind | escape }}</p>
     <h3><a href="{{ item.url | escape }}">{{ item.title | escape }}</a></h3>
     {% if item.authors %}<p class="publication-authors">{{ item.authors | escape }}</p>{% endif %}
     {% if item.summary %}<p class="publication-summary">{{ item.summary | escape }}</p>{% endif %}
-    {% if item.code or item.data %}
-      <div class="resource-links">
+    <div class="resource-links">
+        {% if item.study %}<a href="{{ '/research/' | append: item.study | append: '/' | relative_url }}">Case study</a>{% endif %}
         {% if item.code %}<a href="{{ item.code | escape }}" aria-label="Code for {{ item.title | escape }}">Code</a>{% endif %}
         {% if item.data %}<a href="{{ item.data | escape }}" aria-label="Data for {{ item.title | escape }}">Data</a>{% endif %}
-      </div>
-    {% endif %}
+        {% if page.url == '/publications/' %}
+        <button type="button" data-copy-citation hidden>Copy citation</button>
+        <a data-bib hidden>BibTeX ↓</a>
+        <span role="status"></span>
+        {% endif %}
+    </div>
   </article>
 </li>

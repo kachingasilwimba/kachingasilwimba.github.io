@@ -1,0 +1,22 @@
+---
+layout: portfolio
+---
+{% assign project = site.data.research_gallery | where: 'id', page.study | first %}
+<article class="page-shell case-study">
+  <header class="page-head">
+    <p class="kicker"><a href="{{ '/' | relative_url }}#research">← Research in figures</a> · {{ project.topic | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+    <p>{{ project.summary | escape }}</p>
+    <nav class="resource-links" aria-label="Study resources">
+      <a href="{{ project.paper | escape }}">{{ project.paper_label | default: "Read the paper" | escape }}</a>
+      {% for link in project.links %}<a href="{{ link.url | escape }}">{{ link.label | escape }}</a>{% endfor %}
+    </nav>
+  </header>
+  {% include portfolio-research-gallery.html project=project %}
+  <nav class="page-jump" aria-label="More research">
+    {% for study in site.data.research_gallery %}
+      {% unless study.id == project.id %}<a href="{{ '/research/' | append: study.id | append: '/' | relative_url }}">{{ study.topic | escape }} →</a>{% endunless %}
+    {% endfor %}
+    <a href="{{ '/publications/' | relative_url }}">All publications →</a>
+  </nav>
+</article>

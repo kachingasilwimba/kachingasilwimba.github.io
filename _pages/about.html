@@ -2,143 +2,101 @@
 layout: portfolio
 permalink: /
 title: Kachinga Silwimba
+image: /assets/portfolio/ida-medium.jpg
 description: Kachinga Silwimba is a postdoctoral research associate at UAlbany working on NASA-funded geospatial machine learning research for power outage prediction.
 redirect_from:
   - /wordpress/
   - /wordpress/index.html
 ---
 
-<section class="shell hero" aria-labelledby="home-title">
-  <div class="hero-copy">
-    <p class="kicker"><span class="signal" aria-hidden="true"></span> Data Scientist · University at Albany, SUNY</p>
-    <h1 id="home-title">Kachinga<br>Silwimba<span class="blue">.</span></h1>
-    <p class="hero-intro">I build machine learning models and scalable data workflows for complex scientific problems.</p>
-    <p class="hero-detail">I’m a postdoctoral research associate at UAlbany’s Atmospheric Sciences Research Center. I hold a Ph.D. in Computing with a concentration in Data Science from Boise State University.</p>
-    <div class="actions">
-      <a class="button primary" href="#work">Explore current work</a>
-      <a class="button secondary" href="{{ '/cv/' | relative_url }}">View résumé</a>
+  <section class="wrap studies" id="work" aria-labelledby="studies">
+    <div class="heading"><h2 id="studies">Selected work</h2><a class="link" href="{{ '/publications/' | relative_url }}">All publications <svg aria-hidden="true"><use href="#up"/></svg></a></div>
+    <article class="row" id="hurricanes">
+      <div class="description">
+        <p class="tag"><i></i>Hurricanes &amp; infrastructure</p>
+        <h3>What can satellites tell us after a hurricane?</h3>
+        <p>I compared satellite images before and after three hurricanes, using a storm-free year to account for seasonal changes.</p>
+        <p>For Michael, the biggest changes tended to occur where winds were strongest. For Ida and Laura, that relationship was much weaker.</p>
+        <p>Could we forecast outages before landfall? When I trained on two storms and tested on the third, adding pre-storm satellite features lowered the average correlation between predicted and observed outages.</p>
+        <div class="links"><a class="link" href="{{ '/tutorials/storm-embeddings/michael-and-model-comparison/' | relative_url }}">Read the analysis <svg aria-hidden="true"><use href="#up"/></svg></a><a class="link" href="{{ '/tutorials/storm-embeddings/prestorm-exposure/' | relative_url }}">See the forecast test <svg aria-hidden="true"><use href="#up"/></svg></a></div>
+      </div>
+      <figure id="chart" class="chart" data-source="{{ '/assets/portfolio/tutorials/data/explorers.json' | relative_url }}">
+        <div id="interactive-storms" hidden>
+        <div class="chooser" role="group" aria-label="Select a hurricane">
+          <button type="button" aria-pressed="true" data-storm="michael2018">Michael <span>2018</span></button>
+          <button type="button" aria-pressed="false" data-storm="laura2020">Laura <span>2020</span></button>
+          <button type="button" aria-pressed="false" data-storm="ida2021">Ida <span>2021</span></button>
+        </div>
+        <div id="stat" aria-live="polite"></div>
+        <div class="plot" id="plot"><svg id="scatter" role="img"></svg><div id="tip" hidden></div></div>
+        <p class="chart-key">Each dot represents one <span id="unit">county</span>. Above zero, the satellite model detected more change than in a storm-free year.</p>
+        <details id="raw"><summary>View data and method</summary>
+        <p>For each 480 m patch, I subtracted the change in Prithvi-EO 300M-TL embeddings in a comparison year from the change in the storm year. The figure shows regional averages for places with both measurements. Spearman’s ρ measures the strength and direction of a rank relationship. Values near zero indicate a weak relationship.</p>
+        <div class="table" tabindex="0" role="region" aria-label="Measurements by region"><table><thead><tr><th scope="col">Region</th><th scope="col">Gust (m/s)</th><th scope="col">Storm effect</th></tr></thead><tbody id="readings"></tbody></table></div>
+        <a class="link" href="{{ '/assets/portfolio/tutorials/data/explorers.json' | relative_url }}">Source data (JSON) <svg aria-hidden="true"><use href="#up"/></svg></a>
+        </details>
+        </div>
+        <p id="chart-fallback">Explore the findings in the full study. <a href="{{ '/tutorials/storm-embeddings/michael-and-model-comparison/' | relative_url }}">Read the three-storm comparison</a></p>
+      </figure>
+    </article>
+    <article class="row" id="vegetation">
+      <div class="description">
+        <p class="tag"><i></i>Land surface modeling · JAMES, 2026</p>
+        <h3>Can a neural network reproduce a land model’s predictions?</h3>
+        <p>I led the development of a model that estimates changes in leaf area and the uncertainty in those estimates. We trained it on 400 simulations of the Community Land Model (CLM5), varying 32 parameters.</p>
+        <p>On years and parameter settings it had never seen, the model achieved <strong>R² = 0.83</strong> against CLM5.</p>
+        <div class="links"><a class="link" href="{{ '/research/emulation/' | relative_url }}">Case study <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="https://doi.org/10.1029/2025MS005587">Paper <svg aria-hidden="true"><use href="#up"/></svg></a><a class="link" href="https://github.com/kachingasilwimba/clm5-lai-ppe-ednn">Code <svg aria-hidden="true"><use href="#up"/></svg></a><a class="link" href="https://doi.org/10.5281/zenodo.15170936">Data <svg aria-hidden="true"><use href="#up"/></svg></a><a href="https://doi.org/10.5281/zenodo.17418678" class="link">Reproduce figures <svg aria-hidden="true"><use href="#up"/></svg></a></div>
+      </div>
+      <figure class="paper"><a href="{{ '/assets/portfolio/land-surface-figure-2.webp' | relative_url }}" aria-label="Open the full-size validation figure"><img src="{{ '/assets/portfolio/land-surface-figure-2.webp' | relative_url }}" loading="lazy" width="1511" height="706" alt="Validation against CLM5. R-squared is 0.91 for new parameter settings, 0.83 for new years, and 0.83 when both are new."><span>Full size <svg aria-hidden="true"><use href="#up"/></svg></span></a>
+      <figcaption>Silwimba et al. (2026), Figure 2. Points on the dashed lines indicate exact agreement with CLM5.</figcaption></figure>
+    </article>
+    <div class="case-links" id="research">
+      <h3>Research in figures</h3>
+      {% for study in site.data.research_gallery %}
+        <a id="gallery-project-{{ study.id }}" href="{{ '/research/' | append: study.id | append: '/' | relative_url }}">
+          <span>{{ study.topic | escape }} <svg aria-hidden="true"><use href="#icon-next"/></svg></span>
+          <small>{{ study.figures.size }} figures · {{ study.area | escape }}</small>
+        </a>
+      {% endfor %}
     </div>
-  </div>
-  <figure class="hero-figure">
-    <div class="hero-media">
-      <img src="{{ '/assets/portfolio/snake-river.webp' | relative_url }}" alt="View from orbit of the Snake River’s American Falls Reservoir and patchwork cropland in Idaho" srcset="{{ '/assets/portfolio/snake-river-small.webp' | relative_url }} 840w, {{ '/assets/portfolio/snake-river.webp' | relative_url }} 1440w" sizes="(max-width: 740px) calc(100vw - 32px), 630px" width="1440" height="960" fetchpriority="high">
-    </div>
-    <figcaption><span>Snake River, Idaho</span><a href="https://science.nasa.gov/earth/earth-observatory/idahos-fields-and-flows-151951/">NASA Earth Observatory · JSC</a></figcaption>
-  </figure>
-</section>
-
-<section class="shell section work-section" id="work" aria-labelledby="work-title">
-  <div class="section-intro">
-    <h2 id="work-title">Current work</h2>
-    <p>I use Earth observation and machine learning to study how severe weather affects the power grid.</p>
-  </div>
-  <article class="research-note appointment" aria-labelledby="appointment-title">
-    <div>
-      <p class="kicker">NASA-funded research · <time datetime="2026-11-16">November 2026</time>–present</p>
-      <h3 id="appointment-title">Postdoctoral Research Associate</h3>
-      <p class="appointment-affiliation">Atmospheric Sciences Research Center<br>University at Albany, SUNY</p>
-    </div>
-    <div>
-      <p>I’m evaluating Prithvi-EO with 30-meter Harmonized Landsat–Sentinel-2 imagery and aligning satellite, weather, and power infrastructure data. The research aims to predict where weather-related outages may occur, how severe they could be, and how long restoration may take.</p>
-      <div class="resource-links"><a href="https://www.albany.edu/news-center/news/2026-ualbany-researchers-partner-nasa-build-ai-tool-predicting-power-outages">About the NASA-funded project</a></div>
-    </div>
-  </article>
-  <article class="current-project" aria-labelledby="lab-project-title">
-    <div class="current-copy">
-      <p class="kicker">Geospatial machine learning</p>
-      <h3 id="lab-project-title">TerraTorch Learning Lab</h3>
-      <p>I’m building a learning lab around IBM–NASA’s Prithvi-EO foundation model. The Python workflow converts multispectral satellite scenes into patch embeddings. The browser explorer puts embedding distances alongside visible imagery and a vegetation index so you can investigate how the same location changes across dates.</p>
-      <ul class="tags" aria-label="Technologies">
-        <li>Python</li><li>PyTorch</li><li>TerraTorch</li><li>Prithvi-EO</li>
-      </ul>
-      <div class="actions">
-        <a class="button light" href="{{ '/terratorch-learning-lab/' | relative_url }}">Open the lab</a>
-        <a class="text-link inverse" href="https://terratorch-learning-lab.duskynoodle32.chatgpt.site/#explorer">Open TerraTorch explorer</a>
-        <a class="text-link inverse" href="https://github.com/kachingasilwimba/terratorch-learning-lab">GitHub repository</a>
+  </section>
+  <section class="learning" id="lab" aria-labelledby="learn">
+    <div class="wrap">
+      <div class="row">
+        <div class="description">
+          <p class="tag"><i></i>TerraTorch Learning Lab</p>
+          <h2 id="learn">One landscape.<br>Two seasons.</h2>
+          <p>Drag the divider to compare January and July in northern Mexico. Then select a patch in the lab to see how its vegetation index changed and what the Prithvi model detected.</p>
+          <div class="actions"><a class="primary" href="{{ '/terratorch-learning-lab/#explorer' | relative_url }}">Open the patch explorer <svg aria-hidden="true"><use href="#icon-next"/></svg></a>
+            <a href="{{ '/terratorch-learning-lab/' | relative_url }}">Lab guide <svg aria-hidden="true"><use href="#icon-next"/></svg></a>
+          </div>
+        </div>
+        <figure class="demo">
+          <div class="slide" id="slide">
+            <img loading="lazy" src="{{ '/terratorch-learning-lab/assets/explorer-2018-201-true-color.webp' | relative_url }}" width="224" height="224" alt="Dark green circular fields in July">
+            <img loading="lazy" src="{{ '/terratorch-learning-lab/assets/explorer-2018-026-true-color.webp' | relative_url }}" width="224" height="224" alt="The same circular fields, much paler in January">
+            <span class="date">26 JAN 2018</span><span class="date">20 JUL 2018</span>
+            <span class="handle"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></span></span>
+            <input id="compare" hidden type="range" min="0" max="100" value="35" aria-label="How much of the January image is visible" aria-valuetext="35% January, 65% July">
+          </div>
+          <figcaption>NASA HLS · Northern Mexico · 30 m pixels</figcaption>
+        </figure>
+      </div>
+      <div class="heading"><h3>From the tutorials</h3><a class="link" href="{{ '/tutorials/' | relative_url }}">{% assign total = 0 %}{% for track in site.data.tutorials.tracks %}{% assign total = total | plus: track.items.size %}{% endfor %}All {{ total }} tutorials <svg aria-hidden="true"><use href="#up"/></svg></a></div>
+      <div class="list">
+        <a href="{{ '/tutorials/model-study/landslide-threshold/' | relative_url }}"><span>Beginner</span><b>Why do landslide maps miss small landslides?</b><span>3 min <svg aria-hidden="true"><use href="#up"/></svg></span></a>
+        <a href="{{ '/tutorials/model-study/crop-mapping-band-order/' | relative_url }}"><span>Intermediate</span><b>How a data-loading bug changed a crop map</b><span>4 min <svg aria-hidden="true"><use href="#up"/></svg></span></a>
+        <a href="{{ '/tutorials/storm-embeddings/prestorm-exposure/' | relative_url }}"><span>Advanced</span><b>Can a model trained on two storms predict outages in a third?</b><span>3 min <svg aria-hidden="true"><use href="#up"/></svg></span></a>
       </div>
     </div>
-    <figure class="current-figure">
-      <div class="scene-pair">
-        <div><img src="{{ '/terratorch-learning-lab/assets/explorer-2018-026-true-color.webp' | relative_url }}" alt="The HLS scene in January, with pale bare fields and dark water" width="224" height="224" loading="lazy"><span>26 Jan 2018</span></div>
-        <div><img src="{{ '/terratorch-learning-lab/assets/explorer-2018-201-true-color.webp' | relative_url }}" alt="The same HLS scene in July, with much greener fields" width="224" height="224" loading="lazy"><span>20 Jul 2018</span></div>
-      </div>
-      <figcaption>Two NASA HLS observations of the same scene in northern Mexico.</figcaption>
-    </figure>
-  </article>
-</section>
-
-<section class="shell section research-section" id="research" aria-labelledby="research-title">
-  <div class="section-intro">
-    <div><p class="kicker"><span class="signal" aria-hidden="true"></span> Research projects</p><h2 id="research-title">Models, data, and results</h2></div>
-    <a class="text-link" href="{{ '/publications/' | relative_url }}">Browse all research</a>
-  </div>
-  {% include portfolio-research-gallery.html %}
-</section>
-
-<section class="capabilities" aria-labelledby="skills-title">
-  <div class="shell section">
-    <div class="section-intro"><div><p class="kicker"><span class="signal" aria-hidden="true"></span> Technical skills</p><h2 id="skills-title">How I work</h2></div></div>
-    <div class="skill-grid">
-      <article>
-        <h3>Machine learning</h3>
-        <p>Build and evaluate models for geospatial prediction, from statistical baselines to deep learning.</p>
-        <ul>
-          <li>Apply CNNs, RNNs, and LSTMs to geospatial data and use evidential deep learning to estimate uncertainty in streamflow emulators.</li>
-          <li>Benchmark predictions with RMSE and Nash–Sutcliffe efficiency (NSE), and diagnose model bias.</li>
-        </ul>
-        <p class="tech-line">PyTorch · TensorFlow · Keras · scikit-learn · SHAP · TerraTorch</p>
-      </article>
-      <article>
-        <h3>Data engineering</h3>
-        <p>Build reproducible pipelines for large gridded and time-series datasets.</p>
-        <ul>
-          <li>Prepare model forcings and training data with quality checks, feature engineering, and alignment of spatial attributes.</li>
-          <li>Use chunked arrays and parallel processing to scale preprocessing for NetCDF and Zarr datasets.</li>
-        </ul>
-        <p class="tech-line">Python · SQL · Xarray · Dask · Spark · pandas · NumPy</p>
-      </article>
-      <article>
-        <h3>Scientific computing</h3>
-        <p>Run CLM5 simulation ensembles and train models on shared high-performance computing (HPC) systems.</p>
-        <ul>
-          <li>Schedule parallel workloads and optimize GPU training, data I/O, and memory use.</li>
-          <li>Containerize runs, track experiments, and document inputs so collaborators can reproduce results.</li>
-        </ul>
-        <p class="tech-line">Linux · Slurm · Docker · Singularity · MLflow</p>
-      </article>
+  </section>
+  <section class="wrap profile" id="contact" aria-labelledby="contact-title">
+    <img src="{{ '/assets/portfolio/portrait.webp' | relative_url }}" loading="lazy" width="640" height="800" alt="Kachinga Silwimba">
+    <div id="about"><div class="tag"><i></i>About me</div>
+    <h2 id="contact-title">Kachinga Silwimba</h2>
+    <p>I’m a postdoctoral research associate at the University at Albany’s Atmospheric Sciences Research Center, where I work on <a href="https://www.albany.edu/news-center/news/2026-ualbany-researchers-partner-nasa-build-ai-tool-predicting-power-outages">NASA-funded power outage research</a>. I earned my Ph.D. in Computing at Boise State University and studied streamflow across 69 snow-dominated basins at NSF NCAR.</p>
+    <p>I welcome research collaborations and industry opportunities in machine learning, data science and data engineering.</p>
+    <div class="actions"><a class="primary" href="mailto:{{ site.author.email }}">Email me <svg aria-hidden="true"><use href="#up"/></svg></a><a href="{{ '/assets/Kachinga_Silwimba_Resume.pdf' | relative_url }}">Résumé (PDF) <svg aria-hidden="true"><use href="#down"/></svg></a></div>
     </div>
-  </div>
-</section>
-
-<section class="section about-section" id="about" aria-labelledby="about-title">
-  <div class="shell about-profile">
-    <div class="about-copy">
-      <h2 id="about-title">Professional background</h2>
-      <p>I hold a Ph.D. in Computing with a concentration in Data Science from Boise State University, an M.Sc. in Mathematical Sciences from the African Institute for Mathematical Sciences, and a B.Sc. in Physics from Copperbelt University.</p>
-      <p>At Boise State and during research appointments at the NSF National Center for Atmospheric Research, I built reproducible data workflows and developed machine learning models for land-surface and hydrological simulations. I evaluated accuracy and uncertainty on held-out data and tested how well streamflow models transferred between basin groups.</p>
-
-      <div class="about-interests">
-        <h3>Career interests</h3>
-        <p>I am interested in industry and research roles in data science, machine learning engineering, and data engineering, including opportunities beyond the Earth sciences.</p>
-      </div>
-
-      <nav class="resource-links about-resources" aria-label="Professional resources">
-        <a href="{{ '/cv/' | relative_url }}">View résumé</a>
-        <a href="{{ '/talks/' | relative_url }}">Research talks</a>
-        <a href="{{ '/software/' | relative_url }}">Data and software</a>
-      </nav>
-    </div>
-    <figure class="about-portrait"><img src="{{ '/assets/portfolio/portrait.webp' | relative_url }}" alt="Kachinga Silwimba outdoors in a blue winter jacket" width="640" height="800" loading="lazy"></figure>
-  </div>
-</section>
-
-<section class="shell section contact-section" aria-labelledby="contact-title">
-  <div>
-    <h2 id="contact-title">Professional inquiries</h2>
-    <p>I welcome inquiries about industry opportunities and research collaborations.</p>
-  </div>
-  <div class="actions">
-    <a class="button primary" href="{{ '/contact/' | relative_url }}">Contact information</a>
-    <a class="button secondary" href="{{ '/assets/Kachinga_Silwimba_Resume.pdf' | relative_url }}">Download résumé (PDF)</a>
-  </div>
-</section>
+  </section>
+<script defer src="{{ '/assets/portfolio/home.js' | relative_url }}"></script>

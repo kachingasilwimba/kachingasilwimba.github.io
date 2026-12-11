@@ -15,10 +15,24 @@ description: Kachinga Silwimba’s journal articles, preprints, datasets, softwa
       <a href="#journal-articles">Journal articles</a>
       <a href="#other-research">Preprints and academic work</a>
       <a href="#research-writing">Research writing</a>
-      <a href="{{ site.author.scholar }}">Google Scholar ↗</a>
+      <a href="{{ site.author.scholar | escape }}">Google Scholar <svg aria-hidden="true"><use href="#up"/></svg></a>
     </nav>
   </header>
 
+  <form id="publication-filters" role="search" hidden>
+    <label>Find a publication
+      <input type="search" name="query" placeholder="Title, author, venue or year">
+    </label>
+    <label>Topic
+      <select name="topic">
+        <option value="">All topics</option>
+        {% assign topics = site.data.research.publications | concat: site.data.research.writing | map: "topic" | uniq | sort %}
+        {% for topic in topics %}<option>{{ topic | escape }}</option>{% endfor %}
+      </select>
+    </label>
+    <button type="reset">Reset</button>
+    <output aria-live="polite"></output>
+  </form>
   <section class="collection-section" id="journal-articles" aria-labelledby="journal-title">
     <h2 id="journal-title">Journal articles</h2>
     <ol class="publication-list">
@@ -59,3 +73,4 @@ description: Kachinga Silwimba’s journal articles, preprints, datasets, softwa
     </ul>
   </section>
 </div>
+<script defer src="{{ '/assets/portfolio/publications.js' | relative_url }}"></script>

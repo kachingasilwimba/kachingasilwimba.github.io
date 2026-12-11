@@ -20,10 +20,11 @@ layout: portfolio
       <span class="tutorial-track-status" data-track-status hidden></span>
     </div>
     <p class="tutorial-links">
-      <a href="{{ page.source }}">View on GitHub</a>
+      <a href="{{ page.source }}">Source on GitHub (access required)</a>
       <span aria-hidden="true">·</span>
-      <a href="{{ track.repo_tutorials }}">All tutorials in the repository</a>
+      <a href="{{ '/tutorials/' | relative_url }}#{{ track.id }}">Browse this tutorial series</a>
     </p>
+    <p class="repo-note">The tutorial and figures are public. Notebook and source links require access to the private project repository.</p>
   </header>
 
   <div class="tutorial-layout">
@@ -39,4 +40,4 @@ layout: portfolio
   </nav>
   <p class="tutorial-keys">Tip: use the <kbd>←</kbd> <kbd>→</kbd> arrow keys to move between tutorials.</p>
 </div>
-<script defer src="{{ '/assets/portfolio/tutorials.js' | relative_url }}" data-explorers="{{ '/assets/portfolio/tutorials/data/explorers.json' | relative_url }}"></script>
+<script defer src="{{ '/assets/portfolio/tutorials.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-explorers="{{ '/assets/portfolio/tutorials/data/explorers.json' | relative_url }}"></script>

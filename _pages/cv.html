@@ -11,10 +11,10 @@ redirect_from:
 <div class="page-shell">
 <article class="resume-page">
   <header class="resume-head">
-    <h1>Résumé</h1>
-    <p class="resume-name">Kachinga Silwimba</p>
+    <p class="kicker"><span class="signal" aria-hidden="true"></span>Résumé</p>
+    <h1>Kachinga Silwimba</h1>
     <p class="resume-headline">Data Scientist | Machine Learning &amp; Data Engineering</p>
-    <p class="resume-contact"><a href="mailto:kachingasilwimba@u.boisestate.edu">kachingasilwimba@u.boisestate.edu</a> · <a href="https://kachingasilwimba.com/">kachingasilwimba.com</a> · <a href="https://www.linkedin.com/in/kachinga-silwimba/">LinkedIn</a> · <a href="https://github.com/kachingasilwimba">GitHub</a></p>
+    <p class="resume-contact"><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a> · <a href="https://kachingasilwimba.com/">kachingasilwimba.com</a> · <a href="https://www.linkedin.com/in/kachinga-silwimba/">LinkedIn</a> · <a href="https://github.com/kachingasilwimba">GitHub</a></p>
     <p><a class="resume-download" href="{{ '/assets/Kachinga_Silwimba_Resume.pdf' | relative_url }}" download>Download résumé PDF</a></p>
     <p class="resume-summary">Data scientist with a Ph.D. in Computing and a NASA-funded postdoctoral appointment at University at Albany, SUNY. Current research combines satellite, weather, and power infrastructure data to study power outages. Experienced in uncertainty estimation, scientific machine learning, and scalable data processing on Linux and HPC.</p>
   </header>
@@ -37,6 +37,7 @@ redirect_from:
       <li>Evaluate Prithvi-EO with 30 m Harmonized Landsat–Sentinel-2 imagery.</li>
       <li>Align satellite, weather, and power infrastructure data to study outage location, severity, and restoration time.</li>
     </ul>
+    <p class="resume-refs"><a href="{{ '/' | relative_url }}#hurricanes">Hurricane comparison</a> · <a href="{{ '/tutorials/storm-embeddings/prestorm-exposure/' | relative_url }}">Forecast evaluation</a></p>
   </article>
   <article class="resume-item">
     <h3>NSF National Center for Atmospheric Research</h3>
@@ -45,7 +46,7 @@ redirect_from:
       <li>Built Python workflows on NCAR HPC to prepare land-model simulations, hydrologic observations, and basin attributes.</li>
       <li>Evaluated probabilistic streamflow emulators across 69 snow-dominated basins. Measured predictive skill, interval coverage, and transfer to data-sparse conditions.</li>
     </ul>
-    <p class="resume-refs"><a href="https://www.siam.org/publications/siam-news/articles/when-ensembles-teach-evidential-emulators-for-snowmelt-streamflow/">SIAM article</a></p>
+    <p class="resume-refs"><a href="https://www.siam.org/publications/siam-news/articles/when-ensembles-teach-evidential-emulators-for-snowmelt-streamflow/">SIAM article</a> · <a href="{{ '/research/streamflow/' | relative_url }}">Streamflow case study</a></p>
   </article>
   <article class="resume-item">
     <h3>Boise State University</h3>
@@ -73,7 +74,7 @@ redirect_from:
     <ul>
       <li>Built a Python lab and browser explorer that connect six-band satellite imagery to patch embeddings. Verified pretrained Prithvi-EO Tiny-TL inference on CPU with two public HLS observations.</li>
     </ul>
-    <p class="resume-refs"><a href="https://kachingasilwimba.com/terratorch-learning-lab/">Open the lab</a></p>
+    <p class="resume-refs"><a href="{{ '/terratorch-learning-lab/' | relative_url }}">Open the lab</a></p>
   </article>
   </section>
 

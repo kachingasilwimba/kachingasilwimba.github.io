@@ -2,16 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <link rel="canonical" href="https://kachingasilwimba.com/terratorch-learning-lab/">
+  <meta property="og:url" content="https://kachingasilwimba.com/terratorch-learning-lab/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:title" content="TerraTorch Learning Lab · Kachinga Silwimba">
+  <meta property="og:image" content="https://kachingasilwimba.com/terratorch-learning-lab/assets/earth.webp">
+  <meta property="og:description" content="Explore satellite imagery and compare Prithvi-EO features across two dates.">
+
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore real satellite imagery and run the Prithvi-EO foundation model with TerraTorch.">
   <meta name="theme-color" content="#0f1d3a">
   <title>TerraTorch Learning Lab · Prithvi-EO</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <script defer src="lab.js"></script>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
+  <nav class="back" aria-label="Portfolio"><div class="shell"><a href="../#lab">← Kachinga Silwimba</a><a href="../tutorials/">All tutorials →</a></div></nav>
   <header class="site-header" id="top">
     <div class="shell header-inner">
       <a href="#top" class="wordmark"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>TerraTorch <span class="wordmark-secondary">Learning Lab</span></span></a>
@@ -124,32 +133,32 @@
       <div class="section-heading">
         <p class="eyebrow"><span class="accent-line"></span> Python lab</p>
         <h2 id="setup-title">Run Prithvi-EO<br>on your machine.</h2>
-        <p>Use Python 3.12 and the CPU-friendly Prithvi-EO 2.0 Tiny-TL encoder. Start with synthetic scenes, then try the HLS examples you explored above. GitHub repository access is required to get the Python source.</p>
+        <p>Use Python 3.12 and the CPU-friendly Prithvi-EO 2.0 Tiny-TL encoder. Start with synthetic scenes, then try the HLS examples you explored above. The Python source is available on GitHub.</p>
         <a id="source-link" class="button secondary" href="https://github.com/kachingasilwimba/terratorch-learning-lab">Open the GitHub repository</a>
       </div>
       <div class="commands">
         <details class="command-step" open>
           <summary><span>Prepare the environment</span><span class="disclosure" aria-hidden="true"></span></summary>
           <div class="command-body"><p>From the lab directory, create and activate a virtual environment. The activation command below is for macOS and Linux. On Windows PowerShell, use <code>.venv\Scripts\Activate.ps1</code>.</p>
-            <div class="code-block"><pre><code id="install-code">python3.12 -m venv .venv
+            <div class="code-block"><pre tabindex="0"><code id="install-code">python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt</code></pre><button class="copy" type="button" data-copy="install-code">Copy</button></div>
             <p class="command-followup">Install the CPU encoder and geospatial dependencies. On Apple Silicon, run only the second command.</p>
-            <div class="code-block"><pre><code id="model-code">python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+            <div class="code-block"><pre tabindex="0"><code id="model-code">python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements-model.txt</code></pre><button class="copy" type="button" data-copy="model-code">Copy</button></div>
           </div>
         </details>
         <details class="command-step">
           <summary><span>Inspect and encode</span><span class="disclosure" aria-hidden="true"></span></summary>
           <div class="command-body"><p>Inspect the synthetic inputs offline after installation. The first encoder run fetches the pretrained weights, about 129 MB.</p>
-            <div class="code-block"><pre><code id="encode-code">python -m terratorch_lab inspect
+            <div class="code-block"><pre tabindex="0"><code id="encode-code">python -m terratorch_lab inspect
 python -m terratorch_lab encode</code></pre><button class="copy" type="button" data-copy="encode-code">Copy</button></div>
           </div>
         </details>
         <details class="command-step">
           <summary><span>Try the real HLS sample</span><span class="disclosure" aria-hidden="true"></span></summary>
           <div class="command-body"><p>Download and prepare two aligned scenes. Compare the encoder’s patch differences with the spectral differences you saw in the explorer.</p>
-            <div class="code-block"><pre><code id="sample-code">python -m terratorch_lab sample
+            <div class="code-block"><pre tabindex="0"><code id="sample-code">python -m terratorch_lab sample
 python -m terratorch_lab inspect --input lab-output/hls-sample.npz --output-dir lab-output/hls
 python -m terratorch_lab encode --input lab-output/hls-sample.npz --output-dir lab-output/hls</code></pre><button class="copy" type="button" data-copy="sample-code">Copy</button></div>
           </div>
@@ -162,6 +171,7 @@ python -m terratorch_lab encode --input lab-output/hls-sample.npz --output-dir l
     <div class="shell footer-inner">
       <a href="#top" class="wordmark"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>TerraTorch <span class="wordmark-secondary">Learning Lab</span></span></a>
       <nav aria-label="Resources">
+        <a href="https://terratorch-learning-lab.duskynoodle32.chatgpt.site/#explorer">Architecture explorer</a>
         <a href="https://github.com/torchgeo/terratorch">TerraTorch</a>
         <a href="https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-tiny-TL">Model card</a>
         <a href="https://hls.gsfc.nasa.gov/">NASA HLS</a>

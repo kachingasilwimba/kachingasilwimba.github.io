@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f1d3a">
+  <meta name="theme-color" content="#071321">
   {% assign description = page.description | default: site.description %}
-  {% assign social_image = page.image | default: "/assets/portfolio/snake-river.webp" %}
-  <title>{% if page.url == "/" %}Kachinga Silwimba · Data Scientist{% else %}{{ page.title | escape }} · Kachinga Silwimba{% endif %}</title>
+  {% assign social_image = page.image | default: "/assets/portfolio/ida-medium.jpg" %}
+  <title>{% if page.url == "/" %}Kachinga Silwimba · Geospatial Data Scientist{% else %}{{ page.title | escape }} · Kachinga Silwimba{% endif %}</title>
   <meta name="description" content="{{ description | escape }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{% if page.layout == 'tutorial' or page.layout == 'study' %}article{% else %}website{% endif %}">
   <meta property="og:site_name" content="Kachinga Silwimba">
-  <meta property="og:title" content="{% if page.url == '/' %}Kachinga Silwimba · Data Scientist{% else %}{{ page.title | escape }} · Kachinga Silwimba{% endif %}">
+  <meta property="og:title" content="{% if page.url == '/' %}Kachinga Silwimba · Geospatial Data Scientist{% else %}{{ page.title | escape }} · Kachinga Silwimba{% endif %}">
   <meta property="og:description" content="{{ description | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:image" content="{{ social_image | absolute_url }}">
@@ -19,7 +19,12 @@
   {% if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
   {% if page.sitemap == false %}<meta name="robots" content="noindex">{% endif %}
   <link rel="icon" type="image/png" href="{{ '/assets/portfolio/icon.png' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/portfolio/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="preload" href="{{ '/assets/portfolio/manrope-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  {% assign stylesheet = '/assets/portfolio/site.css' %}
+  {% if page.url == "/" %}{% assign stylesheet = '/assets/portfolio/home.css' %}{% endif %}
+  <link rel="stylesheet" href="{{ stylesheet | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script defer src="{{ '/assets/portfolio/navigation.js' | relative_url }}"></script>
+  {% if page.url == '/publications/' %}{% include publication-schema.html %}{% endif %}
   {% if page.url == "/" %}
   <script type="application/ld+json">
     {
@@ -35,42 +40,57 @@
       "url": {{ '/' | absolute_url | jsonify }},
       "image": {{ '/assets/portfolio/portrait.webp' | absolute_url | jsonify }},
       "sameAs": [
-        "https://www.linkedin.com/in/kachinga-silwimba/",
-        "https://github.com/kachingasilwimba",
-        "https://orcid.org/0009-0005-9013-1032"
+        {{ site.author.linkedin | jsonify }},
+        {{ site.author.github | jsonify }},
+        {{ site.author.orcid | jsonify }},
+        {{ site.author.scholar | jsonify }}
       ]
     }
   </script>
   {% endif %}
 </head>
-<body>
-  <a href="#main-content" class="skip-link">Skip to content</a>
-  <header class="masthead">
-    <div class="shell masthead-inner">
-      <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark" aria-hidden="true">KS</span><span>Kachinga Silwimba</span></a>
-      {% assign research_urls = "/publications/,/talks/,/software/,/writing/,/training/,/tutorials/" | split: "," %}
-      <nav class="nav" aria-label="Main navigation">
-        <a href="{{ '/' | relative_url }}#work">Work</a>
-        <a href="{{ '/publications/' | relative_url }}"{% if research_urls contains page.url or page.layout == 'tutorial' %} aria-current="page"{% endif %}>Research</a>
-        <a href="{{ '/terratorch-learning-lab/' | relative_url }}">Lab</a>
-        <a href="{{ '/cv/' | relative_url }}"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>Résumé</a>
-        <a class="nav-contact" href="{{ '/contact/' | relative_url }}"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a>
-      </nav>
-    </div>
+<body id="top"{% unless page.url == "/" or page.url == "/tutorials/" or page.layout == "tutorial" %} class="reading"{% endunless %}>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19M4 13l8 8 8-8"/></symbol>
+<symbol id="icon-next" viewBox="0 0 24 24"><path d="M2 12h19M13 4l8 8-8 8"/></symbol>
+<symbol id="orbit" viewBox="0 0 44 44"><circle cx="22" cy="22" r="16.5"/><ellipse cx="22" cy="22" rx="23" ry="7" transform="rotate(-40,22,22)"/><circle cx="36" cy="8" r="3.8" fill="#ffba71" stroke="#0b1523" stroke-width="1.4"/></symbol>
+</defs>
+</svg>
+  {% if page.url == "/" %}
+  <div class="cover">
+  <div class="space" role="region" aria-label="Hurricane Ida from orbit"><img src="{{ '/assets/portfolio/ida-medium.jpg' | relative_url }}" srcset="{{ '/assets/portfolio/ida-thumb.jpg' | relative_url }} 640w, {{ '/assets/portfolio/ida-medium.jpg' | relative_url }} 1280w, {{ '/assets/portfolio/ida-large.jpg' | relative_url }} 1920w" sizes="(max-width: 760px) 120vw, 80vw" width="1920" height="1280" alt="Hurricane Ida spiraling over the Gulf of Mexico, photographed from the International Space Station" fetchpriority="high"></div>
+  {% endif %}
+  <header class="wrap masthead">
+    <a class="brand" href="{{ '/' | relative_url }}"><svg class="logo" aria-hidden="true"><use href="#orbit"/></svg>{{ site.title }}</a>
+    <button type="button" id="menu" aria-controls="nav" aria-expanded="false" hidden>Menu <span></span></button>
+    <nav id="nav" aria-label="Main">
+      <a href="{{ '/' | relative_url }}#work"{% if page.layout == 'study' %} aria-current="location"{% endif %}>Work</a>
+      <a href="{{ '/publications/' | relative_url }}"{% if page.url == '/publications/' %} aria-current="page"{% endif %}>Publications</a>
+      <a href="{% if page.url == '/' %}#lab{% else %}{{ '/terratorch-learning-lab/' | relative_url }}{% endif %}">Lab</a>
+      <a href="{{ '/tutorials/' | relative_url }}"{% if page.url == '/tutorials/' %} aria-current="page"{% elsif page.layout == 'tutorial' %} aria-current="location"{% endif %}>Tutorials</a>
+      <a href="{{ '/cv/' | relative_url }}"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>Résumé</a>
+      <a href="{% if page.url == '/' %}#contact{% else %}{{ '/contact/' | relative_url }}{% endif %}" class="outline"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact <svg aria-hidden="true"><use href="{% if page.url == '/' %}#down{% else %}#up{% endif %}"/></svg></a>
+    </nav>
   </header>
+  {% if page.url == "/" %}
+    {% include home-intro.html %}
+  </div>
+  {% endif %}
   <main id="main-content" tabindex="-1">
     {{ content }}
   </main>
   <footer class="footer">
-    <div class="shell footer-inner">
-      <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark" aria-hidden="true">KS</span><span>Kachinga Silwimba</span></a>
+    <div class="wrap">
+      <a class="brand" href="{{ '/' | relative_url }}"><svg class="logo" aria-hidden="true"><use href="#orbit"/></svg>{{ site.title }}</a>
       <nav aria-label="Professional profiles">
-        <a href="{{ site.author.linkedin }}">LinkedIn</a>
         <a href="{{ site.author.github }}">GitHub</a>
         <a href="{{ site.author.scholar | escape }}">Google Scholar</a>
         <a href="{{ site.author.orcid }}">ORCID</a>
+        <a href="{{ site.author.linkedin }}">LinkedIn</a>
       </nav>
-      <p class="footer-note">© {{ site.time | date: "%Y" }} Kachinga Silwimba</p>
     </div>
   </footer>
 </body>

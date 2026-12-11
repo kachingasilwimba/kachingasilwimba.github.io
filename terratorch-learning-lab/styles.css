@@ -1,11 +1,17 @@
+@font-face {
+  font-family: Manrope;
+  src: url("../assets/portfolio/manrope-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
 :root {
   color-scheme: dark;
-  --paper: #0f1d3a;
+  --paper: #0a1b2f;
   --ink: #eef2fb;
   --muted: #b3bfd6;
   --line: #2f4572;
-  --deep: #091530;
-  --accent: #ff9e6b;
+  --deep: #071321;
+  --accent: #ffb367;
   --amber: #ffd08b;
   --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
   --sans: "Manrope", "Aptos", system-ui, sans-serif;
@@ -18,7 +24,7 @@ body, button, input, select { font-variant-ligatures: no-common-ligatures; } /* 
 a { color: inherit; }
 button, input, select { font: inherit; }
 button, select, summary, input[type=checkbox], input[type=radio] { cursor: pointer; }
-button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visible, input:focus-visible {
+pre:focus-visible, button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visible, input:focus-visible {
   outline: 3px solid #ffb27a; outline-offset: 4px;
 }
 [hidden] { display: none !important; }
@@ -48,8 +54,8 @@ h1 em { font-style: normal; color: var(--accent); }
 .hero-intro { max-width: 35rem; margin-bottom: 1.7rem; color: var(--muted); font-size: clamp(1.025rem, 1.55vw, 1.19rem); }
 .hero-actions { display: flex; gap: .65rem; flex-wrap: wrap; }
 .button { display: inline-flex; align-items: center; justify-content: center; padding: .66rem .95rem; min-height: 47px; border: 1px solid transparent; border-radius: 5px; font-weight: 800; font-size: .92rem; text-decoration: none; }
-.primary { background: #3a62f0; color: white; }
-.primary:hover { background: #5279ff; }
+.primary { background: var(--accent); color: var(--deep); }
+.primary:hover { background: #ffd0a3; }
 .secondary { border-color: #4a608e; }
 .secondary:hover { background: #1e3560; }
 .hero-figure { margin: 0; }
@@ -193,3 +199,7 @@ footer { border-top: 1px solid var(--line); }
 
 /* navy theme: explorer band sits a shade deeper than the page */
 .explorer-section { border-block: 1px solid var(--line); }
+
+.setup-section > * { min-width: 0; }
+.back { background: #091530; color: #bcd2f1; font-size: .86rem; } .back .shell{display:flex;justify-content:space-between}.back a {min-height:44px;display:flex;align-items:center;text-decoration:none}.back a:hover{text-decoration:underline}
+@media(max-width:400px){.site-header .header-inner {flex-wrap:wrap;justify-content:center;gap:8px;padding:12px 0}.site-header nav{gap:24px}.wordmark-secondary{display:inline}}

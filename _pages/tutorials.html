@@ -8,14 +8,17 @@ description: Step-by-step, interactive tutorials on Prithvi-EO-2.0 geospatial fo
   <header class="page-head tutorials-hero">
     <p class="kicker"><span class="signal" aria-hidden="true"></span> Research · Tutorials</p>
     <h1>Learn Prithvi-EO-2.0 by <span class="blue">doing the analysis</span></h1>
-    <p class="tutorials-lead">Step-by-step guides through two research projects with NASA and IBM's geospatial foundation model: fine-tuning it to map landslides and crops, and using it frozen to measure hurricane damage. Each tutorial asks one question, shows the real code and reads the real results.</p>
+    <p class="tutorials-lead">Fine-tune NASA and IBM’s geospatial model to map landslides and crops, or use it to measure changes after hurricanes. Each lesson starts with a question and walks through the code and results.</p>
     <dl class="tut-stats">
       <div><dt>tutorials</dt><dd>{{ total }}</dd></div>
       <div><dt>research projects</dt><dd>2</dd></div>
       <div><dt>Prithvi backbones compared</dt><dd>4</dd></div>
       <div><dt>hurricanes analysed</dt><dd>3</dd></div>
     </dl>
-    {% include portfolio-subnav.html %}
+    <nav class="page-jump" aria-label="Start learning">
+      <a href="#explore">Try the interactive charts ↓</a>
+      <a href="{{ '/terratorch-learning-lab/#explorer' | relative_url }}">Open the satellite lab →</a>
+    </nav>
   </header>
 
   <section class="tut-progress" data-progress aria-label="Your progress" hidden></section>
@@ -54,7 +57,7 @@ description: Step-by-step, interactive tutorials on Prithvi-EO-2.0 geospatial fo
     <div class="track-head">
       <p class="track-kicker">Project {{ forloop.index }}</p>
       <h2 id="{{ track.id }}-title">{{ track.title }}</h2>
-      <p class="tutorial-track-blurb">{{ track.blurb }} <a href="{{ track.repo_tutorials }}">Code and notebooks on GitHub</a>.</p>
+      <p class="tutorial-track-blurb">{{ track.blurb }} <a href="{{ track.repo_tutorials }}">Code and notebooks on GitHub (private)</a>.</p>
       <div class="track-progress" data-track-progress hidden>
         <div class="track-bar"><span data-bar></span></div>
         <p data-bar-text></p>
@@ -116,4 +119,4 @@ description: Step-by-step, interactive tutorials on Prithvi-EO-2.0 geospatial fo
     </div>
   </section>
 </div>
-<script defer src="{{ '/assets/portfolio/tutorials.js' | relative_url }}" data-explorers="{{ '/assets/portfolio/tutorials/data/explorers.json' | relative_url }}"></script>
+<script defer src="{{ '/assets/portfolio/tutorials.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-explorers="{{ '/assets/portfolio/tutorials/data/explorers.json' | relative_url }}"></script>

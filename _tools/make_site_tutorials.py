@@ -110,8 +110,7 @@ def convert(track):
             kind = "tree" if (root / rel).is_dir() else "blob"
             return f"[{text}]({repo_url}/{kind}/{branch}/{rel})"
         body = re.sub(r"(?<!!)\[([^\]]+)\]\(([^)]+)\)", link, body)
-        body = body.replace("(c)", "(c&#8203;)")
-        body = body.replace("| | |\n|---|---|\n", "", 1)   # header-less key/value table on the site      # kramdown would turn "(c)" into ©
+        body = body.replace("| | |\n|---|---|\n", "", 1)   # header-less key/value table on the site
         # notebook paths written as code in the table (not links) stay as text
 
         PAGES.joinpath(track).mkdir(parents=True, exist_ok=True)

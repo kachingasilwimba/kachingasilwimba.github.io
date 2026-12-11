@@ -73,7 +73,7 @@ Average confidence per chip and correlate it with chip accuracy. Then ask how we
 | 50% | 89.2% |
 | 20% | 97.0% |
 
-- **Chips (c&#8203;):** chip mean confidence vs chip accuracy, Spearman **ρ = 0.93**. It finds the 10% worst chips with
+- **Chips (c):** chip mean confidence vs chip accuracy, Spearman **ρ = 0.93**. It finds the 10% worst chips with
   **AUROC 0.97**.
 
 ## Interpreting the result

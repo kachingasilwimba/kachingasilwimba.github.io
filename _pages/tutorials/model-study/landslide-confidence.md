@@ -86,7 +86,7 @@ for w in np.arange(0.02, 0.30, 0.02):
 - **(b)** Summed probabilities rank tiles with landslides by their landslide area with Spearman ρ = 0.79. But tiles
   with **no** landslide still get a summed area of about 700–1,000 pixels (the horizontal band at the left): a small
   background probability summed over 16,384 pixels adds up.
-- **(c&#8203;)** Flagging the **4.9%** of pixels closest to the threshold captures **62%** of all pixel errors.
+- **(c)** Flagging the **4.9%** of pixels closest to the threshold captures **62%** of all pixel errors.
 
 ## Interpreting the result
 

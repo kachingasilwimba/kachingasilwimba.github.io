@@ -14,6 +14,7 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.62 var(--sans); }
+body, button, input, select { font-variant-ligatures: no-common-ligatures; } /* keep "(c)" literal in Manrope */
 a { color: inherit; }
 button, input, select { font: inherit; }
 button, select, summary, input[type=checkbox], input[type=radio] { cursor: pointer; }

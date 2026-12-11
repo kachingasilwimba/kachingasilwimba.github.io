@@ -93,7 +93,7 @@ grey one is 0.5.
 - **(a) Landslides found, by size.** Large landslides (> 1 ha, dark lines) are found at almost any threshold. The
   smallest (< 0.1 ha, lightest line) fall from 55% at 0.10 to 20% at 0.325 and 10% at 0.5.
 - **(b) False alarms.** False-alarm objects rise steeply as the threshold drops: 755 at 0.5, 1,305 at 0.325, 3,245 at 0.10.
-- **(c&#8203;) Pixel scores.** F1 and IoU are flat between about 0.3 and 0.5: moving the threshold there hardly changes the
+- **(c) Pixel scores.** F1 and IoU are flat between about 0.3 and 0.5: moving the threshold there hardly changes the
   headline score but changes the small-landslide count by a factor of two.
 
 | Threshold | Pixel F1 | Pixel IoU | < 0.1 ha found | False-alarm objects |
@@ -117,7 +117,7 @@ grey one is 0.5.
 
 ## Try it yourself
 
-1. Add a curve for **object precision** (share of predicted objects that touch a real landslide) to panel (c&#8203;). At which
+1. Add a curve for **object precision** (share of predicted objects that touch a real landslide) to panel (c). At which
    threshold do half of the predicted objects become real?
 2. Use a **size-aware rule**: keep predicted objects smaller than 10 pixels only if their mean probability is above a
    higher threshold. Does it cut false alarms without losing large landslides?

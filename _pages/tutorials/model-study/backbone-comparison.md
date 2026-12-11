@@ -7,6 +7,9 @@ track: model-study
 number: 3
 source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/03_backbone_comparison.md
 image: /assets/portfolio/tutorials/model-study--multicrop-model-comparison-figures-figC1-multicrop-scores-by-model.webp
+minutes: 3
+level: "Intermediate"
+compute: "8 training runs (one per backbone and task, 70–110 min each); the comparison notebooks run on CPU in minutes"
 ---
 {% raw %}
 > Fine-tune all four Prithvi-EO-2.0 encoders (300M, 300M-TL, 600M, 600M-TL) with an identical recipe, then compare

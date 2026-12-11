@@ -7,6 +7,9 @@ track: model-study
 number: 11
 source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/11_landslide_confidence.md
 image: /assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-figures-A8-landslide-confidence-A8-1-landslide-calibration.webp
+minutes: 3
+level: "Beginner"
+compute: "CPU, under 1 minute"
 ---
 {% raw %}
 > A map is more useful when it also says where it is unsure. This tutorial checks whether the model's probabilities

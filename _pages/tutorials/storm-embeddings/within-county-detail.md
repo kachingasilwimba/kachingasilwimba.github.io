@@ -7,6 +7,9 @@ track: storm-embeddings
 number: 6
 source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/tutorials/06_within_county_detail.md
 image: /assets/portfolio/tutorials/storm-embeddings--figures-ida2021-prithvi-eo-v2-300-tl-fig8-within-county.webp
+minutes: 3
+level: "Advanced"
+compute: "CPU, minutes per storm"
 ---
 {% raw %}
 > At county level the embedding mostly re-measures the wind. Downscaling county outage predictions needs something

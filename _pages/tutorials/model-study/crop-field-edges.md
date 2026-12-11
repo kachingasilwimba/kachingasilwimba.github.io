@@ -7,6 +7,9 @@ track: model-study
 number: 13
 source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/13_crop_field_edges.md
 image: /assets/portfolio/tutorials/model-study--multicrop-additional-600m-tl-figures-A6-field-edges-A6-1-field-edges.webp
+minutes: 3
+level: "Beginner"
+compute: "CPU, under 1 minute"
 ---
 {% raw %}
 > Many crop-map errors sit on the border between two classes, where a 30 m pixel mixes both and the label itself is

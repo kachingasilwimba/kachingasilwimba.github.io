@@ -7,6 +7,9 @@ track: model-study
 number: 15
 source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/15_crop_confidence.md
 image: /assets/portfolio/tutorials/model-study--multicrop-additional-600m-tl-figures-A8-crop-confidence-A8-1-crop-confidence.webp
+minutes: 3
+level: "Beginner"
+compute: "CPU, under 1 minute"
 ---
 {% raw %}
 > For every pixel, the crop model reports how sure it is of the class it picked. If that confidence tracks accuracy,

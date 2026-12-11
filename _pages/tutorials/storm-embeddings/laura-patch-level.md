@@ -7,6 +7,9 @@ track: storm-embeddings
 number: 4
 source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/tutorials/04_laura_patch_level.md
 image: /assets/portfolio/tutorials/storm-embeddings--figures-laura2020-prithvi-eo-v2-300-tl-fig7-patch-level.webp
+minutes: 3
+level: "Intermediate"
+compute: "CPU, minutes (no new model runs)"
 ---
 {% raw %}
 > The whole-chip filter that worked for Ida leaves Laura's landfall parishes with no usable chip. Scoring parishes

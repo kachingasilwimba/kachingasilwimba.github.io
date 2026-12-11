@@ -7,6 +7,9 @@ track: model-study
 number: 14
 source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/14_crop_regions.md
 image: /assets/portfolio/tutorials/model-study--multicrop-additional-600m-tl-figures-A7-regional-accuracy-A7-1-regional-accuracy.webp
+minutes: 3
+level: "Intermediate"
+compute: "CPU, about 1 minute (optional GPU part: about 1 minute more)"
 ---
 {% raw %}
 > A single test score averages over very different places. Splitting it by region, and by distance to the nearest

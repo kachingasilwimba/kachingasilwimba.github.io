@@ -7,6 +7,9 @@ track: model-study
 number: 4
 source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/04_landslide_seed_variance.md
 image: /assets/portfolio/tutorials/model-study--landslide-model-comparison-seed-variance-figures-figS1-seed-scores.webp
+minutes: 3
+level: "Intermediate"
+compute: "6 extra training runs (seeds 1–3 for each model, about 1 h each), then CPU"
 ---
 {% raw %}
 > The backbone comparison used one training run per model. Here 300M and 600M-TL are each trained four times with

@@ -7,6 +7,10 @@ track: model-study
 number: 5
 source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/05_baselines_label_efficiency.md
 image: /assets/portfolio/tutorials/model-study--multicrop-label-efficiency-figures-figL2-label-efficiency-curves.webp
+minutes: 3
+level: "Advanced"
+compute: "72 GPU training runs, packed into 7 Slurm jobs"
+explorer: labels
 ---
 {% raw %}
 > Compare Prithvi-EO-2.0-300M with two standard baselines, an ImageNet ResNet-50 and a U-Net trained from scratch,
@@ -84,6 +88,8 @@ Each job runs a baseline's learning-rate search first, then its runs, so later r
 - It is ahead of the ImageNet ResNet by about 0.04–0.05 IoU with few labels, but no interval excludes zero.
 
 ![Prithvi minus each baseline, landslides](/assets/portfolio/tutorials/model-study--landslide-label-efficiency-figures-figL3-prithvi-advantage.webp){: loading="lazy"}
+
+<div class="explorer-slot" data-explorer="labels"></div>
 
 ## Interpreting the result
 

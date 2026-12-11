@@ -7,6 +7,10 @@ track: storm-embeddings
 number: 5
 source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/tutorials/05_michael_and_model_comparison.md
 image: /assets/portfolio/tutorials/storm-embeddings--figures-michael2018-prithvi-eo-v2-300-tl-fig7-patch-level.webp
+minutes: 3
+level: "Intermediate"
+compute: "Download, composites and embeddings as in Tutorials 1–2; notebooks on CPU"
+explorer: storms
 ---
 {% raw %}
 > Run the same pipeline on Hurricane Michael in Florida, the first storm outside Louisiana, compare the three storms,
@@ -77,6 +81,8 @@ differences (Cohen's d) and **rank** correlations, with paired bootstraps over p
 
 The 600M-TL effects are about 27% smaller in absolute value, a scale difference between embedding spaces, not a
 difference in what the models detect.
+
+<div class="explorer-slot" data-explorer="storms"></div>
 
 ## Interpreting the result
 

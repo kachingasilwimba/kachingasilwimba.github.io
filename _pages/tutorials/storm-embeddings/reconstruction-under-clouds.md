@@ -7,6 +7,9 @@ track: storm-embeddings
 number: 9
 source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/tutorials/09_reconstruction_under_clouds.md
 image: /assets/portfolio/tutorials/storm-embeddings--figures-ida2021-explained-e2-fig1-warmup-clear.webp
+minutes: 4
+level: "Intermediate"
+compute: "1 GPU, minutes per storm"
 ---
 {% raw %}
 > Prithvi was pre-trained to repaint hidden patches. Here the full masked autoencoder (encoder + decoder) is given

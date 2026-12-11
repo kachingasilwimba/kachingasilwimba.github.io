@@ -7,6 +7,9 @@ track: storm-embeddings
 number: 8
 source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/tutorials/08_embeddings_step_by_step.md
 image: /assets/portfolio/tutorials/storm-embeddings--figures-michael2018-explained-e1-fig2-tile-overview.webp
+minutes: 3
+level: "Beginner"
+compute: "1 GPU for a few minutes"
 ---
 {% raw %}
 > Rebuild the storm signal in the simplest possible way: two single satellite images per year, one tile, one chip at

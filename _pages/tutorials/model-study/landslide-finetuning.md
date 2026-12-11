@@ -7,6 +7,9 @@ track: model-study
 number: 1
 source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/01_landslide_finetuning.md
 image: /assets/portfolio/tutorials/model-study--landslide-prithvi-eo-v2-600-tl-figures-fig1-dataset-overview.webp
+minutes: 4
+level: "Beginner"
+compute: "1 A100 GPU, about 70 minutes for 40 epochs (600M-TL)"
 ---
 {% raw %}
 > Take a pre-trained Prithvi-EO-2.0 encoder, add a decoder, train both on Landslide4Sense, and evaluate the result

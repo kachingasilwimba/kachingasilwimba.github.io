@@ -7,6 +7,9 @@ track: storm-embeddings
 number: 11
 source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/tutorials/11_storm_signal_by_encoder_block.md
 image: /assets/portfolio/tutorials/storm-embeddings--notebooks-cross-storm-encoder-blocks-figures-A1-storm-signal-by-block.webp
+minutes: 5
+level: "Intermediate"
+compute: "GPU, about 5–7 minutes per storm; notebook on CPU, a few minutes"
 ---
 {% raw %}
 > The storm study measures how much each 480 m patch changed across a hurricane, using the **last** layer of the frozen

@@ -13,6 +13,11 @@ tracks:
         question: ""
         level: "Beginner"
         compute: ""
+        part: "Start here"
+        thumb: ""
+        takeaway: ""
+        minutes: 4
+        gpu: false
       - number: 1
         title: "Fine-tuning Prithvi-EO-2.0 for landslide mapping"
         url: /tutorials/model-study/landslide-finetuning/
@@ -20,6 +25,11 @@ tracks:
         question: "How well does a fine-tuned Prithvi-EO-2.0 model map landslides in Sentinel-2 imagery?"
         level: "Beginner"
         compute: "1 A100 GPU, about 70 minutes for 40 epochs (600M-TL)"
+        part: "Part 1 · Fine-tuning and comparing backbones"
+        thumb: "/assets/portfolio/tutorials/model-study--landslide-prithvi-eo-v2-600-tl-figures-fig1-dataset-overview--thumb.webp"
+        takeaway: "Fine-tuned 600M-TL reaches landslide IoU 0.42 and finds two thirds of landslides, but few of the smallest ones."
+        minutes: 4
+        gpu: true
       - number: 2
         title: "Multi-temporal crop mapping, and the band-order bug"
         url: /tutorials/model-study/crop-mapping-band-order/
@@ -27,6 +37,11 @@ tracks:
         question: "How well does Prithvi-EO-2.0 map crops from a three-date time series, and does it use the dates?"
         level: "Intermediate"
         compute: "1 A100 GPU, about 70 minutes for 50 epochs (300M-TL)"
+        part: "Part 1 · Fine-tuning and comparing backbones"
+        thumb: "/assets/portfolio/tutorials/model-study--multicrop-prithvi-eo-v2-300-tl-figures-fig3-phenology--thumb.webp"
+        takeaway: "The model depends on the time series (−0.20 to −0.28 mIoU with one date) but hardly on the date/location inputs (−0.005)."
+        minutes: 4
+        gpu: true
       - number: 3
         title: "Comparing four Prithvi-EO-2.0 backbones fairly"
         url: /tutorials/model-study/backbone-comparison/
@@ -34,6 +49,11 @@ tracks:
         question: "Does a bigger encoder, or date/location pre-training (-TL), give better landslide or crop maps?"
         level: "Intermediate"
         compute: "8 training runs (one per backbone and task, 70–110 min each); the comparison notebooks run on CPU in minutes"
+        part: "Part 1 · Fine-tuning and comparing backbones"
+        thumb: "/assets/portfolio/tutorials/model-study--multicrop-model-comparison-figures-figC1-multicrop-scores-by-model--thumb.webp"
+        takeaway: "600M helps crops by +0.020 mIoU; no backbone wins on landslides; TL pre-training adds nothing on either task."
+        minutes: 3
+        gpu: false
       - number: 4
         title: "How much does retraining change the landslide score?"
         url: /tutorials/model-study/landslide-seed-variance/
@@ -41,6 +61,11 @@ tracks:
         question: "Is seed-to-seed variation as large as the gaps between backbones, and does 600M-TL still beat 300M once it is counted?"
         level: "Intermediate"
         compute: "6 extra training runs (seeds 1–3 for each model, about 1 h each), then CPU"
+        part: "Part 1 · Fine-tuning and comparing backbones"
+        thumb: "/assets/portfolio/tutorials/model-study--landslide-model-comparison-seed-variance-figures-figS1-seed-scores--thumb.webp"
+        takeaway: "A noisy validation split makes checkpoint selection part of the seed noise."
+        minutes: 3
+        gpu: false
       - number: 5
         title: "Does Prithvi beat standard models, and does it need fewer labels?"
         url: /tutorials/model-study/baselines-label-efficiency/
@@ -48,6 +73,11 @@ tracks:
         question: "Is a geospatial foundation model better than ordinary models, especially when labels are scarce?"
         level: "Advanced"
         compute: "72 GPU training runs, packed into 7 Slurm jobs"
+        part: "Part 1 · Fine-tuning and comparing backbones"
+        thumb: "/assets/portfolio/tutorials/model-study--multicrop-label-efficiency-figures-figL2-label-efficiency-curves--thumb.webp"
+        takeaway: "Landslides: a from-scratch U-Net matches Prithvi at every budget."
+        minutes: 3
+        gpu: true
       - number: 6
         title: "The landslide model, step by step"
         url: /tutorials/model-study/landslide-step-by-step/
@@ -55,6 +85,11 @@ tracks:
         question: "What happens inside the fine-tuned model, and where does it work or fail?"
         level: "Beginner"
         compute: "1 GPU for a few minutes (nothing is trained; the checkpoint from Tutorial 1 is loaded)"
+        part: "Part 2 · Inside the fine-tuned 600M-TL models"
+        thumb: "/assets/portfolio/tutorials/model-study--landslide-explained-600m-tl-figures-L1-the-data--thumb.webp"
+        takeaway: "Errors are mostly edges, thin parts and small landslides, plus bright bare ground."
+        minutes: 3
+        gpu: true
       - number: 7
         title: "The crop model, step by step"
         url: /tutorials/model-study/crop-step-by-step/
@@ -62,6 +97,11 @@ tracks:
         question: "How does the model turn a season of images into a crop map, and does it really use the season?"
         level: "Beginner"
         compute: "1 GPU for a few minutes (nothing is trained)"
+        part: "Part 2 · Inside the fine-tuned 600M-TL models"
+        thumb: "/assets/portfolio/tutorials/model-study--multicrop-explained-600m-tl-figures-C1-the-data--thumb.webp"
+        takeaway: "The model depends on the season (−0.21 to −0.29 mIoU with one date), not on the date/location inputs (−0.002)."
+        minutes: 3
+        gpu: true
       - number: 8
         title: "Choosing a threshold for landslide maps"
         url: /tutorials/model-study/landslide-threshold/
@@ -69,6 +109,11 @@ tracks:
         question: "How does the threshold trade small-landslide detection against false alarms?"
         level: "Beginner"
         compute: "CPU, under 1 minute"
+        part: "Part 3 · Follow-up analyses (A2–A9)"
+        thumb: "/assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-figures-A4-threshold-and-small-landslides-A4-1-threshold-tradeoff--thumb.webp"
+        takeaway: "Figure L5(b) uses the validation-tuned threshold (0.325), not 0.5."
+        minutes: 3
+        gpu: false
       - number: 9
         title: "Small landslides — a Prithvi problem or everyone's problem?"
         url: /tutorials/model-study/landslide-small-vs-baselines/
@@ -76,6 +121,11 @@ tracks:
         question: "Do models with full-resolution features (U-Net, ResNet) find more small landslides than Prithvi?"
         level: "Intermediate"
         compute: "CPU, about 2 minutes"
+        part: "Part 3 · Follow-up analyses (A2–A9)"
+        thumb: "/assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-figures-A3-small-landslides-vs-baselines-A3-1-size-recall-as-run--thumb.webp"
+        takeaway: "Improving small-landslide detection needs better data (resolution, labels), not a different backbone."
+        minutes: 3
+        gpu: false
       - number: 10
         title: "Landslide errors by terrain"
         url: /tutorials/model-study/landslide-terrain/
@@ -83,6 +133,11 @@ tracks:
         question: "Where (by slope and elevation) are the false alarms and misses? Does a slope filter help?"
         level: "Intermediate"
         compute: "GPU once (validation predictions, then cached), about 2 minutes"
+        part: "Part 3 · Follow-up analyses (A2–A9)"
+        thumb: "/assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-figures-A2-errors-by-slope-A2-1-errors-by-terrain--thumb.webp"
+        takeaway: "For this model, slope does not separate false alarms from real landslides."
+        minutes: 3
+        gpu: true
       - number: 11
         title: "Can the landslide probabilities be trusted?"
         url: /tutorials/model-study/landslide-confidence/
@@ -90,6 +145,11 @@ tracks:
         question: "Are the 600M-TL landslide probabilities calibrated, and can they flag errors for review?"
         level: "Beginner"
         compute: "CPU, under 1 minute"
+        part: "Part 3 · Follow-up analyses (A2–A9)"
+        thumb: "/assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-figures-A8-landslide-confidence-A8-1-landslide-calibration--thumb.webp"
+        takeaway: "Summed probabilities overestimate area where there are no landslides."
+        minutes: 3
+        gpu: false
       - number: 12
         title: "Which date matters for crop mapping?"
         url: /tutorials/model-study/crop-dates/
@@ -97,6 +157,11 @@ tracks:
         question: "Which of the three dates matters most, and does the model use the order of the dates?"
         level: "Intermediate"
         compute: "GPU, about 3 minutes"
+        part: "Part 3 · Follow-up analyses (A2–A9)"
+        thumb: "/assets/portfolio/tutorials/model-study--multicrop-additional-600m-tl-figures-A5-which-date-matters-A5-1-which-date-matters--thumb.webp"
+        takeaway: "The model uses the position of each image, not the date inputs, to know the season."
+        minutes: 3
+        gpu: true
       - number: 13
         title: "Field edges or real confusions?"
         url: /tutorials/model-study/crop-field-edges/
@@ -104,6 +169,11 @@ tracks:
         question: "How many errors are at class boundaries, and how good is the model away from them?"
         level: "Beginner"
         compute: "CPU, under 1 minute"
+        part: "Part 3 · Follow-up analyses (A2–A9)"
+        thumb: "/assets/portfolio/tutorials/model-study--multicrop-additional-600m-tl-figures-A6-field-edges-A6-1-field-edges--thumb.webp"
+        takeaway: "Interior scores describe the easy 27% of pixels; report them alongside, not instead of, the overall score."
+        minutes: 3
+        gpu: false
       - number: 14
         title: "Does crop accuracy hold up across US regions?"
         url: /tutorials/model-study/crop-regions/
@@ -111,6 +181,11 @@ tracks:
         question: "Does accuracy differ by region, and does it drop far from the training data?"
         level: "Intermediate"
         compute: "CPU, about 1 minute (optional GPU part: about 1 minute more)"
+        part: "Part 3 · Follow-up analyses (A2–A9)"
+        thumb: "/assets/portfolio/tutorials/model-study--multicrop-additional-600m-tl-figures-A7-regional-accuracy-A7-1-regional-accuracy--thumb.webp"
+        takeaway: "There is no general drop in accuracy with distance; only the few chips more than 40 km away score lower."
+        minutes: 3
+        gpu: true
       - number: 15
         title: "Can the crop model's confidence be trusted?"
         url: /tutorials/model-study/crop-confidence/
@@ -118,6 +193,11 @@ tracks:
         question: "Is the confidence calibrated, and can it flag wrong pixels and bad chips?"
         level: "Beginner"
         compute: "CPU, under 1 minute"
+        part: "Part 3 · Follow-up analyses (A2–A9)"
+        thumb: "/assets/portfolio/tutorials/model-study--multicrop-additional-600m-tl-figures-A8-crop-confidence-A8-1-crop-confidence--thumb.webp"
+        takeaway: "Chip mean confidence identifies the worst chips almost perfectly (AUROC 0.97)."
+        minutes: 3
+        gpu: false
       - number: 16
         title: "Is a bigger model really better? Seed variance"
         url: /tutorials/model-study/seed-variance/
@@ -125,6 +205,11 @@ tracks:
         question: "Is the 600M model's advantage over 300M on crop mapping larger than seed-to-seed variation?"
         level: "Advanced"
         compute: "4 GPU training runs (about 1.2 h for 300M and 2 h for 600M on an A100, run in parallel), then CPU, under 1 minute"
+        part: "Part 3 · Follow-up analyses (A2–A9)"
+        thumb: "/assets/portfolio/tutorials/model-study--multicrop-model-comparison-seed-variance-figures-A9-1-crop-seed-variance--thumb.webp"
+        takeaway: "For crop mapping, 600M beats 300M by +0.023 mIoU [+0.019, +0.026], well beyond seed noise."
+        minutes: 3
+        gpu: true
   - id: storm-embeddings
     title: "Prithvi storm embeddings"
     blurb: "Measuring hurricane damage with frozen Prithvi-EO-2.0 embeddings for Hurricanes Ida, Laura and Michael, from the HLS download and cloud-free composites to gust and outage statistics, within-county detail, pre-storm exposure, reconstruction under clouds and encoder depth."
@@ -138,6 +223,11 @@ tracks:
         question: ""
         level: "Beginner"
         compute: ""
+        part: "Start here"
+        thumb: ""
+        takeaway: ""
+        minutes: 3
+        gpu: false
       - number: 1
         title: "Downloading HLS imagery and building cloud-free composites"
         url: /tutorials/storm-embeddings/hls-download-and-composites/
@@ -145,6 +235,11 @@ tracks:
         question: "How do we get one clean, comparable image of every tile before and after the storm, and in a normal year?"
         level: "Beginner"
         compute: "CPU only: download up to a day (16 parallel streams), composites a few hours on 8 cores"
+        part: "Part 1 · The pipeline"
+        thumb: "/assets/portfolio/tutorials/storm-embeddings--figures-ida2021-prithvi-eo-v2-300-tl-fig2-composite-quality--thumb.webp"
+        takeaway: "Record clear-observation counts and water frequency with every composite; later steps filter on them."
+        minutes: 3
+        gpu: false
       - number: 2
         title: "From composites to embeddings and a storm effect"
         url: /tutorials/storm-embeddings/embeddings-and-storm-effect/
@@ -152,6 +247,11 @@ tracks:
         question: "How do we turn four images of a place into one number for \"how much more did it change than usual\"?"
         level: "Beginner"
         compute: "1 GPU, about 7 minutes for Ida with 300M-TL (9 minutes with 600M-TL)"
+        part: "Part 1 · The pipeline"
+        thumb: "/assets/portfolio/tutorials/storm-embeddings--figures-ida2021-prithvi-eo-v2-300-tl-fig3-tile-T15RYP--thumb.webp"
+        takeaway: "Filter chips on cloud gaps and water before scoring."
+        minutes: 3
+        gpu: true
       - number: 3
         title: "Detecting Hurricane Ida's footprint, and relating it to gusts and outages"
         url: /tutorials/storm-embeddings/ida-detection/
@@ -159,6 +259,11 @@ tracks:
         question: "Does the embedding change detect Ida, follow its gust, and help explain outages?"
         level: "Intermediate"
         compute: "CPU, a few minutes"
+        part: "Part 2 · Three hurricanes"
+        thumb: "/assets/portfolio/tutorials/storm-embeddings--figures-ida2021-prithvi-eo-v2-300-tl-fig5-hit-vs-control--thumb.webp"
+        takeaway: "Small samples call for rank statistics, bootstrap intervals and permutation tests."
+        minutes: 3
+        gpu: false
       - number: 4
         title: "When clouds win: Hurricane Laura and the patch-level cloud mask"
         url: /tutorials/storm-embeddings/laura-patch-level/
@@ -166,6 +271,11 @@ tracks:
         question: "Can we score a storm when scattered clouds remove whole chips, and does Laura's result match Ida's?"
         level: "Intermediate"
         compute: "CPU, minutes (no new model runs)"
+        part: "Part 2 · Three hurricanes"
+        thumb: "/assets/portfolio/tutorials/storm-embeddings--figures-laura2020-prithvi-eo-v2-300-tl-fig7-patch-level--thumb.webp"
+        takeaway: "Always check whether a null result is a coverage failure."
+        minutes: 3
+        gpu: false
       - number: 5
         title: "A third storm (Michael), and 300M-TL vs 600M-TL"
         url: /tutorials/storm-embeddings/michael-and-model-comparison/
@@ -173,6 +283,11 @@ tracks:
         question: "Does the method transfer to a new state and storm type, and does model size matter?"
         level: "Intermediate"
         compute: "Download, composites and embeddings as in Tutorials 1–2; notebooks on CPU"
+        part: "Part 2 · Three hurricanes"
+        thumb: "/assets/portfolio/tutorials/storm-embeddings--figures-michael2018-prithvi-eo-v2-300-tl-fig7-patch-level--thumb.webp"
+        takeaway: "300M-TL and 600M-TL rank units almost identically (ρ ≥ 0.98); use 300M-TL."
+        minutes: 3
+        gpu: false
       - number: 6
         title: "Within-county detail: does the storm effect show what the gust field cannot?"
         url: /tutorials/storm-embeddings/within-county-detail/
@@ -180,6 +295,11 @@ tracks:
         question: "Does the storm effect vary inside parishes/counties more than noise does, and differently from gust?"
         level: "Advanced"
         compute: "CPU, minutes per storm"
+        part: "Part 3 · Beyond parish averages"
+        thumb: "/assets/portfolio/tutorials/storm-embeddings--figures-ida2021-prithvi-eo-v2-300-tl-fig8-within-county--thumb.webp"
+        takeaway: "The detail follows vegetation loss, not gust; validating it for outages needs feeder-level or outage-map data."
+        minutes: 3
+        gpu: false
       - number: 7
         title: "Pre-storm embeddings as exposure features for outage forecasts"
         url: /tutorials/storm-embeddings/prestorm-exposure/
@@ -187,6 +307,11 @@ tracks:
         question: "Do pre-storm Prithvi embeddings capture vulnerability, and do they improve outage prediction for a new storm?"
         level: "Advanced"
         compute: "CPU, minutes"
+        part: "Part 3 · Beyond parish averages"
+        thumb: "/assets/portfolio/tutorials/storm-embeddings--figures-cross-storm-prithvi-eo-v2-300-tl-fig-prestorm-exposure--thumb.webp"
+        takeaway: "Evaluate forecast features with leave-one-storm-out, never only within the storms you trained on."
+        minutes: 3
+        gpu: false
       - number: 8
         title: "Prithvi storm embeddings, step by step"
         url: /tutorials/storm-embeddings/embeddings-step-by-step/
@@ -194,6 +319,11 @@ tracks:
         question: "What exactly happens between a satellite image and a \"storm effect\" number?"
         level: "Beginner"
         compute: "1 GPU for a few minutes"
+        part: "Part 4 · Explaining the method"
+        thumb: "/assets/portfolio/tutorials/storm-embeddings--figures-michael2018-explained-e1-fig2-tile-overview--thumb.webp"
+        takeaway: "Single-date and composite results agree (ρ = 0.83) where single dates are clear."
+        minutes: 3
+        gpu: true
       - number: 9
         title: "Can Prithvi fill clouds and show the damage underneath?"
         url: /tutorials/storm-embeddings/reconstruction-under-clouds/
@@ -201,6 +331,11 @@ tracks:
         question: "If clouds hide part of a post-storm image, does Prithvi's reconstruction recover the damage?"
         level: "Intermediate"
         compute: "1 GPU, minutes per storm"
+        part: "Part 4 · Explaining the method"
+        thumb: "/assets/portfolio/tutorials/storm-embeddings--figures-ida2021-explained-e2-fig1-warmup-clear--thumb.webp"
+        takeaway: "The main analysis is right to use only observed clear pixels."
+        minutes: 4
+        gpu: true
       - number: 10
         title: "The publication figures, and how to read them"
         url: /tutorials/storm-embeddings/publication-figures/
@@ -208,6 +343,11 @@ tracks:
         question: "How do the project's results fit into a small set of figures, and where does each one come from?"
         level: "Beginner"
         compute: "1 GPU, a few minutes"
+        part: "Part 4 · Explaining the method"
+        thumb: "/assets/portfolio/tutorials/storm-embeddings--figures-publication-E1-how-an-embedding-is-made--thumb.webp"
+        takeaway: "E-figures: the storm signal, and why the baseline matters. R-figures: what reconstruction can and cannot show."
+        minutes: 3
+        gpu: true
       - number: 11
         title: "Measuring hurricane damage at different depths of the Prithvi encoder"
         url: /tutorials/storm-embeddings/storm-signal-by-encoder-block/
@@ -215,3 +355,8 @@ tracks:
         question: "Is the hurricane signal stronger at an intermediate encoder block than at the last one?"
         level: "Intermediate"
         compute: "GPU, about 5–7 minutes per storm; notebook on CPU, a few minutes"
+        part: "Part 4 · Explaining the method"
+        thumb: "/assets/portfolio/tutorials/storm-embeddings--notebooks-cross-storm-encoder-blocks-figures-A1-storm-signal-by-block--thumb.webp"
+        takeaway: "For hurricane damage, the block barely changes the result; Ida's block 6 outage signal is a lead to test on more storms."
+        minutes: 5
+        gpu: true

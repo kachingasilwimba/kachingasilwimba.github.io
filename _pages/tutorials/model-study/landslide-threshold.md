@@ -7,6 +7,10 @@ track: model-study
 number: 8
 source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/08_landslide_threshold.md
 image: /assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-figures-A4-threshold-and-small-landslides-A4-1-threshold-tradeoff.webp
+minutes: 3
+level: "Beginner"
+compute: "CPU, under 1 minute"
+explorer: threshold
 ---
 {% raw %}
 > A segmentation model outputs a probability for every pixel; a map needs a yes/no. Where you cut decides which
@@ -97,6 +101,8 @@ grey one is 0.5.
 | 0.50 (default) | 0.593 | 0.421 | 10% | 755 |
 | 0.325 (validation-tuned) | 0.596 | 0.425 | 20% | 1,305 |
 | 0.10 | 0.43 | — | 55% | 3,245 |
+
+<div class="explorer-slot" data-explorer="threshold"></div>
 
 ## Interpreting the result
 

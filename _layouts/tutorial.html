@@ -6,11 +6,19 @@ layout: portfolio
 {% for it in items %}{% if it.url == page.url %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}
 {% assign prev_i = idx | minus: 1 %}
 {% assign next_i = idx | plus: 1 %}
-<div class="page-shell tutorial-page">
+{% capture track_urls %}{% for it in items %}{{ it.url | relative_url }} {% endfor %}{% endcapture %}
+<div class="page-shell tutorial-page" data-url="{{ page.url | relative_url }}" data-track-urls="{{ track_urls | strip }}">
   <header class="page-head tutorial-head">
     <p class="kicker"><span class="signal" aria-hidden="true"></span> <a href="{{ '/tutorials/' | relative_url }}#{{ track.id }}">Tutorials · {{ track.title }}</a></p>
-    <p class="tutorial-number">Tutorial {{ page.number }}</p>
+    <p class="tutorial-number">Tutorial {{ page.number }} <span aria-hidden="true">·</span> <span class="tutorial-of">{{ idx | plus: 1 }} of {{ items.size }}</span></p>
     <h1>{{ page.title }}</h1>
+    <div class="tutorial-meta-bar">
+      {% if page.level and page.level != "" %}<span class="pill"><span class="lvl lvl-{{ page.level | downcase }}" aria-hidden="true"></span>{{ page.level }}</span>{% endif %}
+      {% if page.minutes %}<span class="pill">{{ page.minutes }} min read</span>{% endif %}
+      {% if page.explorer %}<a class="pill pill-link" href="#interactive">Interactive chart inside ↓</a>{% endif %}
+      <button type="button" class="complete-btn" data-complete aria-pressed="false" hidden><span class="complete-check" aria-hidden="true"></span><span data-label>Mark as complete</span></button>
+      <span class="tutorial-track-status" data-track-status hidden></span>
+    </div>
     <p class="tutorial-links">
       <a href="{{ page.source }}">View on GitHub</a>
       <span aria-hidden="true">·</span>
@@ -18,12 +26,17 @@ layout: portfolio
     </p>
   </header>
 
-  <article class="content-prose tutorial-body">
-    {{ content }}
-  </article>
+  <div class="tutorial-layout">
+    <article class="content-prose tutorial-body">
+      {{ content | replace: '<div class="explorer-slot"', '<div id="interactive" class="explorer-slot"' }}
+    </article>
+    <aside class="tutorial-aside" data-toc-slot></aside>
+  </div>
 
   <nav class="tutorial-pager" aria-label="Tutorial navigation">
     {% if idx > 0 %}{% assign p = items[prev_i] %}<a class="pager-prev" href="{{ p.url | relative_url }}"><span>Previous</span>{{ p.number }}. {{ p.title }}</a>{% else %}<span></span>{% endif %}
     {% if next_i < items.size %}{% assign n = items[next_i] %}<a class="pager-next" href="{{ n.url | relative_url }}"><span>Next</span>{{ n.number }}. {{ n.title }}</a>{% else %}<a class="pager-next" href="{{ '/tutorials/' | relative_url }}"><span>Done</span>All tutorials</a>{% endif %}
   </nav>
+  <p class="tutorial-keys">Tip: use the <kbd>←</kbd> <kbd>→</kbd> arrow keys to move between tutorials.</p>
 </div>
+<script defer src="{{ '/assets/portfolio/tutorials.js' | relative_url }}" data-explorers="{{ '/assets/portfolio/tutorials/data/explorers.json' | relative_url }}"></script>

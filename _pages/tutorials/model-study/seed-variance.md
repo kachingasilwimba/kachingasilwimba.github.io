@@ -7,6 +7,9 @@ track: model-study
 number: 16
 source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/16_seed_variance.md
 image: /assets/portfolio/tutorials/model-study--multicrop-model-comparison-seed-variance-figures-A9-1-crop-seed-variance.webp
+minutes: 3
+level: "Advanced"
+compute: "4 GPU training runs (about 1.2 h for 300M and 2 h for 600M on an A100, run in parallel), then CPU, under 1 minute"
 ---
 {% raw %}
 > Training the same model twice with a different random seed gives a slightly different score. A comparison between

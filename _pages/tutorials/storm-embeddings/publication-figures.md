@@ -7,6 +7,9 @@ track: storm-embeddings
 number: 10
 source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/tutorials/10_publication_figures.md
 image: /assets/portfolio/tutorials/storm-embeddings--figures-publication-E1-how-an-embedding-is-made.webp
+minutes: 3
+level: "Beginner"
+compute: "1 GPU, a few minutes"
 ---
 {% raw %}
 > Nine figures summarise the project: five on storm embeddings (E1–E5) and four on reconstruction under clouds

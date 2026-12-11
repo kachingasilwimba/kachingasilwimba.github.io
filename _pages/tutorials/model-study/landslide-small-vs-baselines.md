@@ -7,6 +7,9 @@ track: model-study
 number: 9
 source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/09_landslide_small_vs_baselines.md
 image: /assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-figures-A3-small-landslides-vs-baselines-A3-1-size-recall-as-run.webp
+minutes: 3
+level: "Intermediate"
+compute: "CPU, about 2 minutes"
 ---
 {% raw %}
 > Prithvi finds few landslides smaller than 0.1 ha. Before blaming its coarse patches, compare it with models that see

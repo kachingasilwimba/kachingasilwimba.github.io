@@ -7,6 +7,9 @@ track: model-study
 number: 2
 source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/02_crop_mapping_band_order.md
 image: /assets/portfolio/tutorials/model-study--multicrop-prithvi-eo-v2-300-tl-figures-fig3-phenology.webp
+minutes: 4
+level: "Intermediate"
+compute: "1 A100 GPU, about 70 minutes for 50 epochs (300M-TL)"
 ---
 {% raw %}
 > Fine-tune Prithvi-EO-2.0 on three HLS images from one growing season to map 13 crop and land-cover classes. Along

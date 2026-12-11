@@ -6,6 +6,9 @@ description: "How the study is organised, the few ideas every notebook shares, a
 track: model-study
 number: 0
 source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/00_getting_started.md
+minutes: 4
+level: "Beginner"
+compute: ""
 ---
 {% raw %}
 > How the study is organised, the few ideas every notebook shares, and how to run them on the cluster.

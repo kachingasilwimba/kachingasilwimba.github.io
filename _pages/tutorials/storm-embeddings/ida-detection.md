@@ -7,6 +7,9 @@ track: storm-embeddings
 number: 3
 source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/tutorials/03_ida_detection.md
 image: /assets/portfolio/tutorials/storm-embeddings--figures-ida2021-prithvi-eo-v2-300-tl-fig5-hit-vs-control.webp
+minutes: 3
+level: "Intermediate"
+compute: "CPU, a few minutes"
 ---
 {% raw %}
 > Score every Louisiana parish with the storm effect, then ask three questions: are hit parishes different from

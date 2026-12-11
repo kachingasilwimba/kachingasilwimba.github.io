@@ -7,6 +7,9 @@ track: storm-embeddings
 number: 7
 source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/tutorials/07_prestorm_exposure.md
 image: /assets/portfolio/tutorials/storm-embeddings--figures-cross-storm-prithvi-eo-v2-300-tl-fig-prestorm-exposure.webp
+minutes: 3
+level: "Advanced"
+compute: "CPU, minutes"
 ---
 {% raw %}
 > Post-storm change only exists after landfall. A forecast needs information available *before* landfall. This

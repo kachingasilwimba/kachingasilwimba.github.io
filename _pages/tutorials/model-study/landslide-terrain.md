@@ -7,6 +7,9 @@ track: model-study
 number: 10
 source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/10_landslide_terrain.md
 image: /assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-figures-A2-errors-by-slope-A2-1-errors-by-terrain.webp
+minutes: 3
+level: "Intermediate"
+compute: "GPU once (validation predictions, then cached), about 2 minutes"
 ---
 {% raw %}
 > The landslide model sees only six optical bands, but the dataset also has slope and elevation. Are the model's false

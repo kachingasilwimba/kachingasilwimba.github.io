@@ -7,6 +7,9 @@ track: storm-embeddings
 number: 1
 source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/tutorials/01_hls_download_and_composites.md
 image: /assets/portfolio/tutorials/storm-embeddings--figures-ida2021-prithvi-eo-v2-300-tl-fig2-composite-quality.webp
+minutes: 3
+level: "Beginner"
+compute: "CPU only: download up to a day (16 parallel streams), composites a few hours on 8 cores"
 ---
 {% raw %}
 > Find every Harmonized Landsat–Sentinel-2 (HLS) image of the storm area in four windows, download only the bands

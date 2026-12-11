@@ -7,6 +7,9 @@ track: model-study
 number: 12
 source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/12_crop_dates.md
 image: /assets/portfolio/tutorials/model-study--multicrop-additional-600m-tl-figures-A5-which-date-matters-A5-1-which-date-matters.webp
+minutes: 3
+level: "Intermediate"
+compute: "GPU, about 3 minutes"
 ---
 {% raw %}
 > The crop model sees three images from one growing season. Changing the inputs at test time, without retraining,

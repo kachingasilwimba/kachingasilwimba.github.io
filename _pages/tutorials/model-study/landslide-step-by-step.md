@@ -7,6 +7,9 @@ track: model-study
 number: 6
 source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/06_landslide_step_by_step.md
 image: /assets/portfolio/tutorials/model-study--landslide-explained-600m-tl-figures-L1-the-data.webp
+minutes: 3
+level: "Beginner"
+compute: "1 GPU for a few minutes (nothing is trained; the checkpoint from Tutorial 1 is loaded)"
 ---
 {% raw %}
 > Follow one Sentinel-2 tile through the fine-tuned Prithvi-EO-2.0-600M-TL model: bands in, patches, tokens inside

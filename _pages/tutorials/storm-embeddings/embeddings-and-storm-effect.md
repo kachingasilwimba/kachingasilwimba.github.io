@@ -7,6 +7,9 @@ track: storm-embeddings
 number: 2
 source: https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/tutorials/02_embeddings_and_storm_effect.md
 image: /assets/portfolio/tutorials/storm-embeddings--figures-ida2021-prithvi-eo-v2-300-tl-fig3-tile-T15RYP.webp
+minutes: 3
+level: "Beginner"
+compute: "1 GPU, about 7 minutes for Ida with 300M-TL (9 minutes with 600M-TL)"
 ---
 {% raw %}
 > Cut every composite into 224 × 224 chips, run the frozen Prithvi encoder on each, and turn the before/after

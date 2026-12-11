@@ -7,6 +7,9 @@ track: model-study
 number: 7
 source: https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/tutorials/07_crop_step_by_step.md
 image: /assets/portfolio/tutorials/model-study--multicrop-explained-600m-tl-figures-C1-the-data.webp
+minutes: 3
+level: "Beginner"
+compute: "1 GPU for a few minutes (nothing is trained)"
 ---
 {% raw %}
 > Follow one HLS chip, seen on three dates of the 2022 season, through the fine-tuned Prithvi-EO-2.0-600M-TL crop

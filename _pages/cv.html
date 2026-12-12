@@ -34,8 +34,14 @@ redirect_from:
     <h3>Atmospheric Sciences Research Center, University at Albany, SUNY</h3>
     <p class="resume-meta"><strong>Postdoctoral Research Associate — NASA-Funded Research</strong> <span>Nov 2026–Present</span></p>
     <ul>
-      <li>Evaluate Prithvi-EO with 30 m Harmonized Landsat–Sentinel-2 imagery.</li>
-      <li>Align satellite, weather, and power infrastructure data to study outage location, severity, and restoration time.</li>
+      <li>Evaluate IBM–NASA’s Prithvi-EO-2.0 geospatial foundation model on 30 m Harmonized Landsat–Sentinel-2 imagery, combining satellite, weather, and power infrastructure data to study outage location, severity, and restoration time.</li>
+      <li>Benchmarked four Prithvi-EO-2.0 backbones (300M and 600M, with and without temporal–location embeddings), fine-tuned with TerraTorch, for landslide segmentation and multi-temporal crop mapping. The 600M model raised crop mIoU by 0.023 (95% CI 0.019–0.026) across seeds.</li>
+      <li>Found and fixed a band-ordering bug in TerraTorch’s multi-temporal data loading. The fix raised crop-mapping mIoU from 0.463 to 0.510, more than any choice of backbone.</li>
+      <li>Ran 72 label-efficiency experiments against ResNet-50 and U-Net baselines. For crop mapping, Prithvi trained on 25% of the labels outperformed both baselines trained on all of them.</li>
+      <li>Used multi-seed runs and bootstrap tests to show that landslide differences between backbones were within run-to-run noise (SD ≈ 0.02 IoU), avoiding a model choice the data did not support.</li>
+      <li>Built a Slurm pipeline on GPU HPC that downloads HLS imagery, creates cloud-free composites, and extracts Prithvi embeddings for Hurricanes Ida, Laura, and Michael. For Michael, embedding change tracked peak gusts (ρ = 0.72) and power outages (ρ = 0.63).</li>
+      <li>Showed that Prithvi’s cloud gap-filling recovers 94–97% of storm-related vegetation loss when part of the post-storm scene is visible, but only 5–9% when the scene is fully hidden.</li>
+      <li>Assessed model calibration (expected calibration error 0.04); confidence scores flagged the worst 10% of crop-map chips with AUROC 0.97.</li>
     </ul>
     <p class="resume-refs"><a href="{{ '/' | relative_url }}#hurricanes">Hurricane comparison</a> · <a href="{{ '/tutorials/storm-embeddings/prestorm-exposure/' | relative_url }}">Forecast evaluation</a></p>
   </article>

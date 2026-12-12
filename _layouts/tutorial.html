@@ -7,37 +7,122 @@ layout: portfolio
 {% assign prev_i = idx | minus: 1 %}
 {% assign next_i = idx | plus: 1 %}
 {% capture track_urls %}{% for it in items %}{{ it.url | relative_url }} {% endfor %}{% endcapture %}
-<div class="page-shell tutorial-page" data-url="{{ page.url | relative_url }}" data-track-urls="{{ track_urls | strip }}">
-  <header class="page-head tutorial-head">
-    <p class="kicker"><span class="signal" aria-hidden="true"></span> <a href="{{ '/tutorials/' | relative_url }}#{{ track.id }}">Tutorials · {{ track.title }}</a></p>
-    <p class="tutorial-number">Tutorial {{ page.number }} <span aria-hidden="true">·</span> <span class="tutorial-of">{{ idx | plus: 1 }} of {{ items.size }}</span></p>
-    <h1>{{ page.title }}</h1>
-    <div class="tutorial-meta-bar">
-      {% if page.level and page.level != "" %}<span class="pill"><span class="lvl lvl-{{ page.level | downcase }}" aria-hidden="true"></span>{{ page.level }}</span>{% endif %}
-      {% if page.minutes %}<span class="pill">{{ page.minutes }} min read</span>{% endif %}
-      {% if page.explorer %}<a class="pill pill-link" href="#interactive">Interactive chart inside ↓</a>{% endif %}
-      <button type="button" class="complete-btn" data-complete aria-pressed="false" hidden><span class="complete-check" aria-hidden="true"></span><span data-label>Mark as complete</span></button>
-      <span class="tutorial-track-status" data-track-status hidden></span>
+{% assign series = site.data.lesson_index.series[track.id].title | default: track.title %}
+{% comment %}Keep the source lessons intact. Move the introductory quote and setup table only when they start the article.{% endcomment %}
+{% assign lesson = content | strip %}
+{% assign first_tag = lesson | slice: 0, 12 %}
+{% if first_tag == '<blockquote>' and lesson contains '</blockquote>' %}
+  {% assign intro = lesson | split: '</blockquote>' | first %}
+  {% assign lesson = lesson | remove_first: intro | remove_first: '</blockquote>' | strip %}
+  {% assign intro = intro | remove_first: '<blockquote>' %}
+  {% assign first_tag = lesson | slice: 0, 7 %}
+  {% if first_tag == '<table>' and lesson contains '</table>' %}
+    {% assign setup = lesson | split: '</table>' | first %}
+    {% assign lesson = lesson | remove_first: setup | remove_first: '</table>' | strip %}
+  {% endif %}
+{% endif %}
+{% include lesson-icons.html %}
+<div class="tutorial-page lesson" data-url="{{ page.url | relative_url }}" data-track-urls="{{ track_urls | strip }}">
+  <div class="reader-bar">
+    <div class="reader-width">
+      <nav class="trail" aria-label="Lesson breadcrumb">
+        <a href="{{ '/tutorials/' | relative_url }}"><svg aria-hidden="true"><use href="#i-left"/></svg>Tutorials</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ '/tutorials/' | relative_url }}#{{ track.id }}">{{ series }}</a>
+      </nav>
+      <button class="outline-button" aria-controls="reader-outline" aria-expanded="false" type="button" hidden><svg aria-hidden="true"><use href="#i-list"/></svg>Contents</button>
+      {% include reading-controls.html %}
     </div>
-    <p class="tutorial-links">
-      <a href="{{ page.source }}">Source on GitHub (access required)</a>
-      <span aria-hidden="true">·</span>
-      <a href="{{ '/tutorials/' | relative_url }}#{{ track.id }}">Browse this tutorial series</a>
-    </p>
-    <p class="repo-note">The tutorial and figures are public. Notebook and source links require access to the private project repository.</p>
-  </header>
-
-  <div class="tutorial-layout">
-    <article class="content-prose tutorial-body">
-      {{ content | replace: '<div class="explorer-slot"', '<div id="interactive" class="explorer-slot"' }}
-    </article>
-    <aside class="tutorial-aside" data-toc-slot></aside>
   </div>
-
-  <nav class="tutorial-pager" aria-label="Tutorial navigation">
-    {% if idx > 0 %}{% assign p = items[prev_i] %}<a class="pager-prev" href="{{ p.url | relative_url }}"><span>Previous</span>{{ p.number }}. {{ p.title }}</a>{% else %}<span></span>{% endif %}
-    {% if next_i < items.size %}{% assign n = items[next_i] %}<a class="pager-next" href="{{ n.url | relative_url }}"><span>Next</span>{{ n.number }}. {{ n.title }}</a>{% else %}<a class="pager-next" href="{{ '/tutorials/' | relative_url }}"><span>Done</span>All tutorials</a>{% endif %}
-  </nav>
-  <p class="tutorial-keys">Tip: use the <kbd>←</kbd> <kbd>→</kbd> arrow keys to move between tutorials.</p>
+  {% assign story = site.data.lesson_editorial[page.url] %}
+  {% assign headline = story.title | default: page.title %}
+  <header class="reader-width lesson-header">
+    <div class="lesson-heading">
+      <p class="lesson-index"><span></span>Tutorial {{ page.number | prepend: '0' | slice: -2, 2 }}{% if page.level and page.level != "" %}<b aria-hidden="true">/</b>{{ page.level | escape }}{% endif %}</p>
+      <h1{% if headline.size > 37 %} data-long{% endif %}>{{ headline | escape }}</h1>
+      {% if story.summary %}<p class="standfirst">{{ story.summary | escape }}</p>{% elsif intro %}<div class="standfirst">{{ intro }}</div>{% endif %}
+      <div class="reading-meta">
+        <span class="byline"><img alt="" src="{{ '/assets/portfolio/portrait.webp' | relative_url }}" width="36" height="36">{{ site.author.name | escape }}</span>
+        {% if page.minutes %}<span>{{ story.minutes | default: page.minutes }} min read</span>{% endif %}
+        {% if page.explorer %}<a href="#interactive">Interactive chart <svg aria-hidden="true"><use href="#down"/></svg></a>{% endif %}
+      </div>
+    </div>
+    {% if story.panels %}
+      <div class="study-panels" role="group" aria-label="Images from the study">
+      {% for key in story.panels %}
+        {% assign panel = site.data.lesson_panels[key] %}
+        {% assign src = panel.src | prepend: '/assets/portfolio/tutorials/' | relative_url %}
+        <a href="{{ src }}" title="View the full figure" target="_blank" rel="noopener">
+          {% include study-window.html panel=panel %}
+          <span class="panel-caption"><b aria-hidden="true">{% cycle 'A', 'B' %}</b> {{ panel.label | escape }}<svg aria-hidden="true"><use href="#up"/></svg></span>
+          <span class="visually-hidden">View the full figure in a new tab</span>
+        </a>
+      {% endfor %}
+      </div>
+    {% elsif story.chart %}
+      <figure class="study-chart" data-study-chart="{{ story.chart }}">
+        <a class="chart-original" href="{{ page.image | relative_url }}"><img alt="View the full study figure" src="{{ page.image | relative_url }}"></a>
+      </figure>
+    {% endif %}
+  </header>
+  {% capture resources %}
+    <details class="lesson-setup">
+      <summary><svg aria-hidden="true"><use href="#i-code"/></svg>Data, code and setup<svg class="chevron" aria-hidden="true"><use href="#i-drop"/></svg></summary>
+      {% if intro and story.summary %}<div class="lede">{{ intro }}</div>{% endif %}
+      {% if setup %}{{ setup | replace: '<td><strong>', '<th scope="row"><strong>' | replace: '</strong></td>', '</strong></th>' }}</table>{% endif %}
+      <p class="repo-note">The lesson and figures are public. The notebooks and source code require repository access. <a href="{{ page.source | escape }}">Source on GitHub <svg aria-hidden="true"><use href="#up"/></svg></a></p>
+    </details>
+  {% endcapture %}
+  {% comment %}Place the setup after the objectives. Drop the footer already covered by the lesson pager.{% endcomment %}
+  {% if lesson contains 'id="what-you-will-learn"' and lesson contains '</ul>' %}
+    {% assign end_goals = resources | prepend: '</ul>' %}
+    {% assign lesson = lesson | replace_first: '</ul>', end_goals %}
+  {% else %}
+    {% assign lesson = lesson | prepend: resources %}
+  {% endif %}
+  {% assign footer = lesson | split: '<p>' | last %}
+  {% assign footer_key = footer | split: '<a ' | first | strip_html | strip %}
+  {% if footer_key == 'Previous:' or footer_key == 'Continue with' %}
+    {% assign footer = footer | prepend: '<p>' %}
+    {% assign lesson = lesson | remove_first: footer %}
+  {% endif %}
+  <div class="reader-width lesson-grid">
+    <div class="lesson-column">
+      <article class="content-prose tutorial-body" aria-label="Lesson">
+        {% comment %}Use captions keyed to source filenames so a reordered lesson stays accurate.{% endcomment %}
+        {% assign parts = lesson | replace: '<th> </th>', '<th>Comparison</th>' | replace: '<div class="explorer-slot"', '<div id="interactive" class="explorer-slot"' | split: '<img ' %}
+        {%- for part in parts -%}
+          {%- assign markup = part -%}
+          {%- unless forloop.first -%}
+            {%- assign filename = part | split: 'src="' | last | split: '"' | first | split: '/' | last -%}
+            {%- assign figure = site.data.lesson_figures[filename] -%}
+            {%- if figure -%}
+              {%- assign orig = part | split: 'alt="' | last | split: '"' | first | prepend: 'alt="' | append: '"' -%}
+              {%- assign alt = figure.caption | escape | prepend: 'alt="' | append: '"' -%}
+              {%- capture dimensions -%}width="{{ figure.width }}" height="{{ figure.height }}" {{ alt }}{%- endcapture -%}
+              {%- assign markup = part | replace_first: orig, dimensions -%}
+            {%- endif -%}
+            {{- '<img ' -}}
+          {%- endunless -%}
+          {{- markup -}}
+        {%- endfor -%}
+      </article>
+      <div class="lesson-finish">
+        <button type="button" class="complete-btn" data-complete aria-pressed="false" hidden><span class="complete-check" aria-hidden="true"></span><span data-label>Mark as complete</span></button>
+        <span class="tutorial-track-status" data-track-status aria-live="polite" hidden></span>
+      </div>
+      <nav class="tutorial-pager" aria-label="Tutorial navigation">
+        {% if idx > 0 %}{% assign prev = items[prev_i] %}<a class="pager-prev" href="{{ prev.url | relative_url }}"><span><svg aria-hidden="true"><use href="#i-left"/></svg> Previous lesson</span>{{ site.data.lesson_editorial[prev.url].title | default: prev.title | escape }}</a>{% else %}<a class="pager-prev" href="{{ '/tutorials/' | relative_url }}#{{ track.id }}"><span><svg aria-hidden="true"><use href="#i-left"/></svg> Series overview</span>{{ series }}</a>{% endif %}
+        {% if next_i < items.size %}{% assign nxt = items[next_i] %}<a class="pager-next" href="{{ nxt.url | relative_url }}"><span>Next lesson <svg aria-hidden="true"><use href="#icon-next"/></svg></span>{{ site.data.lesson_editorial[nxt.url].title | default: nxt.title | escape }}</a>{% else %}<a class="pager-next" href="{{ '/tutorials/' | relative_url }}"><span>End of series <svg aria-hidden="true"><use href="#icon-next"/></svg></span>All tutorials</a>{% endif %}
+      </nav>
+    </div>
+    <aside class="lesson-rail" id="reader-outline" aria-label="Lesson navigation" hidden>
+      <nav class="section-nav" aria-label="On this page">
+        <p class="rail-heading">On this page</p>
+        <ol></ol>
+      </nav>
+      <a class="jump-top" href="#top"><svg aria-hidden="true"><use href="#down"/></svg>Back to top</a>
+    </aside>
+  </div>
 </div>
 <script defer src="{{ '/assets/portfolio/tutorials.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-explorers="{{ '/assets/portfolio/tutorials/data/explorers.json' | relative_url }}"></script>

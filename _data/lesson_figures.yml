@@ -1,0 +1,282 @@
+model-study--landslide-prithvi-eo-v2-600-tl-figures-fig1-dataset-overview.webp:
+  width: 2000
+  height: 743
+  caption: Sample tiles and reference masks from the Landslide4Sense dataset.
+model-study--landslide-prithvi-eo-v2-600-tl-figures-fig4-learning-curves.webp:
+  width: 2000
+  height: 782
+  caption: Training and validation curves during fine-tuning.
+model-study--landslide-prithvi-eo-v2-600-tl-figures-fig5-test-performance.webp:
+  width: 2000
+  height: 750
+  caption: Pixel-level performance on the held-out test tiles.
+model-study--landslide-prithvi-eo-v2-600-tl-figures-fig8-object-level.webp:
+  width: 2000
+  height: 761
+  caption: The share of individual landslides detected, grouped by area.
+model-study--landslide-prithvi-eo-v2-600-tl-figures-fig7-prediction-gallery.webp:
+  width: 1465
+  height: 2000
+  caption: Examples of predicted landslides alongside the reference maps.
+model-study--multicrop-prithvi-eo-v2-300-tl-figures-fig3-phenology.webp:
+  width: 2000
+  height: 812
+  caption: How the spectral signatures of different crops change through the growing season.
+model-study--multicrop-prithvi-eo-v2-300-tl-figures-fig6-per-class-performance.webp:
+  width: 2000
+  height: 944
+  caption: Test scores for individual crop and land-cover classes.
+model-study--multicrop-model-comparison-figures-figC7-band-order-check.webp:
+  width: 2000
+  height: 851
+  caption: The effect of changing the order of the spectral bands at the model input.
+model-study--multicrop-prithvi-eo-v2-300-tl-figures-fig9-capability-tests.webp:
+  width: 2000
+  height: 907
+  caption: Changes in accuracy when the model receives different dates and location information.
+model-study--multicrop-model-comparison-figures-figC1-multicrop-scores-by-model.webp:
+  width: 2000
+  height: 851
+  caption: Crop mapping scores for each of the four encoders.
+model-study--multicrop-model-comparison-figures-figC3-multicrop-paired-differences.webp:
+  width: 1715
+  height: 814
+  caption: Paired differences in crop mapping scores on the same test samples.
+model-study--landslide-model-comparison-figures-figC1-landslide-scores-by-model.webp:
+  width: 2000
+  height: 879
+  caption: Landslide mapping scores for the four encoders.
+model-study--landslide-model-comparison-seed-variance-figures-figS1-seed-scores.webp:
+  width: 2000
+  height: 851
+  caption: Test scores for repeated training runs with different random seeds.
+model-study--landslide-model-comparison-seed-variance-figures-figS2-backbone-difference-with-seed-variance.webp:
+  width: 2000
+  height: 770
+  caption: The estimated performance gap between encoders after accounting for variation across runs.
+model-study--landslide-model-comparison-seed-variance-figures-figS4-validation-vs-test.webp:
+  width: 2000
+  height: 770
+  caption: Validation scores and test scores for the same training runs.
+model-study--multicrop-label-efficiency-figures-figL2-label-efficiency-curves.webp:
+  width: 2000
+  height: 852
+  caption: Crop mapping accuracy as the share of labelled training data increases.
+model-study--landslide-label-efficiency-figures-figL2-label-efficiency-curves.webp:
+  width: 2000
+  height: 852
+  caption: Landslide intersection over union at four training set sizes.
+model-study--landslide-label-efficiency-figures-figL3-prithvi-advantage.webp:
+  width: 1654
+  height: 874
+  caption: The difference in landslide scores between Prithvi and each baseline model.
+model-study--landslide-explained-600m-tl-figures-L1-the-data.webp:
+  width: 2000
+  height: 816
+  caption: The same Sentinel-2 tile in natural and false colour, alongside its reference landslide mask.
+model-study--landslide-explained-600m-tl-figures-L2-how-the-model-reads-a-tile.webp:
+  width: 2000
+  height: 597
+  caption: How six spectral bands become 256 patches and a prediction for each pixel.
+model-study--landslide-explained-600m-tl-figures-L3-inside-the-encoder.webp:
+  width: 2000
+  height: 566
+  caption: Similarity to a reference landslide patch at different depths of the encoder.
+model-study--landslide-explained-600m-tl-figures-L4-probability-to-map.webp:
+  width: 2000
+  height: 654
+  caption: >-
+    From a probability surface to a binary map at a threshold of 0.5. The last panel shows hits, false
+    alarms and misses.
+model-study--landslide-explained-600m-tl-figures-L5-test-set-performance.webp:
+  width: 2000
+  height: 904
+  caption: Performance across the 800 test tiles, including detection rates by landslide size.
+model-study--landslide-explained-600m-tl-figures-L6-where-it-works-and-fails.webp:
+  width: 2000
+  height: 1265
+  caption: Examples of accurate predictions, missed landslides and false alarms.
+model-study--multicrop-explained-600m-tl-figures-C1-the-data.webp:
+  width: 2000
+  height: 501
+  caption: Three views of the same fields in 2022 and their USDA Cropland Data Layer labels.
+model-study--multicrop-explained-600m-tl-figures-C2-why-three-dates-matter.webp:
+  width: 2000
+  height: 1141
+  caption: Seasonal changes in the spectral signatures of different crop types.
+model-study--multicrop-explained-600m-tl-figures-C3-how-the-model-reads-a-season.webp:
+  width: 2000
+  height: 598
+  caption: How Prithvi combines observations from three dates into a single crop map.
+model-study--multicrop-explained-600m-tl-figures-C4-inside-the-encoder.webp:
+  width: 2000
+  height: 583
+  caption: Patterns in the crop model’s internal representations across encoder layers.
+model-study--multicrop-explained-600m-tl-figures-C5-prediction-for-one-chip.webp:
+  width: 2000
+  height: 650
+  caption: Reference labels, predicted crops, confidence and disagreement for one image.
+model-study--multicrop-explained-600m-tl-figures-C6-accuracy-per-crop.webp:
+  width: 2000
+  height: 1084
+  caption: How classification accuracy varies across crop and land-cover classes.
+model-study--multicrop-explained-600m-tl-figures-C7-does-it-use-the-season.webp:
+  width: 2000
+  height: 998
+  caption: The effect of changing the seasonal inputs on mapping accuracy.
+model-study--landslide-additional-600m-tl-figures-A4-threshold-and-small-landslides-A4-1-threshold-tradeoff.webp:
+  width: 2000
+  height: 651
+  caption: How the probability threshold changes pixel scores, landslide detection and false alarms.
+model-study--landslide-additional-600m-tl-figures-A3-small-landslides-vs-baselines-A3-1-size-recall-as-run.webp:
+  width: 2000
+  height: 784
+  caption: Detection rates by landslide area at each model’s original threshold.
+model-study--landslide-additional-600m-tl-figures-A3-small-landslides-vs-baselines-A3-2-size-recall-equal-precision.webp:
+  width: 2000
+  height: 784
+  caption: Detection rates by landslide area after matching precision across models.
+model-study--landslide-additional-600m-tl-figures-A2-errors-by-slope-A2-1-errors-by-terrain.webp:
+  width: 2000
+  height: 1257
+  caption: How landslide mapping errors vary with slope and elevation.
+model-study--landslide-additional-600m-tl-figures-A2-errors-by-slope-A2-2-slope-by-outcome.webp:
+  width: 2000
+  height: 1229
+  caption: Slope distributions for correct detections, missed landslides and false alarms.
+model-study--landslide-additional-600m-tl-figures-A2-errors-by-slope-A2-3-slope-filter.webp:
+  width: 2000
+  height: 848
+  caption: The effect of filtering predictions by slope on detection and false alarms.
+model-study--landslide-additional-600m-tl-figures-A8-landslide-confidence-A8-1-landslide-calibration.webp:
+  width: 2000
+  height: 673
+  caption: Predicted probabilities compared with observed landslide frequency and area.
+model-study--multicrop-additional-600m-tl-figures-A5-which-date-matters-A5-1-which-date-matters.webp:
+  width: 2000
+  height: 661
+  caption: The change in crop mapping accuracy when observations are removed or reordered.
+model-study--multicrop-additional-600m-tl-figures-A6-field-edges-A6-1-field-edges.webp:
+  width: 2000
+  height: 806
+  caption: Crop classification errors near field boundaries and in field interiors.
+model-study--multicrop-additional-600m-tl-figures-A7-regional-accuracy-A7-1-regional-accuracy.webp:
+  width: 2000
+  height: 729
+  caption: Crop mapping scores by region and distance to the nearest training sample.
+model-study--multicrop-additional-600m-tl-figures-A8-crop-confidence-A8-1-crop-confidence.webp:
+  width: 2000
+  height: 673
+  caption: How confidence relates to accuracy for individual pixels and entire images.
+model-study--multicrop-model-comparison-seed-variance-figures-A9-1-crop-seed-variance.webp:
+  width: 2000
+  height: 794
+  caption: The difference in crop mapping performance across model sizes and random seeds.
+storm-embeddings--figures-ida2021-prithvi-eo-v2-300-tl-fig2-composite-quality.webp:
+  width: 1259
+  height: 522
+  caption: Coverage and quality of the satellite composites for Hurricane Ida.
+storm-embeddings--figures-ida2021-prithvi-eo-v2-300-tl-fig3-tile-T15RYP.webp:
+  width: 2000
+  height: 430
+  caption: Satellite composites for 2021 and 2019 over tile T15RYP, with the estimated change for each patch.
+storm-embeddings--figures-ida2021-prithvi-eo-v2-300-tl-fig4-change-maps.webp:
+  width: 2000
+  height: 734
+  caption: Spatial patterns of change around Hurricane Ida after accounting for seasonal variation.
+storm-embeddings--figures-ida2021-prithvi-eo-v2-300-tl-fig5-hit-vs-control.webp:
+  width: 2000
+  height: 774
+  caption: Average change in satellite embeddings for the ten most and ten least wind-exposed parishes.
+storm-embeddings--figures-ida2021-prithvi-eo-v2-300-tl-fig6-dose-response.webp:
+  width: 2000
+  height: 613
+  caption: Parish estimates of change plotted against wind gusts and recorded power outages.
+storm-embeddings--figures-laura2020-prithvi-eo-v2-300-tl-fig7-patch-level.webp:
+  width: 2000
+  height: 1532
+  caption: Coverage and detection results for Hurricane Laura using clear 480-metre patches.
+storm-embeddings--figures-michael2018-prithvi-eo-v2-300-tl-fig7-patch-level.webp:
+  width: 2000
+  height: 1532
+  caption: County-level results for Hurricane Michael using clear satellite patches.
+storm-embeddings--figures-michael2018-model-comparison-figC3-model-agreement.webp:
+  width: 981
+  height: 774
+  caption: Agreement between the 300M-TL and 600M-TL estimates for Hurricane Michael.
+storm-embeddings--figures-ida2021-prithvi-eo-v2-300-tl-fig8-within-county.webp:
+  width: 2000
+  height: 1276
+  caption: How local change varies within Louisiana parishes after Hurricane Ida.
+storm-embeddings--figures-michael2018-prithvi-eo-v2-300-tl-fig8-within-county.webp:
+  width: 2000
+  height: 1244
+  caption: How local change varies within Florida counties after Hurricane Michael.
+storm-embeddings--figures-cross-storm-prithvi-eo-v2-300-tl-fig-prestorm-exposure.webp:
+  width: 2000
+  height: 627
+  caption: Outage forecasts with and without exposure features derived from pre-landfall imagery.
+storm-embeddings--figures-michael2018-explained-e1-fig2-tile-overview.webp:
+  width: 2000
+  height: 558
+  caption: Four images of tile T16RFU spanning Hurricane Michael and a comparison year.
+storm-embeddings--figures-michael2018-explained-e1-fig5-patches.webp:
+  width: 1165
+  height: 618
+  caption: How a satellite image is divided into patches before encoding.
+storm-embeddings--figures-michael2018-explained-e1-fig6-embedding-colours.webp:
+  width: 1927
+  height: 987
+  caption: Colours represent similarities among the numerical representations of image patches.
+storm-embeddings--figures-michael2018-explained-e1-fig8-baseline-effect.webp:
+  width: 1788
+  height: 530
+  caption: How subtracting seasonal change alters the estimated hurricane effect.
+storm-embeddings--figures-michael2018-explained-e1-fig9-tile-effect-map.webp:
+  width: 2000
+  height: 578
+  caption: The resulting map of change across the satellite tile.
+storm-embeddings--figures-ida2021-explained-e2-fig1-warmup-clear.webp:
+  width: 1222
+  height: 1670
+  caption: Reconstruction of a clear image as the fraction of hidden patches increases.
+storm-embeddings--figures-ida2021-explained-e2-fig2-real-clouds.webp:
+  width: 2000
+  height: 1076
+  caption: Cloud-obscured observations, reconstructed patches and a clear reference image.
+storm-embeddings--figures-ida2021-explained-e2-fig3-controlled-scatter.webp:
+  width: 2000
+  height: 491
+  caption: How well reconstructed changes match known changes under controlled masking.
+storm-embeddings--figures-ida2021-explained-e2-fig5-block-distance.webp:
+  width: 1638
+  height: 527
+  caption: Differences between observed and reconstructed representations across encoder blocks.
+storm-embeddings--figures-publication-E1-how-an-embedding-is-made.webp:
+  width: 2000
+  height: 651
+  caption: E1. How the encoder turns image patches into embeddings.
+storm-embeddings--figures-publication-E3-removing-seasonal-change.webp:
+  width: 2000
+  height: 1079
+  caption: E3. Estimating seasonal change with a comparison year.
+storm-embeddings--figures-publication-E4-map-michael2018.webp:
+  width: 2000
+  height: 1726
+  caption: E4. The spatial pattern of change after Hurricane Michael in 2018.
+storm-embeddings--figures-publication-E5-hit-vs-far-all-storms.webp:
+  width: 2000
+  height: 958
+  caption: E5. Differences between high- and low-exposure areas across three hurricanes.
+storm-embeddings--figures-publication-R3-prithvi-cannot-see-hidden-damage.webp:
+  width: 2000
+  height: 641
+  caption: R3. What the reconstruction misses when damage is hidden from view.
+storm-embeddings--figures-publication-R4-how-much-damage-prithvi-paints-back.webp:
+  width: 2000
+  height: 1174
+  caption: R4. How much of the observed change remains in reconstructed imagery.
+storm-embeddings--notebooks-cross-storm-encoder-blocks-figures-A1-storm-signal-by-block.webp:
+  width: 2000
+  height: 581
+  caption: How the measured hurricane signal varies by encoder block and event.

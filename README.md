@@ -26,6 +26,18 @@ Kachinga Silwimba’s research portfolio and tutorials run on Jekyll and GitHub 
 
 The homepage photograph shows Hurricane Ida on August 28, 2021, taken from the International Space Station. Credit to [NASA / Johnson Space Center, ISS065-E-319769](https://images.nasa.gov/details/iss065e319769).
 
+## Tutorial library
+
+The two study repositories supply the original lessons and figures through `_tools/make_site_tutorials.py`. The following files keep presentation edits separate from regenerated content.
+
+- `_data/lesson_index.yml` lists the projects, levels and interactive charts. Keep the original project IDs for bookmarks.
+- `_data/lesson_editorial.yml` maps lesson URLs to display titles, summaries, optional reading times and either paired images or a chart. A lesson with no entry uses its original title and introduction.
+- `_data/lesson_figures.yml` holds captions and intrinsic dimensions by image filename. Check the dimensions after a figure is replaced. The layout reserves space for images while they load.
+- `_data/lesson_panels.yml` defines square excerpts of the study figures in original pixels. The crop comparison uses two views of the same fields from the crop walkthrough. Keep the image first and prediction second.
+- `assets/portfolio/lesson.css` contains the reading theme, charts and lesson layout. `tutorial-index.css` adds the library layout. Source Serif 4 is self-hosted under the SIL Open Font License.
+
+Reading preferences, the last section and completion records stay in local browser storage. The lesson list, articles and figures remain readable without JavaScript.
+
 ## Preview locally
 
 ```sh

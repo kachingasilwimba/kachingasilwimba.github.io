@@ -1,122 +1,153 @@
 ---
 title: Tutorials
 permalink: /tutorials/
-description: Step-by-step, interactive tutorials on Prithvi-EO-2.0 geospatial foundation models for landslide mapping, crop mapping and hurricane damage, with code and real results.
+description: Learn how Prithvi-EO-2.0 maps landslides and crops and measures change after hurricanes. Explore the satellite images, Python code and interactive results behind two research projects.
+image: /assets/portfolio/tutorials/model-study--multicrop-explained-600m-tl-figures-C1-the-data.webp
 ---
-{% assign total = 0 %}{% for track in site.data.tutorials.tracks %}{% assign total = total | plus: track.items.size %}{% endfor %}
-<div class="page-shell tutorials-index" data-tutorials-index>
-  <header class="page-head tutorials-hero">
-    <p class="kicker"><span class="signal" aria-hidden="true"></span> Research · Tutorials</p>
-    <h1>Learn Prithvi-EO-2.0 by <span class="blue">doing the analysis</span></h1>
-    <p class="tutorials-lead">Fine-tune NASA and IBM’s geospatial model to map landslides and crops, or use it to measure changes after hurricanes. Each lesson starts with a question and walks through the code and results.</p>
-    <dl class="tut-stats">
-      <div><dt>tutorials</dt><dd>{{ total }}</dd></div>
-      <div><dt>research projects</dt><dd>2</dd></div>
-      <div><dt>Prithvi backbones compared</dt><dd>4</dd></div>
-      <div><dt>hurricanes analysed</dt><dd>3</dd></div>
-    </dl>
-    <nav class="page-jump" aria-label="Start learning">
-      <a href="#explore">Try the interactive charts ↓</a>
-      <a href="{{ '/terratorch-learning-lab/#explorer' | relative_url }}">Open the satellite lab →</a>
-    </nav>
+{% assign tracks = site.data.tutorials.tracks %}
+{% assign total = 0 %}{% for track in tracks %}{% assign total = total | plus: track.items.size %}{% endfor %}
+{% assign crop_url = '/tutorials/model-study/crop-step-by-step/' %}
+{% assign crop_example = site.data.lesson_editorial[crop_url] %}
+{% include lesson-icons.html %}
+<div class="tutorials-index reader-width" data-tutorials-index>
+  <header class="lesson-header catalogue-header">
+    <div class="lesson-heading">
+      <p class="lesson-index"><span></span>{{ total }} tutorials <b aria-hidden="true">/</b> {{ tracks.size }} research projects</p>
+      <h1>Mapping Earth with Prithvi</h1>
+      <p class="standfirst">Learn how NASA and IBM’s Prithvi-EO-2.0 model turns satellite images into maps. Follow the Python code, inspect predictions and explore the results.</p>
+      <nav class="library-actions" aria-label="Start learning">
+        <a class="start-lesson" href="{{ tracks.first.items.first.url | relative_url }}" data-start>Start the first lesson <svg aria-hidden="true"><use href="#icon-next"/></svg></a>
+        <a href="#explore">Interactive charts <svg aria-hidden="true"><use href="#down"/></svg></a>
+      </nav>
+      <p class="last-lesson" data-progress hidden></p>
+    </div>
+    <figure class="crop-example">
+      <div class="map-comparison">
+        {% for key in crop_example.panels %}
+          {% assign panel = site.data.lesson_panels[key] %}
+          <div class="map-layer">
+            {% include study-window.html panel=panel %}
+            <span class="map-label">{% if forloop.first %}Satellite image{% else %}Predicted crops{% endif %}</span>
+          </div>
+        {% endfor %}
+        <div class="map-divider" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></span></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare the satellite image and predicted crop map" aria-describedby="map-caption" data-compare hidden>
+      </div>
+      <figcaption id="map-caption">
+        <span class="map-key" role="group" aria-label="Selected map classes">
+          <span><i style="--swatch:#ffd400"></i>Corn</span>
+          <span><i style="--swatch:#256d00"></i>Soybeans</span>
+          <span><i style="--swatch:#306936"></i>Forest</span>
+          <span><i style="--swatch:#9b9b9b"></i>Developed / barren</span>
+        </span>
+        <span>Indiana, USA · July 2022</span>
+        <a href="{{ crop_url | relative_url }}">{{ crop_example.title | escape }} <svg aria-hidden="true"><use href="#icon-next"/></svg></a>
+        <span class="visually-hidden">Compare a July satellite image with Prithvi’s classification of the same fields using three dates. Slide right to reveal the image or left to reveal the crop map.</span>
+      </figcaption>
+    </figure>
   </header>
 
-  <section class="tut-progress" data-progress aria-label="Your progress" hidden></section>
-
-  <div class="tut-toolbar" data-toolbar hidden>
-    <label class="tut-search">
-      <span class="visually-hidden">Search tutorials</span>
-      <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <input type="search" placeholder="Search: clouds, threshold, seed, outage…" data-filter-q autocomplete="off">
-      <kbd aria-hidden="true">/</kbd>
-    </label>
-    <div class="tut-filters">
-      <div class="tut-chips" role="group" aria-label="Project">
-        <button type="button" data-track-btn value="all">All projects</button>
-        {% for track in site.data.tutorials.tracks %}<button type="button" data-track-btn value="{{ track.id }}">{% if track.id == "model-study" %}Landslides &amp; crops{% else %}Hurricanes{% endif %}</button>{% endfor %}
+  <div class="catalogue-tools" data-toolbar hidden>
+    <div class="tool-row">
+      <div class="project-options" role="group" aria-label="Project">
+        <button type="button" data-track-btn value="all">All<span class="wide-only"> tutorials</span> <span class="total">{{ total }}</span></button>
+        {% for track in tracks %}
+        <button type="button" data-track-btn value="{{ track.id }}">{% if track.id == 'model-study' %}Landslides &amp; crops{% else %}Hurricanes{% endif %} <span class="total">{{ track.items.size }}</span></button>
+        {% endfor %}
       </div>
-      <div class="tut-chips" role="group" aria-label="Level">
-        <button type="button" data-level-btn value="Beginner"><span class="lvl lvl-beginner" aria-hidden="true"></span>Beginner</button>
-        <button type="button" data-level-btn value="Intermediate"><span class="lvl lvl-intermediate" aria-hidden="true"></span>Intermediate</button>
-        <button type="button" data-level-btn value="Advanced"><span class="lvl lvl-advanced" aria-hidden="true"></span>Advanced</button>
-      </div>
-      <div class="tut-chips" role="group" aria-label="Compute and progress">
-        <button type="button" data-compute-btn value="cpu">No GPU needed</button>
-        <button type="button" data-compute-btn value="gpu">Needs a GPU</button>
-        <button type="button" data-done-btn>Hide completed</button>
+      <div class="find-tools">
+        <label class="library-search">
+          <span class="visually-hidden">Search tutorials</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" placeholder="Search lessons" data-filter-q autocomplete="off" aria-keyshortcuts="/">
+          <kbd aria-hidden="true">/</kbd>
+        </label>
+        <button type="button" class="filter-toggle" aria-expanded="false" aria-controls="lesson-filters" data-filter-toggle>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>
+          Filters<span data-filter-number></span>
+        </button>
+        {% include reading-controls.html compact=true %}
       </div>
     </div>
-    <div class="tut-toolbar-foot">
-      <p class="tut-count" data-count aria-live="polite"></p>
-      <button type="button" class="tut-clear" data-clear>Clear filters</button>
+    <div class="lesson-filters" id="lesson-filters" hidden>
+      <div role="group" aria-label="Level">
+        {% for level in site.data.lesson_index.levels %}<button type="button" data-level-btn value="{{ level }}">{{ level }}</button>{% endfor %}
+      </div>
+      <div role="group" aria-label="Compute for the notebooks">
+        <button type="button" data-compute-btn value="cpu">No GPU needed</button>
+        <button type="button" data-compute-btn value="gpu">Uses a GPU</button>
+      </div>
+      <button type="button" data-done-btn>Hide completed</button>
+    </div>
+    <div class="result-line">
+      <p data-count aria-live="polite" aria-atomic="true"></p>
+      <button type="button" data-clear hidden>Clear filters</button>
     </div>
   </div>
 
-  {% for track in site.data.tutorials.tracks %}
-  <section class="collection-section tutorial-track" id="{{ track.id }}" data-track-section="{{ track.id }}" aria-labelledby="{{ track.id }}-title">
-    <div class="track-head">
-      <p class="track-kicker">Project {{ forloop.index }}</p>
-      <h2 id="{{ track.id }}-title">{{ track.title }}</h2>
-      <p class="tutorial-track-blurb">{{ track.blurb }} <a href="{{ track.repo_tutorials }}">Code and notebooks on GitHub (private)</a>.</p>
-      <div class="track-progress" data-track-progress hidden>
-        <div class="track-bar"><span data-bar></span></div>
+  {% for track in tracks %}
+  {% assign series = site.data.lesson_index.series[track.id] %}
+  <section class="library-track" id="{{ track.id }}" data-track-section="{{ track.id }}" aria-labelledby="{{ track.id }}-title">
+    <div class="project-summary">
+      <p class="lesson-index">Project {{ forloop.index | prepend: '0' }}</p>
+      <h2 id="{{ track.id }}-title">{{ series.title | default: track.title | escape }}</h2>
+      <p>{{ series.description | default: track.blurb | escape }}</p>
+      <div class="course-progress" data-track-progress hidden>
+        <div><span data-bar></span></div>
         <p data-bar-text></p>
       </div>
+      <a class="series-repo" href="{{ track.repo_tutorials }}">GitHub <span>· Access required</span> <svg aria-hidden="true"><use href="#up"/></svg></a>
     </div>
+    <div class="lesson-list">
     {% assign groups = track.items | group_by: "part" %}
     {% for group in groups %}
-    <div class="tut-part-group" data-part-group>
-      <h3 class="tut-part">{{ group.name }}</h3>
-      <ol class="tutorial-list">
+    <div class="lesson-group" data-part-group>
+      <h3>{{ group.name | escape }}</h3>
+      <ol>
         {% for it in group.items %}
-        {% capture haystack %}{{ it.number }} {{ it.title }} {{ it.question }} {{ it.summary }} {{ it.takeaway }} {{ it.part }} {{ track.title }}{% endcapture %}
-        <li class="tutorial-card{% if it.thumb != "" %} has-thumb{% endif %}" data-tut data-track="{{ track.id }}" data-level="{{ it.level }}" data-gpu="{{ it.gpu }}" data-url="{{ it.url | relative_url }}" data-number="{{ it.number }}" data-title="{{ it.title | escape }}" data-text="{{ haystack | strip_newlines | downcase | escape }}">
-          {% if it.thumb != "" %}<a class="tut-thumb" href="{{ it.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ it.thumb | relative_url }}" alt="" loading="lazy" width="360" height="200"></a>{% endif %}
-          <div class="tut-card-body">
-            <div class="tut-card-top">
-              <span class="tutorial-card-number">{{ it.number }}</span>
-              <span class="tut-done-badge" data-done-badge hidden>Completed</span>
+        {% assign entry = site.data.lesson_editorial[it.url] %}
+        {% assign headline = entry.title | default: it.title %}
+        {% assign description = entry.summary | default: it.summary %}
+        {% capture haystack %}{{ headline }} {{ description }} {{ it.number }} {{ it.title }} {{ it.question }} {{ it.summary }} {{ it.takeaway }} {{ it.part }} {{ track.title }} {{ it.level }} {{ it.compute }}{% endcapture %}
+        {% assign gpu = it.gpu %}{% if it.compute contains 'optional GPU' %}{% assign gpu = false %}{% endif %}
+        <li class="lesson-row" data-tut data-track="{{ track.id }}" data-level="{{ it.level }}" data-gpu="{{ gpu }}" data-url="{{ it.url | relative_url }}" data-number="{{ it.number }}" data-title="{{ headline | escape }}" data-text="{{ haystack | strip_newlines | downcase | escape }}">
+          <span class="row-number">{{ it.number | prepend: '0' | slice: -2, 2 }}</span>
+          <div class="row-copy">
+            <h4><a href="{{ it.url | relative_url }}">{{ headline | escape }}</a></h4>
+            <p>{{ description | escape }}</p>
+            <div class="row-meta">
+              <span data-done-badge hidden>Completed</span>
+              {% if it.level != "" %}<span>{{ it.level }}</span>{% endif %}
+              <span>{{ entry.minutes | default: it.minutes }} min read</span>
+              <span title="{{ it.compute | escape }}">{% if it.compute == "" %}Reading only{% elsif it.compute contains 'optional GPU' %}GPU optional{% elsif gpu %}GPU{% else %}CPU{% endif %}</span>
+              {% if it.takeaway != "" %}<details><summary>Key takeaway <svg aria-hidden="true"><use href="#i-drop"/></svg></summary><p>{{ it.takeaway | escape }}</p></details>{% endif %}
             </div>
-            <h4 class="tut-card-title"><a href="{{ it.url | relative_url }}">{{ it.title }}</a></h4>
-            <p class="tut-card-question">{% if it.question != "" %}{{ it.question }}{% else %}{{ it.summary }}{% endif %}</p>
-            <p class="tut-pills">
-              {% if it.level != "" %}<span class="pill"><span class="lvl lvl-{{ it.level | downcase }}" aria-hidden="true"></span>{{ it.level }}</span>{% endif %}
-              <span class="pill">{{ it.minutes }} min read</span>
-              <span class="pill">{% if it.compute == "" %}Reading only{% elsif it.gpu %}GPU{% else %}CPU only{% endif %}</span>
-            </p>
-            {% if it.takeaway != "" %}<details class="tut-takeaway"><summary>Key takeaway</summary><p>{{ it.takeaway }}</p></details>{% endif %}
           </div>
+          {% if it.thumb != "" %}<img class="row-figure" src="{{ it.thumb | relative_url }}" alt="" loading="lazy" width="144" height="92">{% endif %}
         </li>
         {% endfor %}
       </ol>
     </div>
     {% endfor %}
+    </div>
   </section>
   {% endfor %}
+  <p class="library-empty" data-empty hidden>No lessons match your search. <button type="button" data-clear>Clear filters</button></p>
 
-  <p class="tut-empty" data-empty hidden>No tutorial matches these filters. <button type="button" class="tut-clear" data-clear>Clear filters</button></p>
-
-  <section class="tut-explore" id="explore" aria-labelledby="explore-title" data-explore-tabs>
-    <p class="kicker"><span class="signal" aria-hidden="true"></span> Interactive</p>
-    <h2 id="explore-title">Explore the results yourself</h2>
-    <p class="tut-explore-lead">Three charts built from the projects' saved results. Each one also sits inside its tutorial.</p>
-    <div class="explore-tabs" role="tablist" aria-label="Explorers" hidden>
-      <button type="button" role="tab" id="tab-threshold" aria-controls="panel-threshold">Landslide threshold</button>
-      <button type="button" role="tab" id="tab-labels" aria-controls="panel-labels">Labels vs accuracy</button>
-      <button type="button" role="tab" id="tab-storms" aria-controls="panel-storms">Hurricanes</button>
+  <section class="chart-library" id="explore" aria-labelledby="explore-title" data-explore-tabs>
+    <p class="lesson-index"><span></span>Interactive charts</p>
+    <h2 id="explore-title">Explore the results</h2>
+    <p>Use the study data to test a threshold, compare models or examine individual locations.</p>
+    <div class="explore-tabs" role="tablist" aria-label="Interactive charts" hidden>
+      {% for chart in site.data.lesson_index.charts %}<button type="button" role="tab" id="tab-{{ chart.id }}" aria-controls="panel-{{ chart.id }}">{{ chart.name }}</button>{% endfor %}
     </div>
-    <div class="explore-panel" id="panel-threshold" role="tabpanel" aria-labelledby="tab-threshold">
-      <div class="explorer-slot" data-explorer="threshold"></div>
-      <p class="explore-more">From <a href="{{ '/tutorials/model-study/landslide-threshold/' | relative_url }}">Tutorial 8: Choosing a threshold for landslide maps</a></p>
+    {% for chart in site.data.lesson_index.charts %}
+    <div class="explore-panel" id="panel-{{ chart.id }}" role="tabpanel" aria-labelledby="tab-{{ chart.id }}">
+      <div class="explorer-slot" data-explorer="{{ chart.id }}"></div>
+      <a class="chart-lesson" href="{{ chart.lesson | relative_url }}">{{ site.data.lesson_editorial[chart.lesson].title | escape }} <svg aria-hidden="true"><use href="#icon-next"/></svg></a>
     </div>
-    <div class="explore-panel" id="panel-labels" role="tabpanel" aria-labelledby="tab-labels">
-      <div class="explorer-slot" data-explorer="labels"></div>
-      <p class="explore-more">From <a href="{{ '/tutorials/model-study/baselines-label-efficiency/' | relative_url }}">Tutorial 5: Does Prithvi beat standard models, and does it need fewer labels?</a></p>
-    </div>
-    <div class="explore-panel" id="panel-storms" role="tabpanel" aria-labelledby="tab-storms">
-      <div class="explorer-slot" data-explorer="storms"></div>
-      <p class="explore-more">From <a href="{{ '/tutorials/storm-embeddings/michael-and-model-comparison/' | relative_url }}">Hurricane tutorial 5: A third storm (Michael), and 300M-TL vs 600M-TL</a></p>
-    </div>
+    {% endfor %}
   </section>
+  <p class="lab-link">Want to inspect individual satellite patches? <a href="{{ '/terratorch-learning-lab/#explorer' | relative_url }}">Open the TerraTorch Learning Lab <svg aria-hidden="true"><use href="#icon-next"/></svg></a></p>
 </div>
 <script defer src="{{ '/assets/portfolio/tutorials.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-explorers="{{ '/assets/portfolio/tutorials/data/explorers.json' | relative_url }}"></script>

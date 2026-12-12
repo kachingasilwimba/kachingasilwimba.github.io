@@ -1,0 +1,140 @@
+natural:
+  label: Sentinel-2 · Natural colour
+  src: model-study--landslide-explained-600m-tl-figures-L1-the-data.webp
+  width: 2000
+  x: 64
+  'y': 78
+  size: 608
+'false':
+  label: Sentinel-2 · False colour
+  src: model-study--landslide-explained-600m-tl-figures-L1-the-data.webp
+  width: 2000
+  x: 717
+  'y': 78
+  size: 608
+mask:
+  label: Reference landslides
+  src: model-study--landslide-explained-600m-tl-figures-L1-the-data.webp
+  width: 2000
+  x: 1370
+  'y': 78
+  size: 608
+probability:
+  label: Landslide probability
+  src: model-study--landslide-explained-600m-tl-figures-L4-probability-to-map.webp
+  width: 2000
+  x: 531
+  'y': 58
+  size: 448
+binary:
+  label: Prediction at 0.5
+  src: model-study--landslide-explained-600m-tl-figures-L4-probability-to-map.webp
+  width: 2000
+  x: 1014
+  'y': 58
+  size: 448
+errors:
+  label: Hits and errors
+  src: model-study--landslide-explained-600m-tl-figures-L4-probability-to-map.webp
+  width: 2000
+  x: 1497
+  'y': 58
+  size: 448
+april:
+  label: 17 April 2022
+  src: model-study--multicrop-explained-600m-tl-figures-C1-the-data.webp
+  width: 2000
+  x: 42
+  'y': 51
+  size: 392
+june:
+  label: 21 June 2022
+  src: model-study--multicrop-explained-600m-tl-figures-C1-the-data.webp
+  width: 2000
+  x: 465
+  'y': 51
+  size: 392
+july:
+  label: 21 July 2022
+  src: model-study--multicrop-explained-600m-tl-figures-C1-the-data.webp
+  width: 2000
+  x: 889
+  'y': 51
+  size: 392
+fields:
+  label: USDA crop labels
+  src: model-study--multicrop-explained-600m-tl-figures-C1-the-data.webp
+  width: 2000
+  x: 1312
+  'y': 51
+  size: 392
+prediction:
+  label: Predicted crop classes
+  src: model-study--multicrop-explained-600m-tl-figures-C5-prediction-for-one-chip.webp
+  width: 2000
+  x: 539
+  'y': 58
+  size: 456
+confidence:
+  label: Model confidence
+  src: model-study--multicrop-explained-600m-tl-figures-C5-prediction-for-one-chip.webp
+  width: 2000
+  x: 1029
+  'y': 58
+  size: 456
+disagree:
+  label: Disagreement in red
+  src: model-study--multicrop-explained-600m-tl-figures-C5-prediction-for-one-chip.webp
+  width: 2000
+  x: 1519
+  'y': 58
+  size: 456
+idaBefore:
+  label: Before Ida · 2021
+  src: storm-embeddings--figures-ida2021-prithvi-eo-v2-300-tl-fig3-tile-T15RYP.webp
+  width: 2000
+  x: 18
+  'y': 46
+  size: 348
+idaAfter:
+  label: After Ida · 2021
+  src: storm-embeddings--figures-ida2021-prithvi-eo-v2-300-tl-fig3-tile-T15RYP.webp
+  width: 2000
+  x: 385
+  'y': 46
+  size: 348
+idaEffect:
+  label: Change by patch
+  src: storm-embeddings--figures-ida2021-prithvi-eo-v2-300-tl-fig3-tile-T15RYP.webp
+  width: 2000
+  x: 1488
+  'y': 46
+  size: 346
+michaelBefore:
+  label: Before Michael · 2018
+  src: storm-embeddings--figures-michael2018-explained-e1-fig2-tile-overview.webp
+  width: 2000
+  x: 19
+  'y': 80
+  size: 460
+michaelAfter:
+  label: After Michael · 2018
+  src: storm-embeddings--figures-michael2018-explained-e1-fig2-tile-overview.webp
+  width: 2000
+  x: 521
+  'y': 80
+  size: 460
+hidden:
+  label: 50% of patches hidden
+  src: storm-embeddings--figures-ida2021-explained-e2-fig1-warmup-clear.webp
+  width: 1222
+  x: 17
+  'y': 460
+  size: 364
+restored:
+  label: Reconstruction
+  src: storm-embeddings--figures-ida2021-explained-e2-fig1-warmup-clear.webp
+  width: 1222
+  x: 429
+  'y': 460
+  size: 364

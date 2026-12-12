@@ -1,0 +1,21 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": {{ editorial.title | default: page.title | jsonify }},
+  "description": {{ description | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "image": {{ social_image | absolute_url | jsonify }},
+  "inLanguage": {{ site.lang | jsonify }},
+  "author": {
+    "@type": "Person",
+    "name": {{ site.author.name | jsonify }},
+    "url": {{ '/' | absolute_url | jsonify }}
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Tutorials",
+    "url": {{ '/tutorials/' | absolute_url | jsonify }}
+  }
+}
+</script>

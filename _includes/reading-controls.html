@@ -1,0 +1,10 @@
+<div class="view-controls" role="group" aria-label="Reading preferences" hidden>
+  {% unless include.compact %}
+  <button type="button" data-smaller title="Decrease text size" aria-label="A− Decrease text size">A−</button>
+  <button type="button" data-larger title="Increase text size" aria-label="A+ Increase text size">A+</button>
+  {% endunless %}
+  <button type="button" data-theme-switch aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">
+    <svg aria-hidden="true"><use href="#i-moon"/></svg>
+  </button>
+  <span role="status" class="visually-hidden" data-reader-status></span>
+</div>

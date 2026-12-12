@@ -4,6 +4,7 @@
 
 (() => {
   const DONE_KEY = "tutorials-done-v1";
+  const PLACE_KEY = "tutorials-section-v1";
   const LAST_KEY = "tutorials-last-v1";
   const DATA_URL = document.currentScript?.dataset.explorers || "/assets/portfolio/tutorials/data/explorers.json";
 
@@ -13,7 +14,7 @@
       try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
     },
     write(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode */ } },
-    done() { return new Set(this.read(DONE_KEY, [])); },
+    done() { const saved = this.read(DONE_KEY, []); return new Set(Array.isArray(saved) ? saved : []); },
     setDone(url, on) {
       const s = this.done();
       on ? s.add(url) : s.delete(url);
@@ -36,60 +37,120 @@
   };
 
   // ------------------------------------------------------------------ index page
+  function compareMaps(root) {
+    const input = root.querySelector("[data-compare]");
+    if (!input) return;
+    const frame = input.parentElement;
+    const labels = frame.querySelectorAll(".map-label");
+    function update() {
+      const amount = input.valueAsNumber;
+      frame.style.setProperty("--split", amount + "%");
+      input.setAttribute("aria-valuetext", amount + "% satellite image, " + (100 - amount) + "% predicted crops");
+      labels[0].style.visibility = amount < 40 ? "hidden" : "";
+      labels[1].style.visibility = amount > 60 ? "hidden" : "";
+    }
+    input.hidden = false;
+    input.addEventListener("input", update);
+    update();
+  }
+
   function initIndex(root) {
+    compareMaps(root);
+    readingControls(root);
     const toolbar = root.querySelector("[data-toolbar]");
     const cards = [...root.querySelectorAll("[data-tut]")];
     if (!toolbar || !cards.length) return;
     toolbar.hidden = false;
-
     const q = toolbar.querySelector("[data-filter-q]");
     const count = toolbar.querySelector("[data-count]");
+    const clear = toolbar.querySelector("[data-clear]");
+    const toggle = toolbar.querySelector("[data-filter-toggle]");
+    const filters = toolbar.querySelector("#lesson-filters");
     const empty = root.querySelector("[data-empty]");
-    const state = { q: "", track: "all", level: new Set(), compute: "all", hideDone: false };
-
     const params = new URLSearchParams(location.search);
-    state.q = params.get("q") || "";
-    state.track = params.get("project") || "all";
-    (params.get("level") || "").split(",").filter(Boolean).forEach((l) => state.level.add(l));
-    state.compute = params.get("compute") || "all";
+    const project = params.get("project");
+    const levels = (params.get("level") || "").split(",");
+    const state = {
+      q: params.get("q") || "",
+      track: cards.some(c => c.dataset.track === project) ? project : "all",
+      level: new Set(cards.map(c => c.dataset.level).filter(l => levels.includes(l))),
+      compute: ["gpu","cpu"].includes(params.get("compute")) ? params.get("compute") : "all",
+      hideDone: params.get("hide") === "completed",
+    };
     q.value = state.q;
+    const compact = matchMedia("(max-width: 375px)");
+    function searchHint() { q.placeholder = compact.matches ? "Search" : "Search lessons"; }
+    searchHint();
+    compact.addEventListener("change", searchHint);
 
-    function syncButtons() {
-      toolbar.querySelectorAll("[data-track-btn]").forEach((b) => b.setAttribute("aria-pressed", String(b.value === state.track)));
-      toolbar.querySelectorAll("[data-level-btn]").forEach((b) => b.setAttribute("aria-pressed", String(state.level.has(b.value))));
-      toolbar.querySelectorAll("[data-compute-btn]").forEach((b) => b.setAttribute("aria-pressed", String(b.value === state.compute)));
-      toolbar.querySelector("[data-done-btn]").setAttribute("aria-pressed", String(state.hideDone));
+    const measure = () => root.style.setProperty("--tools-height", toolbar.offsetHeight + "px");
+    if ("ResizeObserver" in window) new ResizeObserver(measure).observe(toolbar);
+    function expand(open) {
+      filters.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      measure();
     }
+    toggle.onclick = () => expand(filters.hidden);
+    toolbar.addEventListener("keydown", e => {
+      if (e.key === "Escape" && !filters.hidden) {
+        expand(false);
+        toggle.focus();
+      }
+    });
 
     function apply() {
       const done = store.done();
       const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
       let shown = 0;
-      cards.forEach((c) => {
+      cards.forEach(c => {
         const ok = (state.track === "all" || c.dataset.track === state.track)
           && (!state.level.size || state.level.has(c.dataset.level))
           && (state.compute === "all" || (state.compute === "gpu") === (c.dataset.gpu === "true"))
           && (!state.hideDone || !done.has(c.dataset.url))
-          && words.every((w) => c.dataset.text.includes(w));
+          && words.every(w => c.dataset.text.includes(w));
         c.hidden = !ok;
         if (ok) shown++;
       });
-      root.querySelectorAll("[data-part-group]").forEach((g) => { g.hidden = !g.querySelector("[data-tut]:not([hidden])"); });
-      root.querySelectorAll("[data-track-section]").forEach((s) => { s.hidden = !s.querySelector("[data-tut]:not([hidden])"); });
-      count.textContent = shown === cards.length ? `All ${cards.length} tutorials` : `${shown} of ${cards.length} tutorials`;
+      root.querySelectorAll("[data-part-group], [data-track-section]").forEach(g => {
+        g.hidden = !g.querySelector("[data-tut]:not([hidden])");
+      });
+      count.textContent = shown + " of " + cards.length + " tutorials";
       empty.hidden = shown > 0;
-      const p = new URLSearchParams();
-      if (state.q) p.set("q", state.q);
-      if (state.track !== "all") p.set("project", state.track);
-      if (state.level.size) p.set("level", [...state.level].join(","));
-      if (state.compute !== "all") p.set("compute", state.compute);
-      history.replaceState(null, "", `${location.pathname}${p.toString() ? "?" + p : ""}${location.hash}`);
-      syncButtons();
+      const extras = state.level.size + Number(state.compute !== "all") + Number(state.hideDone);
+      toolbar.querySelector("[data-filter-number]").textContent = extras || "";
+      clear.hidden = !extras && !state.q && state.track === "all";
+      toolbar.querySelectorAll("[data-track-btn]").forEach(b => b.setAttribute("aria-pressed", String(b.value === state.track)));
+      toolbar.querySelectorAll("[data-level-btn]").forEach(b => b.setAttribute("aria-pressed", String(state.level.has(b.value))));
+      toolbar.querySelectorAll("[data-compute-btn]").forEach(b => b.setAttribute("aria-pressed", String(b.value === state.compute)));
+      toolbar.querySelector("[data-done-btn]").setAttribute("aria-pressed", String(state.hideDone));
+      measure();
     }
 
-    let t;
-    q.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { state.q = q.value.trim(); apply(); }, 120); });
-    toolbar.addEventListener("click", (e) => {
+    // Store filters in the URL. Leave unrelated query parameters and the initial deep link alone.
+    function filter() {
+      const header = root.querySelector(".catalogue-header");
+      const top = header.getBoundingClientRect().bottom + window.scrollY;
+      const scrolled = window.scrollY > top;
+      apply();
+      const url = new URL(location.href);
+      const values = {
+        q: state.q, project: state.track !== "all" && state.track, level: [...state.level].join(","),
+        compute: state.compute !== "all" && state.compute, hide: state.hideDone && "completed",
+      };
+      for (const [key, value] of Object.entries(values)) {
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+      }
+      url.hash = "";
+      history.replaceState(null, "", url);
+      if (scrolled) window.scrollTo({top, behavior:"instant"});
+    }
+    let timer;
+    q.addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => { state.q = q.value.trim(); filter(); }, 120);
+    });
+    toolbar.addEventListener("click", e => {
       const b = e.target.closest("button");
       if (!b) return;
       if (b.hasAttribute("data-track-btn")) state.track = b.value;
@@ -97,143 +158,362 @@
       else if (b.hasAttribute("data-compute-btn")) state.compute = state.compute === b.value ? "all" : b.value;
       else if (b.hasAttribute("data-done-btn")) state.hideDone = !state.hideDone;
       else return;
-      apply();
+      filter();
     });
-    root.querySelectorAll("[data-clear]").forEach((b) => b.addEventListener("click", () => {
-      Object.assign(state, { q: "", track: "all", compute: "all", hideDone: false }); state.level.clear(); q.value = ""; apply(); q.focus();
+    root.querySelectorAll("[data-clear]").forEach(b => b.addEventListener("click", () => {
+      clearTimeout(timer);
+      Object.assign(state, {q:"",track:"all",compute:"all",hideDone:false});
+      state.level.clear();
+      q.value = "";
+      expand(false);
+      filter();
+      q.focus();
     }));
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "/" && !/input|textarea|select/i.test(document.activeElement?.tagName || "")) { e.preventDefault(); q.focus(); }
+    document.addEventListener("keydown", e => {
+      if (e.key === "/" && !e.ctrlKey && !e.altKey && !e.metaKey && !document.activeElement?.matches("input,textarea,select,[contenteditable]")) {
+        e.preventDefault();
+        q.focus();
+        if (toolbar.getBoundingClientRect().top > 0) toolbar.scrollIntoView({block:"start"});
+      }
     });
 
-    // done badges, per-track progress bars, "continue" link
     const progress = root.querySelector("[data-progress]");
+    const start = root.querySelector("[data-start]");
+    const startLabel = start.firstChild.textContent;
     function renderProgress() {
       const done = store.done();
-      cards.forEach((c) => {
+      cards.forEach(c => {
         const d = done.has(c.dataset.url);
         c.classList.toggle("is-done", d);
         c.querySelector("[data-done-badge]").hidden = !d;
       });
-      root.querySelectorAll("[data-track-section]").forEach((s) => {
-        const own = cards.filter((c) => c.dataset.track === s.dataset.trackSection);
-        const n = own.filter((c) => done.has(c.dataset.url)).length;
+      root.querySelectorAll("[data-track-section]").forEach(s => {
+        const own = cards.filter(c => c.dataset.track === s.dataset.trackSection);
+        const n = own.filter(c => done.has(c.dataset.url)).length;
         const bar = s.querySelector("[data-track-progress]");
         bar.hidden = false;
-        bar.querySelector("[data-bar]").style.width = `${(100 * n) / own.length}%`;
-        bar.querySelector("[data-bar-text]").textContent = n ? `${n} of ${own.length} done` : `${own.length} tutorials · none done yet`;
+        bar.querySelector("[data-bar]").style.width = (100 * n / own.length) + "%";
+        bar.querySelector("[data-bar-text]").textContent = n + " of " + own.length + " completed in this browser";
       });
-      const total = cards.filter((c) => done.has(c.dataset.url)).length;
-      const last = store.read(LAST_KEY, null);
-      let next = null;
-      if (last) {
-        const i = cards.findIndex((c) => c.dataset.url === last);
-        if (i >= 0) {
-          const track = cards[i].dataset.track;
-          next = cards.slice(i).find((c) => c.dataset.track === track && !done.has(c.dataset.url))
-            || cards.find((c) => c.dataset.track === track && !done.has(c.dataset.url));
-        }
-      }
+      const lastUrl = store.read(LAST_KEY,null);
+      const last = cards.find(c => c.dataset.url === lastUrl);
+      const available = cards.filter(c => !done.has(c.dataset.url));
+      const next = last && (available.find(c => c.dataset.track === last.dataset.track &&
+          Number(c.dataset.number) >= Number(last.dataset.number)) ||
+          available.find(c => c.dataset.track === last.dataset.track) || available[0]);
       progress.replaceChildren();
-      progress.hidden = false;
-      if (!total && !next) {
-        progress.append(el("p", { class: "tut-progress-text" }, el("strong", { text: "New here? " }),
-          "Each project starts with a short Getting started tutorial. Your progress is saved in this browser as you go."));
-        return;
-      }
-      progress.append(el("p", { class: "tut-progress-text" }, el("strong", { text: `${total} of ${cards.length}` }), " tutorials completed in this browser."));
+      progress.hidden = !last;
+      start.href = cards[0].dataset.url;
+      start.firstChild.textContent = startLabel;
       if (next) {
-        progress.append(el("a", { class: "button primary tut-continue", href: next.dataset.url },
-          `Continue: ${next.dataset.number}. ${next.dataset.title}`, el("span", { "aria-hidden": "true", text: " →" })));
+        const resume = next === last;
+        const saved = resume && store.read(PLACE_KEY, null);
+        const section = saved?.url === next.dataset.url && saved.id ? saved : null;
+        start.href = next.dataset.url + (section ? "#" + encodeURIComponent(section.id) : "");
+        start.firstChild.textContent = resume ? "Continue reading " : "Next lesson ";
+        progress.append(el("a", {href:start.href, text:next.dataset.title}));
+        if (section) progress.append(" · " + section.title);
+      } else if (!available.length) {
+        progress.hidden = false;
+        progress.textContent = "You’ve completed all " + cards.length + " tutorials in this browser.";
+        start.firstChild.textContent = "Review the series ";
       }
+      apply();
     }
-    document.addEventListener("tutorials:progress", () => { renderProgress(); apply(); });
+    document.addEventListener("tutorials:progress", renderProgress);
+    window.addEventListener("pageshow", e => { if (e.persisted) renderProgress(); });
+    window.addEventListener("storage", e => {
+      if ([DONE_KEY, LAST_KEY, PLACE_KEY].includes(e.key)) renderProgress();
+    });
     renderProgress();
-    apply();
   }
 
   // ------------------------------------------------------------------ tutorial page
-  function initPage(page) {
-    const body = page.querySelector(".tutorial-body");
-    const url = page.dataset.url;
-    store.write(LAST_KEY, url);
+  const icon = name => {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    const use = document.createElementNS(ns, "use");
+    use.setAttribute("href", "#" + name);
+    svg.setAttribute("aria-hidden", "true");
+    svg.append(use);
+    return svg;
+  };
 
-    // reading progress bar
-    const bar = el("div", { class: "read-progress", "aria-hidden": "true" }, el("span"));
-    document.body.prepend(bar);
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const r = body.getBoundingClientRect();
-        const total = r.height - window.innerHeight * 0.6;
-        const pct = Math.min(1, Math.max(0, -r.top / Math.max(total, 1)));
-        bar.firstChild.style.transform = `scaleX(${pct})`;
-        ticking = false;
-      });
+  function readingControls(page) {
+    const html = document.documentElement;
+    const group = page.querySelector(".view-controls");
+    const less = group.querySelector("[data-smaller]");
+    const more = group.querySelector("[data-larger]");
+    const theme = group.querySelector("[data-theme-switch]");
+    let size = Number(html.dataset.size ?? 1);
+    let dark = html.dataset.theme === "dark";
+    const apply = (announce) => {
+      html.dataset.size = size;
+      html.dataset.theme = dark ? "dark" : "light";
+      if (less) less.disabled = size === 0;
+      if (more) more.disabled = size === 3;
+      theme.setAttribute("aria-pressed", String(dark));
+      theme.replaceChildren(icon(dark ? "i-sun" : "i-moon"));
+      if (!announce) return;
+      store.write("lesson-reading-v1", { size, theme: html.dataset.theme });
+      group.querySelector("[role=status]").textContent =
+        ["Small", "Default", "Large", "Extra large"][size] + " text, " + html.dataset.theme + " mode.";
     };
-    addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-
-    // contents with scroll-spy
-    const heads = [...body.querySelectorAll(":scope > h2")];
-    if (heads.length > 2) {
-      heads.forEach((h, i) => { if (!h.id) h.id = `section-${i + 1}`; });
-      const links = heads.map((h) => el("a", { href: `#${h.id}`, text: h.textContent }));
-      const toc = el("nav", { class: "tut-toc", "aria-label": "On this page" },
-        el("p", { class: "tut-toc-title", text: "On this page" }), el("ol", {}, links.map((a) => el("li", {}, a))));
-      page.querySelector("[data-toc-slot]").append(toc);
-      page.classList.add("has-toc");
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((en) => {
-          if (!en.isIntersecting) return;
-          const i = heads.indexOf(en.target);
-          links.forEach((a, j) => a.toggleAttribute("aria-current", j === i));
-        });
-      }, { rootMargin: "0px 0px -70% 0px" });
-      heads.forEach((h) => io.observe(h));
+    function resize(delta) {
+      // Preserve the current paragraph or example when the page reflows.
+      const line = page.querySelector(".reader-bar").offsetHeight + 12;
+      const anchor = [...page.querySelectorAll(".tutorial-body > *")].find(n => {
+        const r = n.getBoundingClientRect();
+        return r.top <= line && r.bottom >= line;
+      });
+      const before = anchor?.getBoundingClientRect().top;
+      size = Math.min(3, Math.max(0, size + delta));
+      apply(true);
+      if (anchor) window.scrollBy({ top: anchor.getBoundingClientRect().top - before, behavior: "instant" });
     }
+    if (less) less.onclick = () => resize(-1);
+    if (more) more.onclick = () => resize(1);
+    theme.onclick = () => { dark = !dark; apply(true); };
+    function refresh() {
+      const prefs = store.read("lesson-reading-v1", {});
+      if ([0,1,2,3].includes(prefs?.size)) size = prefs.size;
+      dark = prefs?.theme === "dark";
+      apply(false);
+    }
+    window.addEventListener("pageshow", e => { if (e.persisted) refresh(); });
+    window.addEventListener("storage", e => { if (e.key === "lesson-reading-v1") refresh(); });
+    apply(false);
+    group.hidden = false;
+  }
 
-    // highlight takeaways and exercises
-    heads.forEach((h) => {
-      const list = h.nextElementSibling;
-      if (!list || !/^(UL|OL)$/.test(list.tagName)) return;
-      if (/^Key takeaways/i.test(h.textContent)) { h.classList.add("callout-head"); list.classList.add("callout", "callout-takeaways"); }
-      if (/^Try it yourself/i.test(h.textContent)) { h.classList.add("callout-head"); list.classList.add("callout", "callout-try"); }
-    });
-
-    // copy buttons on code
-    body.querySelectorAll("pre").forEach((pre) => {
-      const btn = el("button", { type: "button", class: "code-copy", text: "Copy" });
-      btn.addEventListener("click", async () => {
+  function outline(page, body) {
+    const rail = page.querySelector(".lesson-rail");
+    const toggle = page.querySelector(".outline-button");
+    const bar = page.querySelector(".reader-bar");
+    const small = matchMedia("(max-width: 1000px)");
+    const heads = [...body.querySelectorAll(":scope > h2")];
+    if (!heads.length) return;
+    const links = heads.map((heading, i) => {
+      if (!heading.id) heading.id = "section-" + i;
+      const text = heading.textContent;
+      const list = heading.nextElementSibling;
+      if (list && /^(UL|OL)$/.test(list.tagName) && /^(Try it yourself|Key takeaways)/i.test(text)) {
+        heading.classList.add("callout-head");
+        list.classList.add("callout", /^Try/i.test(text) ? "callout-try" : "callout-takeaways");
+      }
+      const first = heading.firstChild;
+      const step = first?.nodeType === 3 && first.data.match(/^(Steps? [0-9–-]+):\s+/);
+      if (step) {
+        first.deleteData(0,step[0].length);
+        heading.prepend(el("span",{class:"step-label",text:step[1]+" "}));
+      }
+      heading.tabIndex = -1;
+      heading.setAttribute("aria-label",text);
+      const hash = "#" + encodeURIComponent(heading.id);
+      const share = el("a", {class:"section-link", href:hash, title:"Copy section link",
+        "aria-label":"Copy link to " + text}, icon("i-link"));
+      let timer;
+      share.addEventListener("click", async e => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        const status = page.querySelector("[data-reader-status]");
         try {
-          await navigator.clipboard.writeText((pre.querySelector("code") || pre).innerText);
-          btn.textContent = "Copied";
-        } catch { btn.textContent = "Press Ctrl+C"; }
-        setTimeout(() => { btn.textContent = "Copy"; }, 1600);
+          await navigator.clipboard.writeText(share.href);
+          status.textContent = "Section link copied.";
+          share.replaceChildren(icon("i-check"));
+          share.classList.add("copied");
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            share.replaceChildren(icon("i-link"));
+            share.classList.remove("copied");
+            status.textContent = "";
+          }, 2200);
+        } catch {
+          location.hash = hash;
+          heading.focus({preventScroll:true});
+          status.textContent = "Section selected. Copy the link from your browser’s address bar.";
+        }
       });
-      pre.classList.add("has-copy");
-      pre.append(btn);
+      heading.append(share);
+      return el("a", {href:hash, text});
     });
+    rail.querySelector("ol").append(...links.map(a => el("li",{},a)));
+    rail.hidden = toggle.hidden = false;
+    function alignMenu() {
+      rail.style.setProperty("--menu-top",bar.getBoundingClientRect().bottom + "px");
+    }
+    function open(value,focus=false) {
+      if (value) alignMenu();
+      rail.classList.toggle("is-open",value);
+      toggle.setAttribute("aria-expanded",String(value));
+      if (value) (rail.querySelector("[aria-current]") || links[0]).focus({preventScroll:true});
+      else if (focus) toggle.focus({preventScroll:true});
+    }
+    toggle.onclick = () => open(!rail.classList.contains("is-open"));
+    rail.addEventListener("click", e => {
+      const a = e.target.closest("a");
+      if (!a) return;
+      open(false);
+      document.getElementById(decodeURIComponent(a.hash.slice(1)))?.focus({preventScroll:true});
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && rail.classList.contains("is-open")) open(false,true);
+    });
+    for (const kind of ["pointerdown","focusin"]) {
+      document.addEventListener(kind,e=>{
+        if (!rail.contains(e.target) && !toggle.contains(e.target) && rail.classList.contains("is-open")) open(false);
+      });
+    }
+    small.addEventListener("change", () => open(false));
 
-    // click-to-zoom figures
-    const dlg = el("dialog", { class: "figure-zoom", "aria-label": "Figure" });
-    const zimg = el("img", { alt: "" });
-    const zcap = el("p");
-    const close = el("button", { type: "button", class: "figure-zoom-close", text: "Close", onclick: () => dlg.close() });
-    dlg.append(close, zimg, zcap);
-    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    const progress = el("div",{class:"read-progress","aria-hidden":"true"},el("span"));
+    document.body.prepend(progress);
+    let current = -1, scheduled = false;
+    function update() {
+      scheduled=false;
+      if (rail.classList.contains("is-open")) alignMenu();
+      const y=bar.offsetHeight+Math.min(110,window.innerHeight*.18);
+      const r=body.getBoundingClientRect();
+      const percent = Math.min(1, Math.max(0, (bar.offsetHeight-r.top)/Math.max(1,r.height-window.innerHeight*.7)));
+      progress.firstChild.style.transform="scaleX("+percent+")";
+      let index=0;
+      heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<=y) index=i;});
+      if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-4) index=heads.length-1;
+      if (index===current) return;
+      links[current]?.removeAttribute("aria-current");
+      current=index;
+      const link=links[current];
+      link.setAttribute("aria-current","location");
+      remember();
+      if(!small.matches) {
+        const top=link.offsetTop;
+        if(top<rail.scrollTop || top+link.offsetHeight>rail.scrollTop+rail.clientHeight)
+          rail.scrollTop=Math.max(0,top-rail.clientHeight*.3);
+      }
+    }
+    function remember() {
+      if (current < 0 || document.visibilityState !== "visible") return;
+      store.write(LAST_KEY,page.dataset.url);
+      store.write(PLACE_KEY,{url:page.dataset.url, id:heads[current].id, title:links[current].textContent});
+    }
+    document.addEventListener("visibilitychange",remember);
+    const schedule=()=>{ if(!scheduled){scheduled=true;requestAnimationFrame(update);} };
+    window.addEventListener("scroll",schedule,{passive:true});
+    window.addEventListener("resize",schedule);
+    window.addEventListener("pageshow",e=>{ if(e.persisted) { remember(); schedule(); } });
+    if("ResizeObserver" in window) new ResizeObserver(schedule).observe(page);
+    update();
+  }
+
+  function examples(body) {
+    body.querySelectorAll("pre").forEach((pre, i) => {
+      const code = pre.querySelector("code") || pre;
+      const outer = pre.closest("div.highlighter-rouge") || pre;
+      const lang = (outer.className.match(/language-([\w-]+)/)||[])[1];
+      const name = ({python:"Python",bash:"Shell",plaintext:"Text"})[lang] || lang || "Code";
+      const sample = el("div",{class:"code-sample"});
+      const copy = el("button",{type:"button"},icon("i-copy"),"Copy");
+      const wrap = el("button",{type:"button"},icon("i-wrap"),"Wrap");
+      const status = el("span",{role:"status", class:"visually-hidden"});
+      const set = on => {
+        sample.dataset.wrap = String(on);
+        wrap.setAttribute("aria-pressed", String(on));
+      };
+      set(lang !== "plaintext");
+      wrap.onclick=()=>set(sample.dataset.wrap!=="true");
+      let timer;
+      copy.onclick = async ()=>{
+        clearTimeout(timer);
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          copy.textContent="Copied";
+          status.textContent="Code copied.";
+        } catch {
+          window.getSelection().selectAllChildren(code);
+          copy.textContent="Selected";
+          status.textContent="Code selected. Use your device’s Copy command.";
+        }
+        timer=setTimeout(()=>{copy.replaceChildren(icon("i-copy"),"Copy");status.textContent="";},2600);
+      };
+      pre.tabIndex=0;
+      pre.setAttribute("role","region");
+      pre.setAttribute("aria-label",name+" example "+(i+1));
+      outer.replaceWith(sample);
+      sample.append(el("div",{class:"block-bar"},el("span",{text:name}),wrap,copy,status),outer);
+    });
+    body.querySelectorAll(":scope > table").forEach((table,i)=>{
+      const view=el("div",{class:"table-view",role:"region",tabindex:0,"aria-label":"Table "+(i+1)});
+      const hint=el("p",{class:"table-hint",text:"Scroll sideways to see all columns",hidden:true});
+      table.replaceWith(hint,view);
+      view.append(table);
+      if ("ResizeObserver" in window) {
+        const observe = new ResizeObserver(()=>{
+          const fits = view.scrollWidth <= view.clientWidth + 1;
+          hint.hidden = fits;
+          if(fits) view.removeAttribute("tabindex");
+          else view.tabIndex = 0;
+        });
+        observe.observe(view);
+        observe.observe(table);
+      }
+    });
+  }
+
+  function figureReader(body) {
+    const images=[...body.querySelectorAll("img")];
+    if(!images.length) return;
+    const heading=el("h2",{id:"figure-title"});
+    const close=el("button",{type:"button",text:"Close"});
+    const original=el("a",{target:"_blank",rel:"noopener"},"Original",icon("up"));
+    const large=el("img",{alt:""});
+    const frame=el("div",{class:"image-frame",tabindex:0,role:"region","aria-label":"Enlarged figure"},large);
+    const levels=["Fit","100%","200%"].map((text,i)=>el("button",{type:"button",text,onclick:()=>zoom(i)}));
+    function zoom(i) {
+      frame.dataset.zoom=i;
+      levels.forEach((b,k)=>b.setAttribute("aria-pressed",String(k===i)));
+      frame.scrollTop=frame.scrollLeft=0;
+    }
+    const dlg=el("dialog",{class:"image-reader","aria-labelledby":"figure-title"},
+      el("header",{},heading,close),frame,el("div",{class:"zoom-options",role:"group","aria-label":"Figure zoom"},levels,original));
     document.body.append(dlg);
-    body.querySelectorAll("img").forEach((img) => {
-      const b = el("button", { type: "button", class: "figure-zoom-btn", "aria-label": `Enlarge figure: ${img.alt}` });
-      img.replaceWith(b); b.append(img);
-      b.addEventListener("click", () => {
-        if (typeof dlg.showModal !== "function") { window.open(img.src, "_blank"); return; }
-        zimg.src = img.src; zimg.alt = img.alt; zcap.textContent = img.alt; dlg.showModal();
-      });
+    close.onclick=()=>dlg.close();
+    dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
+    let trigger;
+    dlg.addEventListener("close",()=>trigger?.focus({preventScroll:true}));
+    images.forEach((img,i)=>{
+      const alt=img.alt||"Lesson figure";
+      const num="Figure "+(i+1);
+      const show=e=>{
+        trigger=e.currentTarget;
+        if(typeof dlg.showModal!=="function"){ window.open(img.src,"_blank","noopener"); return; }
+        heading.textContent=num+" · "+alt;
+        original.href=large.src=img.src;
+        large.alt=alt;
+        frame.style.setProperty("--natural-width",img.naturalWidth+"px");
+        large.onload=()=>frame.style.setProperty("--natural-width",large.naturalWidth+"px");
+        zoom(0);
+        dlg.showModal();
+        close.focus();
+      };
+      const preview=el("button",{type:"button","aria-label":"Enlarge "+alt,"aria-haspopup":"dialog",onclick:show});
+      const expand=el("button",{type:"button",class:"zoom-link","aria-label":"Enlarge "+num,"aria-haspopup":"dialog",onclick:show},icon("i-zoom"),"Enlarge");
+      const figure=el("figure",{class:"lesson-figure",id:"figure-"+(i+1)},preview,el("figcaption",{},el("b",{text:num}),el("span",{text:alt}),expand));
+      const parent=img.parentElement;
+      const target=parent.tagName==="P" && !parent.textContent.trim() && parent.childElementCount===1 ? parent : img;
+      target.replaceWith(figure);
+      preview.append(img);
     });
+  }
 
+  function initPage(page) {
+    const body=page.querySelector(".tutorial-body");
+    const url=page.dataset.url;
+    readingControls(page);
+    outline(page,body);
+    examples(body);
+    figureReader(body);
+    const chart=page.querySelector("[data-study-chart]");
+    if (chart) measurements().then(data=>studyChart(chart,data)).catch(()=>{ /* Keep the original figure. */ });
     // mark as complete
     const btn = page.querySelector("[data-complete]");
     const trackUrls = (page.dataset.trackUrls || "").split(" ").filter(Boolean);
@@ -247,15 +527,18 @@
       status.textContent = `${n} of ${trackUrls.length} done in this project`;
     }
     btn.hidden = false; status.hidden = false;
+    window.addEventListener("pageshow", e=>{ if(e.persisted) render(); });
+    window.addEventListener("storage", e=>{ if(e.key === DONE_KEY) render(); });
     btn.addEventListener("click", () => { store.setDone(url, btn.getAttribute("aria-pressed") !== "true"); render(); });
     render();
 
     // arrow keys move between tutorials
     document.addEventListener("keydown", (e) => {
-      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || dlg.open) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || document.querySelector('dialog[open]')) return;
       if (/input|textarea|select/i.test(document.activeElement?.tagName || "")) return;
-      if (document.activeElement?.type === "range") return;
-      const a = page.querySelector(e.key === "ArrowLeft" ? ".pager-prev" : e.key === "ArrowRight" ? ".pager-next" : null);
+      if (document.activeElement?.closest("button, [role=region], .viz, [contenteditable]")) return;
+      if (!["ArrowLeft","ArrowRight"].includes(e.key)) return;
+      const a = page.querySelector(e.key === "ArrowLeft" ? ".pager-prev" : ".pager-next");
       if (a?.href) location.href = a.href;
     });
   }
@@ -299,12 +582,17 @@
     if (xLabel) { const t = svg("text", { x: (m.l + w - m.r) / 2, y: h - 6, "text-anchor": "middle", class: "viz-axis-label" }); t.textContent = xLabel; g.append(t); }
     if (yLabel) { const t = svg("text", { x: m.l - 6, y: 12, "text-anchor": "start", class: "viz-axis-label" }); t.textContent = yLabel; g.append(t); }
     s.append(g);
-    host.replaceChildren(s);
+    // Redrawing a plot must keep the tooltip and its live region attached.
+    const tip = host.querySelector(".viz-tip");
+    if (tip) tip.hidden = true;
+    host.querySelector("svg")?.remove();
+    host.prepend(s);
     return s;
   }
 
   function tooltip(host) {
     const tip = el("div", { class: "viz-tip", role: "status" }); tip.hidden = true; host.append(tip);
+    host.addEventListener("keydown", e => { if (e.key === "Escape") tip.hidden = true; });
     return {
       show(px, py, title, rows) {
         tip.replaceChildren(el("p", { class: "viz-tip-title", text: title }),
@@ -313,7 +601,8 @@
             el("strong", { text: value }), el("span", { text: ` ${label}` }))));
         tip.hidden = false;
         const hw = host.clientWidth; const tw = tip.offsetWidth;
-        tip.style.left = `${Math.min(Math.max(px + 14, 0), hw - tw - 4)}px`;
+        const left = px + tw + 14 < hw ? px + 14 : px - tw - 14;
+        tip.style.left = Math.max(0, Math.min(left, hw - tw)) + "px";
         tip.style.top = `${Math.max(py - 10, 0)}px`;
       },
       hide() { tip.hidden = true; },
@@ -327,7 +616,7 @@
 
   function tableView(caption, head, rows) {
     return el("details", { class: "viz-table" }, el("summary", { text: "Show the numbers as a table" }),
-      el("div", { class: "viz-table-scroll" }, el("table", {}, el("caption", { text: caption }),
+      el("div", { class: "viz-table-scroll", tabindex: 0, role: "region", "aria-label":caption }, el("table", {}, el("caption", { text: caption }),
         el("thead", {}, el("tr", {}, head.map((h) => el("th", { scope: "col", text: h })))),
         el("tbody", {}, rows.map((r) => el("tr", {}, r.map((v) => el("td", { text: v }))))))));
   }
@@ -345,9 +634,13 @@
 
   function responsive(host, draw) {
     let last = 0;
-    const ro = new ResizeObserver(() => { const w = Math.round(host.clientWidth); if (w && w !== last) { last = w; draw(w); } });
-    ro.observe(host);
-    return () => { last = 0; draw(Math.round(host.clientWidth)); };
+    const resize = (force = false) => {
+      const w = Math.round(host.clientWidth);
+      if (w && (force || w !== last)) { last = w; draw(w); }
+    };
+    if ("ResizeObserver" in window) new ResizeObserver(() => resize()).observe(host);
+    else window.addEventListener("resize", () => resize());
+    return () => resize(true);
   }
 
   // ------------------------------------------------------------------ explorer 1: landslide threshold
@@ -370,8 +663,8 @@
     slot.append(
       el("div", { class: "viz-head" },
         el("p", { class: "viz-kicker", text: "Interactive · real test-set results" }),
-        el("h3", { text: "Threshold explorer: what does the cut-off trade?" }),
-        el("p", { class: "viz-sub", text: "Fine-tuned Prithvi-EO-2.0-600M-TL on 800 Landslide4Sense test tiles. Every pixel gets a landslide probability; the threshold decides which become map. Drag the slider." })),
+        el("h3", { text: "What changes when you adjust the threshold?" }),
+        el("p", { class: "viz-sub", text: "Fine-tuned Prithvi-EO-2.0-600M-TL on 800 Landslide4Sense test tiles. Every pixel gets a landslide probability; the threshold determines which pixels appear on the map. Drag the slider." })),
       el("div", { class: "viz-control" }, el("label", { for: range.id, text: "Probability threshold" }), range, out),
       presets, tiles, legend(series.map(([, l, c]) => [c, l])), chartHost, note,
       tableView("Landslide map scores by threshold (800 test tiles)", ["Threshold", "Precision", "Recall", "F1", "IoU", "Landslides found", "< 0.1 ha found", "False-alarm objects"],
@@ -539,7 +832,7 @@
       const s = frame(chartHost, { w, h, m, x, y, xTicks: niceTicks(xlo - pad, xhi + pad, 5), yTicks: niceTicks(-ylim, ylim, 4),
         xFmt: (v) => (xKey === "outage" ? fmt(v, 2) : `${v}`), yFmt: (v) => v.toFixed(3),
         xLabel: xKey === "gust" ? "storm gust (m/s)" : "recorded outage ratio", yLabel: "storm effect" });
-      s.setAttribute("role", "img");
+      s.setAttribute("role", "group");
       s.setAttribute("aria-label", `${st.name}: storm effect of each ${st.unit} against ${xKey}.`);
       s.append(svg("line", { x1: m.l, x2: w - m.r, y1: y(0), y2: y(0), stroke: COLORS.axis, "stroke-width": 1, "stroke-dasharray": "4 3" }));
       ["other", "control", "hit"].forEach((g) => pts.filter((u) => u.group === g).forEach((u) => {
@@ -547,8 +840,13 @@
         const show = () => tip.show(x(u[xKey]), y(u.effect), `${u.name} (${G[g][0].replace(/^10 /, "").replace(/ units$/, "")})`,
           [[null, "storm effect", fmt(u.effect, 4)], [null, "m/s gust", u.gust === null ? "–" : fmt(u.gust, 1)],
            [null, "outage ratio", outageLabel(u.outage)], [null, "clear patches", u.patches.toLocaleString()]]);
+        c.setAttribute("role", "img");
+        c.setAttribute("aria-label", u.name + ", storm effect " + fmt(u.effect,4) + ", " +
+          (xKey === "gust" ? fmt(u.gust,1) + " metres per second" : "outage ratio " + outageLabel(u.outage)));
         c.addEventListener("pointerenter", show); c.addEventListener("focus", show);
-        c.addEventListener("pointerleave", () => tip.hide()); c.addEventListener("blur", () => tip.hide());
+        c.addEventListener("click", () => c.focus({preventScroll:true}));
+        c.addEventListener("pointerleave", () => { if (document.activeElement !== c) tip.hide(); });
+        c.addEventListener("blur", () => tip.hide());
         s.append(c);
       }));
     });
@@ -575,25 +873,119 @@
     update();
   }
 
+  // The lesson introduction and the interactive figures use the same measurements.
+  function studyChart(host, data) {
+    const kind = host.dataset.studyChart;
+    const colors = ["var(--plot-a)", "var(--plot-b)", "var(--plot-c)"];
+    const plot = svg("svg", {class:"viz-svg", viewBox:"0 0 456 252", role:"img"});
+    const label = (x, y, value, align="middle") => {
+      const t = svg("text", {x,y,"text-anchor":align});
+      t.textContent = value;
+      plot.append(t);
+    };
+    const line = (x1, y1, x2, y2, stroke="var(--line)", width=1, dash="none") =>
+      plot.append(svg("line", {x1,y1,x2,y2,stroke,"stroke-width":width,"stroke-dasharray":dash}));
+    const dot = (cx, cy, fill, r=4) => plot.append(svg("circle", {cx,cy,r,fill}));
+    const caption = (title, subtitle, description) => {
+      plot.setAttribute("aria-label",description);
+      host.replaceChildren(el("figcaption",{},title,el("small",{text:subtitle})),plot);
+    };
+    const left=60, right=435, top=47, bottom=200;
+    function axes(xs, ys, xTitle, xFormat, yFormat, inset=0) {
+      const x=linear(xs[0],xs.at(-1),left+inset,right-inset);
+      const y=linear(ys[0],ys.at(-1),bottom,top);
+      ys.forEach(v=>{
+        line(left,y(v),right,y(v),v===0 ? "var(--muted)" : "var(--line)");
+        label(left-12,y(v)+5,yFormat(v),"end");
+      });
+      xs.forEach(v=>label(x(v),bottom+21,xFormat(v)));
+      label((left+right)/2,248,xTitle);
+      return [x,y];
+    }
+    function legend(x, name, i, dash="none") {
+      line(x,14,x+27,14,colors[i],3,dash);
+      label(x+34,19,name,"start");
+    }
+    if (kind==="threshold") {
+      const [x,y]=axes([.1,.3,.5,.7,.9],[0,.25,.5,.75,1],"Probability threshold",
+        v=>v.toFixed(1),v=>Math.round(v*100)+"%");
+      line(x(.5),top,x(.5),bottom,"var(--muted)",1,"3 5");
+      const point=data.threshold.find(r=>r.t===.5);
+      ["objects","small"].forEach((field,i)=>{
+        const points=data.threshold.map(r=>[x(r.t),y(r[field])].join(",")).join(" ");
+        const dash=i?"7 4":"none";
+        plot.append(svg("polyline",{points,stroke:colors[i],"stroke-width":3,fill:"none","stroke-dasharray":dash}));
+        dot(x(.5),y(point[field]),colors[i],5);
+        legend(i?237:60,i?"Under 0.1 ha":"All sizes",i,dash);
+      });
+      caption("Landslides detected","800 test tiles",
+        "At a threshold of 0.5 the model finds "+Math.round(point.objects*100)+"% of all landslides and "+Math.round(point.small*100)+"% of those smaller than 0.1 hectares. Both rates fall as the threshold increases.");
+    } else if(kind==="labels") {
+      const fractions=[.05,.1,.25,1];
+      const [x,y]=axes([0,1,2,3],[0,.15,.30,.45,.60],"Share of training labels",
+        i=>Math.round(fractions[i]*100)+"%",v=>v.toFixed(2),42);
+      ["prithvi_eo_v2_300","resnet50_imagenet","unet_scratch"].forEach((arch,i)=>{
+        legend([23,166,326][i],["Prithvi","ResNet-50","U-Net"][i],i);
+        data.labels.multicrop.filter(r=>r.arch===arch).forEach(r=>{
+          const cx=x(fractions.indexOf(r.fraction))+(i-1)*17;
+          line(cx,y(0),cx,y(r.mean),colors[i],13);
+        });
+      });
+      caption("Crop mapping accuracy","Mean IoU",
+        "Prithvi has the highest mean intersection over union at each of the four training set sizes, from 5% to 100% of the labels.");
+    } else {
+      const st=data.storms[kind];
+      const rows=st.units.filter(r=>Number.isFinite(r.gust) && Number.isFinite(r.effect));
+      const [x,y]=axes([10,20,30,40,50,60,70],[-.04,-.02,0,.02,.04],"Peak gust (m/s)",
+        v=>v,v=>v.toFixed(2).replace("-","−"));
+      rows.forEach(r=>dot(x(r.gust),y(r.effect),colors[r.effect>=0?0:1],4.2));
+      const count=rows.length+(st.unit==="county"?" counties":" parishes");
+      const rho=fmt(st.dose.gust.rho);
+      label(left,19,"Spearman ρ = "+rho,"start");
+      caption("Hurricane "+st.name+" · Storm effect",count,
+        "Change in satellite embeddings versus peak gust for "+count+" with data for both measurements. Spearman correlation "+rho+".");
+    }
+  }
+
   // ------------------------------------------------------------------ mount explorers
   let dataPromise;
-  function mount(slot) {
-      if (slot.dataset.mounted) return;
-      slot.dataset.mounted = "1";
-      slot.classList.add("viz", "is-loading");
-      dataPromise ??= fetch(DATA_URL).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
-      dataPromise.then((d) => {
-        slot.classList.remove("is-loading");
-        ({ threshold: () => thresholdExplorer(slot, d.threshold), labels: () => labelsExplorer(slot, d.labels), storms: () => stormsExplorer(slot, d.storms) })[slot.dataset.explorer]?.();
-      }).catch(() => { slot.classList.remove("is-loading"); slot.textContent = "The interactive chart could not load. The figures and tables on this page show the same results."; });
+  function measurements() {
+    return dataPromise ??= fetch(DATA_URL).then(r=>{
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    });
   }
-  function mountExplorers() {
-    const slots = [...document.querySelectorAll(".explorer-slot[data-explorer]")].filter((s) => !s.closest("[hidden]"));
-    if (!slots.length) return;
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); mount(e.target); } }), { rootMargin: "400px" });
-      slots.forEach((s) => io.observe(s));
-    } else slots.forEach(mount);
+  async function mount(slot) {
+    if (slot.dataset.mounted) return;
+    slot.dataset.mounted = "1";
+    // Deep links below the explorer would drift when the chart gains height.
+    // Keep a pending jump only until the reader interacts with the page.
+    const hash = location.hash;
+    let target;
+    try { target = document.getElementById(decodeURIComponent(hash.slice(1))); }
+    catch { /* Ignore malformed URL fragments. */ }
+    const pending = new AbortController();
+    if (target?.closest(".tutorial-body") && (slot.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+      for (const event of ["wheel", "pointerdown", "keydown", "touchstart"]) {
+        window.addEventListener(event, () => pending.abort(), {signal:pending.signal, passive:true});
+      }
+    } else pending.abort();
+    slot.classList.add("viz", "is-loading");
+    try {
+      const d = await measurements();
+      const key = slot.dataset.explorer;
+      ({threshold:thresholdExplorer, labels:labelsExplorer, storms:stormsExplorer})[key](slot,d[key]);
+    } catch {
+      slot.textContent = "The interactive chart could not load. The figures and tables on this page show the same results.";
+    } finally {
+      slot.classList.remove("is-loading");
+    }
+    if (pending.signal.aborted) return;
+    await document.fonts.ready;
+    requestAnimationFrame(() => {
+      if (!pending.signal.aborted && location.hash === hash) target.scrollIntoView({behavior:"instant"});
+      pending.abort();
+    });
   }
 
   // explorer tabs on the index page
@@ -623,6 +1015,6 @@
 
   document.querySelectorAll("[data-tutorials-index]").forEach(initIndex);
   document.querySelectorAll(".tutorial-page[data-url]").forEach(initPage);
-  mountExplorers();
+  document.querySelectorAll(".tutorial-body .explorer-slot[data-explorer]").forEach(mount);
   document.querySelectorAll("[data-explore-tabs]").forEach(initExploreTabs);
 })();

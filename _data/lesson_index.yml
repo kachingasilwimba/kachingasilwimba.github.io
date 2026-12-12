@@ -1,0 +1,18 @@
+levels: [Beginner, Intermediate, Advanced]
+series:
+  model-study:
+    title: Landslides and crops
+    description: Train and compare four versions of Prithvi. See how the choice of data, model and evaluation method changes the maps.
+  storm-embeddings:
+    title: Hurricane impacts
+    description: Compare satellite images taken before and after three hurricanes. Test how well the changes correspond to wind speeds and power outages.
+charts:
+  - id: threshold
+    name: Landslide threshold
+    lesson: /tutorials/model-study/landslide-threshold/
+  - id: labels
+    name: Labels and accuracy
+    lesson: /tutorials/model-study/baselines-label-efficiency/
+  - id: storms
+    name: Hurricanes
+    lesson: /tutorials/storm-embeddings/michael-and-model-comparison/

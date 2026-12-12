@@ -1,0 +1,226 @@
+/tutorials/model-study/getting-started/:
+  minutes: 10
+  title: A guide to the Prithvi model study
+  summary: >-
+    Set up the notebooks and learn how the study measures two different mapping tasks, from locating
+    landslides to identifying crops across a growing season.
+  panels:
+    - natural
+    - fields
+/tutorials/model-study/landslide-finetuning/:
+  title: Fine-tuning Prithvi to map landslides
+  summary: >-
+    Train a satellite image model on Landslide4Sense. Then measure how accurately it outlines each landslide
+    and how many landslides it finds.
+  panels:
+    - natural
+    - mask
+/tutorials/model-study/crop-mapping-band-order/:
+  title: Why band order matters in crop mapping
+  summary: >-
+    Map 13 crop and land-cover classes from three satellite images. Trace a subtle input error back to the
+    order of the spectral bands.
+  panels:
+    - june
+    - fields
+/tutorials/model-study/backbone-comparison/:
+  title: Comparing four Prithvi encoders
+  summary: >-
+    Keep the training procedure fixed and change the encoder. Compare the effects of model size and
+    pretraining on crop and landslide maps.
+  panels:
+    - fields
+    - mask
+/tutorials/model-study/landslide-seed-variance/:
+  title: How stable are landslide scores?
+  summary: >-
+    Train two versions of Prithvi four times each. Use the spread in their scores to judge how much confidence
+    to place in a single training run.
+  panels:
+    - natural
+    - probability
+/tutorials/model-study/baselines-label-efficiency/:
+  title: Can Prithvi learn from fewer labels?
+  summary: >-
+    Compare Prithvi, ResNet-50 and U-Net as the amount of labelled training data changes. Look for differences
+    between crop mapping and landslide detection.
+  chart: labels
+/tutorials/model-study/landslide-step-by-step/:
+  title: How Prithvi maps landslides
+  summary: >-
+    Follow one Sentinel-2 image through the model, from six spectral bands to a map of landslide
+    probabilities. Then check its predictions across 800 test tiles.
+  panels:
+    - natural
+    - probability
+/tutorials/model-study/crop-step-by-step/:
+  title: How Prithvi maps crops
+  summary: >-
+    Compare three views of the same farmland in 2022. See how Prithvi uses seasonal changes to
+    assign a crop or land-cover class to each pixel.
+  panels:
+    - july
+    - prediction
+/tutorials/model-study/landslide-threshold/:
+  title: Choosing a threshold for landslide maps
+  summary: >-
+    A lower threshold reveals more small landslides and raises more false alarms. Explore that trade-off using
+    predictions from 800 test tiles.
+  chart: threshold
+/tutorials/model-study/landslide-small-vs-baselines/:
+  title: Can models detect small landslides?
+  summary: >-
+    Compare Prithvi, ResNet-50 and U-Net on landslides smaller than 0.1 hectares. Match their precision and
+    compare how many landslides each model finds.
+  panels:
+    - mask
+    - binary
+/tutorials/model-study/landslide-terrain/:
+  title: Can slope explain landslide errors?
+  summary: >-
+    Use slope and elevation to investigate false alarms. Test whether a slope filter can remove errors while
+    preserving true detections.
+  panels:
+    - 'false'
+    - errors
+/tutorials/model-study/landslide-confidence/:
+  title: How reliable are landslide probabilities?
+  summary: >-
+    When a model assigns a probability of 80%, how often is it right? Compare predictions with mapped
+    landslides and examine the effect on area estimates.
+  panels:
+    - probability
+    - mask
+/tutorials/model-study/crop-dates/:
+  title: Which dates matter for crop mapping?
+  summary: >-
+    Remove or rearrange images from the same growing season. Measure which dates contribute most and how the
+    model recognises the time of year.
+  panels:
+    - april
+    - july
+/tutorials/model-study/crop-field-edges/:
+  title: Measuring errors at field edges
+  summary: >-
+    A single 30-metre pixel can span two crops. Separate boundary errors from mistakes inside fields to see
+    which classes the model confuses.
+  panels:
+    - prediction
+    - disagree
+/tutorials/model-study/crop-regions/:
+  title: Crop mapping across US regions
+  summary: >-
+    Break down a national test score by region and distance from the training data. Check which locations
+    contribute to the differences in accuracy.
+  panels:
+    - june
+    - fields
+/tutorials/model-study/crop-confidence/:
+  title: Can confidence flag crop mapping errors?
+  summary: >-
+    Compare the model’s confidence with its accuracy, first for individual pixels and then for entire images.
+    Identify maps that merit a closer look.
+  panels:
+    - confidence
+    - disagree
+/tutorials/model-study/seed-variance/:
+  title: Does a larger crop model perform better?
+  summary: >-
+    Compare the 300M and 600M models across repeated runs. Estimate how much of the difference in crop mapping
+    accuracy comes from model size.
+  panels:
+    - fields
+    - prediction
+/tutorials/storm-embeddings/getting-started/:
+  minutes: 10
+  title: Studying hurricanes with satellite imagery
+  summary: >-
+    Learn how the project compares imagery before and after landfall, accounts for seasonal change and tests
+    satellite measurements against observations on the ground.
+  panels:
+    - idaBefore
+    - idaAfter
+/tutorials/storm-embeddings/hls-download-and-composites/:
+  title: Building clear satellite composites
+  summary: >-
+    Download Harmonized Landsat and Sentinel-2 imagery, filter out clouds and water, and count the clear
+    observations behind each pixel in a composite.
+  panels:
+    - idaBefore
+    - idaAfter
+/tutorials/storm-embeddings/embeddings-and-storm-effect/:
+  title: Measuring change with Prithvi embeddings
+  summary: >-
+    Turn satellite images into numerical representations with a frozen encoder. Compare changes across
+    landfall with changes in the same season of a quieter year.
+  panels:
+    - idaAfter
+    - idaEffect
+/tutorials/storm-embeddings/ida-detection/:
+  title: Mapping Hurricane Ida’s footprint
+  summary: >-
+    Compare Louisiana parishes with different wind exposure. Test whether changes in satellite imagery help
+    explain power outages beyond what wind gusts alone can tell us.
+  panels:
+    - idaBefore
+    - idaAfter
+/tutorials/storm-embeddings/laura-patch-level/:
+  title: Recovering coverage after Hurricane Laura
+  summary: >-
+    Clouds obscured much of the landfall area. See how screening smaller patches recovers observations and
+    changes which parishes can enter the analysis.
+  chart: laura2020
+/tutorials/storm-embeddings/michael-and-model-comparison/:
+  title: Detecting Hurricane Michael from space
+  summary: >-
+    Apply the method in Florida, compare the results across three hurricanes and test how closely the 300M and
+    600M versions of Prithvi agree.
+  chart: michael2018
+/tutorials/storm-embeddings/within-county-detail/:
+  title: Mapping change within counties
+  summary: >-
+    Look inside individual counties and parishes. Compare local changes in satellite embeddings with wind
+    gusts and vegetation loss to see what county averages conceal.
+  panels:
+    - idaAfter
+    - idaEffect
+/tutorials/storm-embeddings/prestorm-exposure/:
+  title: Forecasting outages before landfall
+  summary: >-
+    Test whether satellite images taken before landfall can improve outage forecasts. Hold out one hurricane
+    at a time to assess performance on an unseen event.
+  panels:
+    - idaBefore
+    - michaelBefore
+/tutorials/storm-embeddings/embeddings-step-by-step/:
+  title: Inside a satellite image embedding
+  summary: >-
+    Trace a single satellite tile through Prithvi. Follow the calculation from individual image patches to a
+    map of change after Hurricane Michael.
+  panels:
+    - michaelBefore
+    - michaelAfter
+/tutorials/storm-embeddings/reconstruction-under-clouds/:
+  title: What can Prithvi recover under clouds?
+  summary: >-
+    Hide parts of a clear image and compare the reconstruction with the original observations. Then examine
+    what the model produces when real clouds obscure the ground.
+  panels:
+    - hidden
+    - restored
+/tutorials/storm-embeddings/publication-figures/:
+  title: Reading the hurricane study figures
+  summary: >-
+    Follow the evidence from satellite observations to maps of change. Examine how the choice of baseline and
+    the treatment of clouds affect interpretation.
+  panels:
+    - idaAfter
+    - idaEffect
+/tutorials/storm-embeddings/storm-signal-by-encoder-block/:
+  title: How encoder depth affects detection
+  summary: >-
+    Measure change at several layers of Prithvi. Compare each layer’s relationship with wind gusts and outages
+    across three hurricanes.
+  panels:
+    - michaelBefore
+    - michaelAfter

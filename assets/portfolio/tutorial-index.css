@@ -1,0 +1,235 @@
+/* The library uses the same measure, type and colours as the lesson pages. */
+.tutorials-index {--tools-height:76px; padding-bottom:4rem; color:var(--text)}
+.tutorials-index button {cursor:pointer; color:inherit; font:inherit}
+.tutorials-index a {text-underline-offset:.2em}
+.tutorials-index :focus-visible {outline:3px solid var(--blue); outline-offset:3px}
+.tutorials-index .catalogue-header {grid-template-columns:minmax(0,1fr) minmax(0,45%); border:0; gap:7%}
+.catalogue-header h1 {font-size:clamp(3rem,5vw,4.6rem); letter-spacing:-.045em}
+.catalogue-header .standfirst {font-size:clamp(1rem,1.4vw,1.16rem); line-height:1.65}
+.library-actions,.library-actions a,.crop-example figcaption,.crop-example a,.chart-lesson,.series-repo,.lab-link a {
+  display:flex; align-items:center; gap:8px; text-decoration:none; font-weight:750;
+}
+.library-actions a:hover,.crop-example a:hover,.chart-lesson:hover,.series-repo:hover,.lab-link a:hover {text-decoration:underline}
+.library-actions {margin-top:1.75rem; flex-wrap:wrap; gap:12px 25px; font-size:.92rem}
+.library-actions .start-lesson {background:var(--ink); color:var(--paper); gap:14px; padding:13px 19px; border-radius:5px}
+.library-actions .start-lesson:hover {background:var(--blue); text-decoration:none}
+.last-lesson {margin:14px 0 0; font-size:.87rem; color:var(--muted)}
+.last-lesson a {font-weight:680}
+
+/* The two study panels show the same fields. Keep both at the same scale. */
+.crop-example {margin:0}
+.map-comparison {
+  --split:50%; position:relative; aspect-ratio:1.62; overflow:hidden; isolation:isolate;
+  background:var(--tint); border-radius:6px; user-select:none;
+}
+.map-layer,.map-comparison input {position:absolute; inset:0}
+.map-layer:first-child {clip-path:inset(0 calc(100% - var(--split)) 0 0); z-index:1}
+.map-layer .study-window {position:absolute; left:0; width:100%; top:50%; transform:translateY(-50%)}
+.map-label {
+  position:absolute; bottom:14px; left:14px; color:white; background:#071321df; border-radius:3px;
+  padding:6px 10px; font:660 .78rem/1.3 var(--font);
+}
+.map-layer + .map-layer .map-label {left:auto; right:14px}
+.map-divider {
+  position:absolute; z-index:2; top:0; bottom:0; left:var(--split);
+  transform:translateX(-50%); width:2px; background:#fff; box-shadow:0 0 5px #06162569;
+}
+.map-divider span {
+  display:grid; place-items:center; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:40px; height:40px; border-radius:50%; background:#fff; color:#102338; box-shadow:0 1px 10px #07132155;
+}
+.tutorials-index .map-divider svg:not(.viz-svg) {width:23px; height:23px; stroke-width:2}
+.map-comparison input {
+  z-index:3; width:100%; height:100%; margin:0; opacity:0;
+  cursor:ew-resize; touch-action:pan-y; direction:ltr;
+}
+.map-comparison:has(input:focus-visible) {outline:3px solid var(--blue); outline-offset:4px}
+.map-comparison:has(input:focus-visible) .map-divider span {box-shadow:0 0 0 4px #0a4c74}
+.map-comparison:has(input[hidden]) .map-divider span {display:none}
+.crop-example figcaption {justify-content:space-between; flex-wrap:wrap; padding-top:11px; font-size:.82rem; line-height:1.4}
+.crop-example figcaption > span {color:var(--muted);font-weight:590}
+.tutorials-index .crop-example a svg {width:16px;height:16px}
+.map-key {display:flex; flex-wrap:wrap; gap:6px 15px; width:100%; font-size:.77rem; padding-bottom:4px}
+.map-key span {display:flex;align-items:center;gap:6px}
+.map-key i {width:.8em; height:.8em; border-radius:2px; background:var(--swatch); box-shadow:0 0 0 1px #76849244}
+
+/* Project navigation, search and additional filters */
+.catalogue-tools {
+  position:sticky; z-index:3; top:0; background:var(--paper);
+  border-block:1px solid var(--line); font:720 .92rem/1.45 var(--font);
+}
+.tool-row,.find-tools,.project-options,.library-search,.filter-toggle,.lesson-filters,
+.lesson-filters div,.result-line {display:flex; align-items:center; gap:10px}
+.tool-row {justify-content:space-between; gap:16px}
+.catalogue-tools button,.library-empty button {border:0; background:none; padding:0}
+.project-options {gap:clamp(18px,2.2vw,34px);flex-shrink:0}
+.project-options button {position:relative; padding:24px 0; color:var(--muted); white-space:nowrap}
+.project-options button:hover,.project-options button[aria-pressed=true] {color:var(--ink)}
+.project-options button[aria-pressed=true]::after {
+  content:""; position:absolute; bottom:-1px; left:0; right:0; height:3px; background:var(--blue);
+}
+.total {font:600 .78rem/1.2 var(--mono); margin-left:4px; color:var(--muted)}
+.find-tools,.library-search,.library-search input {min-width:0}
+.library-search,.catalogue-tools .filter-toggle,.lesson-filters button {
+  height:41px; border:1px solid var(--line); border-radius:6px;
+  background:var(--white); padding-inline:12px; font-size:.87rem;
+}
+.library-search {color:var(--muted); width:clamp(210px,20vw,270px); gap:8px}
+.library-search input {outline:none!important; flex:1; width:100%; border:none; padding:0; color:var(--ink); background:none; font:540 .9rem var(--font)}
+.library-search input::placeholder {color:var(--muted)}
+.library-search:focus-within {border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.library-search kbd {display:inline-block;min-width:1.4em;padding:0 .35em;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;color:var(--muted);text-align:center;background:var(--paper);font:600 .75rem/1.5 var(--mono)}
+.filter-toggle {gap:8px; flex-shrink:0}
+.filter-toggle span:empty {display:none}
+.lesson-filters {flex-wrap:wrap; gap:10px 24px; padding:14px 0; border-top:1px solid var(--line)}
+.lesson-filters div {flex-wrap:wrap;gap:8px}
+.lesson-filters button {font-size:.82rem; height:36px}
+.lesson-filters button:hover,.catalogue-tools .filter-toggle:hover {border-color:var(--blue)}
+.lesson-filters button[aria-pressed=true],.catalogue-tools .filter-toggle[aria-expanded=true],
+.catalogue-tools .filter-toggle:has(span:not(:empty)) {background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.result-line {justify-content:space-between; color:var(--muted); font:600 .85rem/1.5 var(--font)}
+.result-line p {margin:0;padding-bottom:12px}
+.result-line button {margin-bottom:12px}
+.result-line:has(button[hidden]) {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.result-line button,.library-empty button {font-weight:740; color:var(--blue); text-decoration:underline; text-underline-offset:.2em}
+.library-empty {padding:48px 0; color:var(--muted)}
+.find-tools .view-controls button {color:var(--ink); border-radius:6px}
+.find-tools .view-controls [data-theme-switch] {margin:0}
+.find-tools .view-controls [data-theme-switch]::before {display:none}
+.find-tools .view-controls button:hover {background:var(--tint-strong)}
+
+/* A short project overview stays alongside each lesson list. */
+.library-track,.chart-library {scroll-margin-top:var(--tools-height); padding-top:clamp(38px,4.2vw,66px)}
+.library-track {display:grid; grid-template-columns:26% minmax(0,1fr); gap:7%; align-items:start}
+.library-track + .library-track,.chart-library {margin-top:3.2rem; border-top:1px solid var(--line)}
+.library-track[hidden] + .library-track {margin-top:0; border-top:0}
+.project-summary {position:sticky; top:calc(var(--tools-height) + 2.2rem); color:var(--muted); font-size:.95rem; line-height:1.7}
+.tutorials-index h2 {font:570 clamp(2rem,2.9vw,2.6rem)/1.1 var(--serif); letter-spacing:-.034em; text-wrap:balance; margin:0 0 1rem}
+.project-summary .lesson-index {margin-bottom:13px}
+.course-progress {margin:1.6rem 0 1.2rem}
+.course-progress div {overflow:hidden; height:4px; background:var(--line); border-radius:3px}
+.course-progress span {background:var(--positive); display:block; height:100%}
+.course-progress p,.series-repo {font-size:.81rem; line-height:1.5; font-weight:650}
+.course-progress p {margin-top:9px}
+.series-repo {width:fit-content;gap:5px}
+.series-repo span {color:var(--muted);font-weight:570}
+.tutorials-index .series-repo svg {height:15px;width:15px}
+.lesson-group h3 {
+  display:flex; align-items:center; gap:18px; margin:0; color:var(--muted);
+  font:770 .75rem/1.5 var(--font); letter-spacing:.09em; text-transform:uppercase;
+}
+.lesson-group h3::after {content:""; background:var(--line); height:1px; flex:1}
+.lesson-group ol {margin:0; padding:0; list-style:none}
+.lesson-group:not([hidden]) ~ .lesson-group {margin-top:1.65rem}
+.lesson-row {display:grid; grid-template-columns:32px minmax(0,1fr) auto; position:relative; gap:18px; padding:24px 0}
+.lesson-row + .lesson-row {border-top:1px solid var(--line)}
+.row-number {font:680 .95rem/1.5 var(--mono); color:var(--blue); padding-top:3px}
+.row-copy h4 {margin:0; font:780 clamp(1.12rem,1.52vw,1.31rem)/1.32 var(--font); letter-spacing:-.028em}
+.row-copy h4 a {color:var(--ink); text-decoration:none}
+.row-copy h4 a::after {content:""; position:absolute; inset:0}
+.row-copy h4 a:hover,.row-copy h4 a:focus-visible {color:var(--blue); text-decoration:underline}
+.row-copy > p {color:var(--muted); font-size:.95rem; line-height:1.56; margin:.48rem 0 .82rem; text-wrap:pretty}
+.row-figure {width:clamp(110px,11vw,144px);aspect-ratio:1.48;height:auto;object-fit:contain;background:white;align-self:center;padding:5px;border:1px solid var(--line);border-radius:5px}
+.row-meta {display:flex; align-items:baseline; flex-wrap:wrap; gap:5px 0; font:650 .8rem/1.5 var(--font); color:var(--muted)}
+.row-meta span + span::before {content:"·"; padding:0 9px}
+.row-meta [hidden] + span::before {content:none}
+.row-meta [data-done-badge] {color:var(--positive);font-weight:770}
+.row-meta details {margin-left:18px;position:relative}
+.row-meta details[open] {width:100%;margin:8px 0 0}
+.row-meta summary {display:flex;align-items:center;gap:4px; width:fit-content; color:var(--blue); font-weight:740; cursor:pointer; list-style:none}
+.row-meta summary:hover {text-decoration:underline}
+.row-meta summary::-webkit-details-marker {display:none}
+.tutorials-index .row-meta svg {width:14px;height:14px}
+.row-meta details[open] svg {transform:rotate(180deg)}
+.row-meta details p {background:var(--tint); color:var(--text); padding:12px 16px; margin:10px 0 0; border-left:2px solid var(--blue); font-size:.92rem; font-weight:540}
+.chart-library > p:not(.lesson-index),.lab-link {color:var(--muted)}
+.chart-library .explore-tabs {display:flex;flex-wrap:wrap;margin:1.2rem 0 1rem;padding:.3rem;width:fit-content;max-width:100%;border-radius:9px;background:var(--tint);gap:4px}
+.chart-library .explore-tabs button {background:none;border:0;border-radius:7px;font:760 .9rem/1.5 var(--font);color:var(--text);padding:9px 14px}
+.chart-library .explore-tabs button[aria-selected=true] {background:var(--ink);color:var(--paper)}
+.chart-library .viz {margin-block:1.1rem}
+.chart-lesson,.lab-link a {display:inline-flex; font-size:.94rem}
+.lab-link {border-top:1px solid var(--line);margin:2rem 0 0;padding-top:1.6rem}
+@media(max-width:1060px) {
+  .tutorials-index.reader-width {width:91%}
+  .project-options {gap:16px; font-size:.86rem}
+  .library-track {gap:5%}
+  .lesson-row {gap:12px}
+  .library-actions {font-size:.85rem;gap:12px 18px}
+  .library-actions .start-lesson {padding-inline:15px;gap:9px}
+  .crop-example figcaption {font-size:.75rem}
+  .row-figure {width:100px}
+}
+@media(max-width:915px) {
+  .tutorials-index .catalogue-header {gap:5%;grid-template-columns:minmax(0,1fr) minmax(0,44%)}
+  .map-comparison {aspect-ratio:1.2}
+  .map-label {font-size:.71rem;bottom:9px;left:9px;padding:5px 7px}
+  .map-layer + .map-layer .map-label {right:9px}
+  .project-options .total {display:none}
+  .row-figure {display:none}
+  .lesson-row {grid-template-columns:26px minmax(0,1fr)}
+  .library-actions {margin-top:1.2rem}
+  .catalogue-header h1 {font-size:clamp(2.6rem,5.5vw,3rem)}
+}
+@media(max-width:780px) {
+  .tutorials-index.reader-width {width:90%}
+  .tutorials-index .catalogue-header {grid-template-columns:minmax(0,1fr);gap:26px}
+  .map-comparison {aspect-ratio:1.65}
+  .crop-example {width:100%;max-width:510px;justify-self:center}
+  .library-actions {gap:9px 17px}
+  .tool-row {align-items:stretch;flex-direction:column-reverse;gap:0}
+  .find-tools {margin-top:12px;gap:6px}
+  .library-search {width:auto; flex:1; padding:0 9px}
+  .library-search input {font-size:1rem}
+  .library-search kbd {display:none}
+  .project-options {justify-content:space-between;gap:5px}
+  .project-options button {padding:15px 0}
+  .lesson-filters {gap:8px}
+  .lesson-filters div {gap:5px}
+  .lesson-filters button {font-size:.77rem;height:36px;padding-inline:10px}
+  .library-track {display:block;padding-top:32px}
+  .project-summary {position:static;margin:0 0 2rem; font-size:.92rem;line-height:1.6}
+  .project-summary .lesson-index {margin-bottom:8px}
+  .tutorials-index h2 {font-size:1.95rem;margin-bottom:.65rem}
+  .course-progress {margin:0 0 .5rem}
+  .lesson-row {padding:20px 0}
+  .lesson-group:not([hidden]) ~ .lesson-group {margin-top:1.2rem}
+  .row-meta details {margin:7px 0 0;width:100%}
+  .row-meta summary {min-height:28px}
+  .chart-library .explore-tabs button {font-size:.82rem;padding:8px}
+}
+@media(max-width:520px) {
+  .library-actions {font-size:.8rem}
+  .library-actions .start-lesson {padding:12px}
+  .library-actions a {gap:4px}
+  .project-options .wide-only {display:none}
+  .map-key {gap:5px 9px; font-size:.71rem}
+  .map-key span {gap:4px}
+  .project-options .total {display:inline;margin-left:1px;font-size:.7rem}
+  .project-options {font-size:.8rem}
+  .map-divider span {width:34px;height:34px}
+  .catalogue-tools .filter-toggle {gap:5px;padding-inline:9px;font-size:.82rem}
+  .catalogue-tools .view-controls button {min-width:30px;padding:3px}
+  .row-copy > p {font-size:.91rem}
+  .lesson-group h3 {font-size:.7rem}
+}
+@media(max-width:375px) {
+  .project-options .total {display:none}
+  .library-actions {font-size:.78rem; gap:12px}
+  .library-actions .start-lesson {padding-inline:9px}
+  .library-actions a svg:not(.viz-svg) {width:14px}
+  .library-search input {font-size:1rem}
+  .library-search svg {display:none}
+  .map-key {gap:5px 8px; font-size:.66rem}
+  .lesson-filters button {padding-inline:7px}
+  .crop-example figcaption {font-size:.7rem}
+}
+@media(max-height:650px) {
+  .project-summary {position:static}
+  .catalogue-tools:has(.lesson-filters:not([hidden])) {position:relative}
+}
+@media print {
+  .catalogue-tools,.library-actions,.last-lesson,.course-progress,.chart-library {display:none}
+  .library-track {display:block}
+  .project-summary {position:static}
+  .lesson-row {break-inside:avoid}
+}

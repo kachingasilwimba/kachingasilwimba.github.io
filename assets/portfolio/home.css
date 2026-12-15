@@ -1373,3 +1373,75 @@ footer .wrap {
     break-inside: avoid;
   }
 }
+
+/* Hurricane chart: match the TerraTorch Learning Lab navy panel */
+#chart {
+  background: #0a1b2f;
+  border-color: #0a1b2f;
+  color: white;
+  box-shadow: 0 10px 28px #0b223c26;
+}
+#chart :focus-visible {
+  outline-color: var(--accent);
+}
+#chart .chooser {
+  background: #13283f;
+}
+#chart .chooser button {
+  color: #c9d7e5;
+}
+#chart .chooser button:where(:hover, :focus-visible) {
+  background: #1d3651;
+  color: white;
+}
+#chart .chooser button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #0a1b2f;
+}
+#chart #stat span,
+#chart .chart-key,
+#chart details,
+#chart #chart-fallback {
+  color: #c9d7e5;
+}
+#chart #scatter text {
+  fill: #a9bccf;
+}
+#chart #scatter .axis {
+  fill: #e4edf6;
+}
+#chart #scatter line {
+  stroke: #22394f;
+}
+#chart #scatter .zero {
+  stroke: #6f8aa6;
+}
+#chart #scatter circle {
+  fill: #8cc4ef;
+  fill-opacity: 0.88;
+  stroke: #0a1b2f;
+}
+#chart #scatter .active {
+  fill: var(--accent);
+  stroke: white;
+  stroke-width: 1.3;
+}
+#chart #tip {
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 4px 14px #00000059;
+}
+#chart summary,
+#chart .link,
+#chart .link:hover,
+#chart #chart-fallback a {
+  color: var(--accent);
+}
+#chart th {
+  background: #13283f;
+  color: white;
+}
+#chart th,
+#chart td {
+  border-bottom-color: #22394f;
+}

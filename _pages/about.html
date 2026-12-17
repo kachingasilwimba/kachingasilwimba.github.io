@@ -2,7 +2,7 @@
 layout: portfolio
 permalink: /
 title: Kachinga Silwimba
-image: /assets/portfolio/ida-medium.jpg
+image: /assets/portfolio/social-card.jpg
 description: Kachinga Silwimba is a postdoctoral research associate at UAlbany working on NASA-funded geospatial machine learning research for power outage prediction.
 redirect_from:
   - /wordpress/
@@ -11,13 +11,38 @@ redirect_from:
 
   <section class="wrap studies" id="work" aria-labelledby="studies">
     <div class="heading"><h2 id="studies">Selected work</h2><a class="link" href="{{ '/publications/' | relative_url }}">All publications <svg aria-hidden="true"><use href="#up"/></svg></a></div>
+    <article class="row" id="foundation-models">
+      <div class="description">
+        <p class="tag"><i></i>GeoAI · Foundation models</p>
+        <h3>Is Prithvi better than other Earth-observation foundation models?</h3>
+        <p>I trained NASA and IBM’s Prithvi-EO-2.0 and the two open models closest to it in size, TerraMind-L and DOFA-L, with the same recipe on five tasks: mapping floods, landslides and crops, detecting hurricane damage, and filling in ground hidden by clouds.</p>
+        <p>Prithvi was strongest on crops, hurricane damage and cloud filling, where its pretraining on the same Landsat and Sentinel-2 imagery pays off. On floods and landslides the models were close, and none was reliably ahead of Prithvi.</p>
+        <div class="links"><a class="link" href="{{ '/geoai/foundation-models/getting-started/' | relative_url }}">Read the series <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/foundation-models/storm-embeddings-geospatial/' | relative_url }}">Hurricane damage test <svg aria-hidden="true"><use href="#icon-next"/></svg></a></div>
+      </div>
+      <figure class="scoreboard">
+        <p class="scoreboard-title">Same recipe, three encoders of about 300 M parameters</p>
+        <div class="table" tabindex="0" role="region" aria-label="Scores of Prithvi-EO-2.0, TerraMind-L and DOFA-L on five tasks">
+        <table>
+          <thead><tr><th scope="col">Task</th><th scope="col">Prithvi</th><th scope="col">TerraMind-L</th><th scope="col">DOFA-L</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Floods <small>water IoU ↑</small></th><td class="best">0.823</td><td>0.820</td><td>0.810</td></tr>
+            <tr><th scope="row">Landslides <small>IoU ↑</small></th><td>0.408</td><td class="best">0.438</td><td>0.364</td></tr>
+            <tr><th scope="row">Crops <small>mIoU ↑</small></th><td class="best">0.508</td><td>0.502</td><td>0.491</td></tr>
+            <tr><th scope="row">Forest damage, Michael <small>AUC ↑</small></th><td class="best">0.94</td><td>0.85</td><td>0.72</td></tr>
+            <tr><th scope="row">Cloud filling <small>error ↓</small></th><td class="best">224</td><td>243</td><td>293</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <figcaption>Mapping tasks: all training data, mean of three seeds. Highlighted: best of the three. Forest damage is the storm-year change against the US Forest Service aerial survey; cloud filling is RMSE on partly hidden chips. Foundation models do not always add much: on floods a U-Net trained from scratch scores 0.828, and for hurricane damage plain NDVI loss is as strong as any encoder.</figcaption>
+      </figure>
+    </article>
     <article class="row" id="hurricanes">
       <div class="description">
         <p class="tag"><i></i>Hurricanes &amp; infrastructure</p>
         <h3>What can satellites tell us after a hurricane?</h3>
-        <p>I compared satellite images before and after three hurricanes, using a storm-free year to account for seasonal changes.</p>
-        <p>For Michael, the biggest changes tended to occur where winds were strongest. For Ida and Laura, that relationship was much weaker.</p>
-        <p>Could we forecast outages before landfall? When I trained on two storms and tested on the third, adding pre-storm satellite features lowered the average correlation between predicted and observed outages.</p>
+        <p>I compared satellite images before and after three hurricanes, using a storm-free year to account for seasonal changes. The model had no damage labels and no fine-tuning.</p>
+        <p>For Hurricane Michael, the satellite change tracked the wind closely: <strong>Spearman ρ = 0.72</strong> across 36 Florida counties, with the biggest changes where winds were strongest.</p>
+        <p>The analysis also covers Ida and Laura, where the signal was weaker, and tests whether pre-storm images can help forecast outages for a storm the model has not seen.</p>
         <div class="links"><a class="link" href="{{ '/geoai/storm-embeddings/michael-and-model-comparison/' | relative_url }}">Read the analysis <svg aria-hidden="true"><use href="#up"/></svg></a><a class="link" href="{{ '/geoai/storm-embeddings/prestorm-exposure/' | relative_url }}">See the forecast test <svg aria-hidden="true"><use href="#up"/></svg></a></div>
       </div>
       <figure id="chart" class="chart" data-source="{{ '/assets/portfolio/tutorials/data/explorers.json' | relative_url }}">
@@ -49,31 +74,6 @@ redirect_from:
       </div>
       <figure class="paper"><a href="{{ '/assets/portfolio/land-surface-figure-2.webp' | relative_url }}" aria-label="Open the full-size validation figure"><img src="{{ '/assets/portfolio/land-surface-figure-2.webp' | relative_url }}" loading="lazy" width="1511" height="706" alt="Validation against CLM5. R-squared is 0.91 for new parameter settings, 0.83 for new years, and 0.83 when both are new."><span>Full size <svg aria-hidden="true"><use href="#up"/></svg></span></a>
       <figcaption>Silwimba et al. (2026), Figure 2. Points on the dashed lines indicate exact agreement with CLM5.</figcaption></figure>
-    </article>
-    <article class="row" id="foundation-models">
-      <div class="description">
-        <p class="tag"><i></i>GeoAI · Foundation models</p>
-        <h3>Is Prithvi better than other Earth-observation foundation models?</h3>
-        <p>I trained NASA and IBM’s Prithvi-EO-2.0 and the two open models closest to it in size, TerraMind-L and DOFA-L, with the same recipe on five tasks: mapping floods, landslides and crops, detecting hurricane damage, and filling in ground hidden by clouds.</p>
-        <p>Prithvi was strongest on crops, hurricane damage and cloud filling, where its pretraining on the same Landsat and Sentinel-2 imagery pays off. On floods and landslides the models were close, and none was reliably ahead of Prithvi.</p>
-        <div class="links"><a class="link" href="{{ '/geoai/foundation-models/getting-started/' | relative_url }}">Read the series <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/foundation-models/storm-embeddings-geospatial/' | relative_url }}">Hurricane damage test <svg aria-hidden="true"><use href="#icon-next"/></svg></a></div>
-      </div>
-      <figure class="scoreboard">
-        <p class="scoreboard-title">Same recipe, three encoders of about 300 M parameters</p>
-        <div class="table" tabindex="0" role="region" aria-label="Scores of Prithvi-EO-2.0, TerraMind-L and DOFA-L on five tasks">
-        <table>
-          <thead><tr><th scope="col">Task</th><th scope="col">Prithvi</th><th scope="col">TerraMind-L</th><th scope="col">DOFA-L</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Floods <small>water IoU ↑</small></th><td class="best">0.823</td><td>0.820</td><td>0.810</td></tr>
-            <tr><th scope="row">Landslides <small>IoU ↑</small></th><td>0.408</td><td class="best">0.438</td><td>0.364</td></tr>
-            <tr><th scope="row">Crops <small>mIoU ↑</small></th><td class="best">0.508</td><td>0.502</td><td>0.491</td></tr>
-            <tr><th scope="row">Forest damage, Michael <small>AUC ↑</small></th><td class="best">0.94</td><td>0.85</td><td>0.72</td></tr>
-            <tr><th scope="row">Cloud filling <small>error ↓</small></th><td class="best">224</td><td>243</td><td>293</td></tr>
-          </tbody>
-        </table>
-        </div>
-        <figcaption>Mapping tasks: all training data, mean of three seeds. Highlighted: best of the three. Forest damage is the storm-year change against the US Forest Service aerial survey; cloud filling is RMSE on partly hidden chips. Foundation models do not always add much: on floods a U-Net trained from scratch scores 0.828, and for hurricane damage plain NDVI loss is as strong as any encoder.</figcaption>
-      </figure>
     </article>
     <div class="case-links" id="research">
       <h3>Research in figures</h3>

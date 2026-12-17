@@ -25,7 +25,7 @@ TRACK_BLURB = {
 IMG_OUT = site / "assets" / "portfolio" / "tutorials"; IMG_OUT.mkdir(parents=True, exist_ok=True)
 PAGES = site / "_pages" / "tutorials"
 # Start clean, so renamed or removed tutorials and figures leave nothing behind
-for old in list(IMG_OUT.glob("*.webp")) + list(PAGES.glob("*/*.md")):
+for old in [f for t in GH for f in list(IMG_OUT.glob(f"{t}--*.webp")) + list((PAGES / t).glob("*.md"))]:  # own tracks only
     old.unlink()
 
 
@@ -164,7 +164,11 @@ for t in tracks:
                   f"        part: {yaml_str(e['part'])}", f"        thumb: {yaml_str(e['thumb'])}",
                   f"        takeaway: {yaml_str(e['takeaway'])}", f"        minutes: {e['minutes']}",
                   f"        gpu: {'true' if e['gpu'] else 'false'}"]
-(site / "_data" / "tutorials.yml").write_text("\n".join(lines) + "\n")
+# keep tracks built by other scripts (e.g. make_site_fm_lessons.py), after this script's own
+yml = site / "_data" / "tutorials.yml"
+others = [blk for blk in re.split(r"(?m)^(?=  - id: )", yml.read_text()) if blk.startswith("  - id: ")
+          and blk.split("\n", 1)[0][8:].strip() not in GH] if yml.exists() else []
+yml.write_text("\n".join(lines) + "\n" + "".join(others).rstrip("\n") + ("\n" if others else ""))
 
 
 # ---------------------------------------------------------------- data for the interactive explorers

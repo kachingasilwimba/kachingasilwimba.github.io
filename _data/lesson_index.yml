@@ -2,10 +2,16 @@ levels: [Beginner, Intermediate, Advanced]
 series:
   model-study:
     title: Landslides and crops
+    short: Landslides &amp; crops
     description: Train and compare four versions of Prithvi. See how the choice of data, model and evaluation method changes the maps.
   storm-embeddings:
     title: Hurricane impacts
+    short: Hurricanes
     description: Compare satellite images taken before and after three hurricanes. Test how well the changes correspond to wind speeds and power outages.
+  foundation-models:
+    title: Prithvi vs other foundation models
+    short: Model comparison
+    description: Train Prithvi-EO-2.0 against TerraMind, DOFA, Satlas and SSL4EO with the same recipe. See where Prithvi leads, where it ties, and where a U-Net trained from scratch does just as well.
 charts:
   - id: threshold
     name: Landslide threshold

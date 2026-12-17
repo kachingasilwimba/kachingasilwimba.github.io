@@ -360,3 +360,105 @@ tracks:
         takeaway: "For hurricane damage, the block barely changes the result; Ida's block 6 outage signal is a lead to test on more storms."
         minutes: 5
         gpu: true
+  - id: foundation-models
+    title: "Prithvi-EO-2.0 vs other Earth-observation foundation models"
+    blurb: "Training Prithvi-EO-2.0 against TerraMind, DOFA, Satlas and SSL4EO with one fixed recipe on flood, landslide and crop mapping, then comparing frozen Prithvi, TerraMind-L and DOFA-L embeddings for hurricane damage and cloud filling, with geospatial checks against independent data."
+    repo: https://github.com/kachingasilwimba/prithvi-vs-eo-foundation-models
+    repo_tutorials: https://github.com/kachingasilwimba/prithvi-vs-eo-foundation-models/tree/main/notebooks
+    items:
+      - number: 0
+        title: "Getting started"
+        url: /geoai/foundation-models/getting-started/
+        summary: "How the comparison is set up: which foundation models, what is held fixed, how the statistics work and where the code and results live."
+        question: ""
+        level: "Beginner"
+        compute: ""
+        part: "Start here"
+        thumb: "/assets/portfolio/tutorials/foundation-models--getting-started--thumb.webp"
+        takeaway: ""
+        minutes: 5
+        gpu: false
+      - number: 1
+        title: "Flood mapping with Earth-observation foundation models: Prithvi-EO-2.0 and four others"
+        url: /geoai/foundation-models/flood-mapping/
+        summary: "Train TerraMind, DOFA, Satlas and SSL4EO with Prithvi's exact recipe on Sen1Floods11, then test label efficiency, band choice, frozen encoders, radar and model size."
+        question: "Would any Earth-observation foundation model map floods as well as Prithvi-EO-2.0?"
+        level: "Intermediate"
+        compute: "Training: 1 A100 GPU, minutes per run; notebook: CPU"
+        part: "Part 1 · Fine-tuned mapping"
+        thumb: "/assets/portfolio/tutorials/foundation-models--flood-mapping-01--thumb.webp"
+        takeaway: "No foundation model beats Prithvi-EO-2.0-300M on floods (water IoU 0.823), and a U-Net trained from scratch does as well (0.828): flood water is spectrally simple."
+        minutes: 16
+        gpu: true
+      - number: 2
+        title: "Landslide mapping: Prithvi-EO-2.0 against size-matched TerraMind and DOFA"
+        url: /geoai/foundation-models/landslide-mapping/
+        summary: "Compare Prithvi-300M with size-matched TerraMind-L and DOFA-L on landslides, from 5 % of the labels to all of them, with frozen and 6-band controls."
+        question: "Do TerraMind-L or DOFA-L, the open models closest to Prithvi-300M in size, map landslides better?"
+        level: "Intermediate"
+        compute: "Training: 1 A100 GPU, minutes per run; notebook: CPU"
+        part: "Part 1 · Fine-tuned mapping"
+        thumb: "/assets/portfolio/tutorials/foundation-models--landslide-mapping-01--thumb.webp"
+        takeaway: "TerraMind-L edges Prithvi-300M (landslide IoU 0.438 vs 0.408, not significant) by finding more landslide pixels at lower precision; DOFA-L is reliably worse (0.364)."
+        minutes: 9
+        gpu: true
+      - number: 3
+        title: "Crop-type mapping: Prithvi-EO-2.0 against size-matched TerraMind and DOFA"
+        url: /geoai/foundation-models/crop-mapping/
+        summary: "Map 13 crop and land-cover classes with Prithvi-300M, TerraMind-L and DOFA-L, and use a date-by-date Prithvi control to find where the difference comes from."
+        question: "Which encoder maps crop types best, and does Prithvi's lead come from the encoder or from using several dates?"
+        level: "Intermediate"
+        compute: "Training: 1 A100 GPU, minutes per run; notebook: CPU"
+        part: "Part 1 · Fine-tuned mapping"
+        thumb: "/assets/portfolio/tutorials/foundation-models--crop-mapping-01--thumb.webp"
+        takeaway: "Prithvi-300M maps crops best (mIoU 0.508) and its lead grows as labels get scarce; the advantage comes from an encoder pretrained on HLS, not from attention across dates."
+        minutes: 10
+        gpu: true
+      - number: 4
+        title: "Hurricane damage seen by frozen embeddings: Prithvi-EO-2.0 against TerraMind and DOFA"
+        url: /geoai/foundation-models/storm-embeddings/
+        summary: "Repeat the storm-embedding analysis with frozen TerraMind-L and DOFA-L on exactly the same images, and compare how each encoder's change tracks wind and power outages."
+        question: "Is seeing hurricane damage in frozen embeddings special to Prithvi, or does any same-size model see it?"
+        level: "Advanced"
+        compute: "Embeddings: 1 GPU; notebook: CPU"
+        part: "Part 2 · Hurricanes with frozen encoders"
+        thumb: "/assets/portfolio/tutorials/foundation-models--storm-embeddings-01--thumb.webp"
+        takeaway: "All three encoders see the hurricanes and largely agree (ρ 0.83–0.94); Prithvi separates hit from control parishes best for Ida (AUC 0.85) and Michael (0.88)."
+        minutes: 10
+        gpu: true
+      - number: 5
+        title: "Hurricane damage in frozen embeddings, on the ground: Prithvi-EO-2.0 vs TerraMind vs DOFA"
+        url: /geoai/foundation-models/storm-embeddings-geospatial/
+        summary: "Put every 480 m patch on the map and test each encoder against local gust, distance to the track, a forest damage survey, a no-hurricane placebo and land cover."
+        question: "Do the storm effects hold up against independent data: local gust, the storm track and a forest-damage survey?"
+        level: "Advanced"
+        compute: "Embeddings: 1 GPU; notebook: CPU"
+        part: "Part 2 · Hurricanes with frozen encoders"
+        thumb: "/assets/portfolio/tutorials/foundation-models--storm-embeddings-geospatial-01--thumb.webp"
+        takeaway: "Against the US Forest Service damage survey, Prithvi separates damaged from undamaged forest best in all three storms (AUC 0.86 / 0.79 / 0.94); no encoder beats it on any test."
+        minutes: 15
+        gpu: true
+      - number: 6
+        title: "Filling clouds after a hurricane: Prithvi-EO-2.0 against TerraMind and DOFA"
+        url: /geoai/foundation-models/cloud-reconstruction/
+        summary: "Give Prithvi, TerraMind-L and DOFA-L the same trained reconstruction head and compare how well each fills cloud-hidden ground, and whether the fill keeps the storm damage."
+        question: "Which frozen encoder lets a small head fill in cloud-hidden ground after a hurricane most accurately?"
+        level: "Advanced"
+        compute: "Embeddings: 1 GPU; notebook: CPU"
+        part: "Part 2 · Hurricanes with frozen encoders"
+        thumb: "/assets/portfolio/tutorials/foundation-models--cloud-reconstruction-01--thumb.webp"
+        takeaway: "With the same head, Prithvi reconstructs hidden ground most accurately (RMSE 224 vs 243 for TerraMind-L and 293 for DOFA-L, partly hidden chips), in every storm."
+        minutes: 9
+        gpu: true
+      - number: 7
+        title: "Filling clouds after a hurricane: a geospatial look at Prithvi, TerraMind and DOFA"
+        url: /geoai/foundation-models/cloud-reconstruction-geospatial/
+        summary: "Map the reconstruction error of every hidden patch and test whether the ranking holds across space, distance to visible ground, land cover, gust and the forest-damage survey."
+        question: "Does the cloud-filling ranking hold across the map, land cover and storm exposure?"
+        level: "Advanced"
+        compute: "Embeddings: 1 GPU; notebook: CPU"
+        part: "Part 2 · Hurricanes with frozen encoders"
+        thumb: "/assets/portfolio/tutorials/foundation-models--cloud-reconstruction-geospatial-01--thumb.webp"
+        takeaway: "Prithvi plus the trained head is best on every land cover, gust and track-distance class, and every encoder difference survives a 20 km block bootstrap."
+        minutes: 14
+        gpu: true

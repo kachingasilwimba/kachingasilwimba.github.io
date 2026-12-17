@@ -3,7 +3,7 @@ title: GeoAI Projects
 permalink: /geoai/
 redirect_from:
   - /tutorials/
-description: Learn how Prithvi-EO-2.0 maps landslides and crops and measures change after hurricanes. Explore the satellite images, Python code and interactive results behind two research projects.
+description: Learn how Prithvi-EO-2.0 maps landslides, crops and floods, measures change after hurricanes, and compares with other Earth-observation foundation models. Explore the satellite images, Python code and interactive results behind three research projects.
 image: /assets/portfolio/tutorials/model-study--multicrop-explained-600m-tl-figures-C1-the-data.webp
 ---
 {% assign tracks = site.data.tutorials.tracks %}
@@ -54,7 +54,7 @@ image: /assets/portfolio/tutorials/model-study--multicrop-explained-600m-tl-figu
       <div class="project-options" role="group" aria-label="Project">
         <button type="button" data-track-btn value="all">All<span class="wide-only"> lessons</span> <span class="total">{{ total }}</span></button>
         {% for track in tracks %}
-        <button type="button" data-track-btn value="{{ track.id }}">{% if track.id == 'model-study' %}Landslides &amp; crops{% else %}Hurricanes{% endif %} <span class="total">{{ track.items.size }}</span></button>
+        <button type="button" data-track-btn value="{{ track.id }}">{{ site.data.lesson_index.series[track.id].short | default: track.title }} <span class="total">{{ track.items.size }}</span></button>
         {% endfor %}
       </div>
       <div class="find-tools">

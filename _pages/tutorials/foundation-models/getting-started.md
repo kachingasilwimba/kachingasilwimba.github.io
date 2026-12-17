@@ -1,0 +1,99 @@
+---
+layout: tutorial
+title: "Getting started"
+permalink: /geoai/foundation-models/getting-started/
+description: "How the comparison is set up: which foundation models, what is held fixed, how the statistics work and where the code and results live."
+track: foundation-models
+number: 0
+source: https://github.com/kachingasilwimba/prithvi-vs-eo-foundation-models/blob/main/README.md
+image: /assets/portfolio/tutorials/foundation-models--getting-started.webp
+minutes: 5
+level: "Beginner"
+compute: ""
+---
+{% raw %}
+> How the comparison is set up: which foundation models, what is held fixed, how the statistics work and where the code and results live.
+
+| **Question** | Is Prithvi-EO-2.0's skill special to Prithvi, or would any Earth-observation foundation model do as well? |
+| **Repository** | [prithvi-vs-eo-foundation-models](https://github.com/kachingasilwimba/prithvi-vs-eo-foundation-models) |
+| **Level** | Beginner |
+
+## What this project asks
+
+Is Prithvi-EO-2.0's flood-mapping skill special to Prithvi, or would any Earth-observation foundation model do as
+well? This repository trains four other foundation models with exactly the recipe of the
+[Prithvi model study](https://github.com/kachingasilwimba/prithvi-eo2-model-study) on **Sen1Floods11** (hand-labelled
+Sentinel-2 flood chips), and compares them with its Prithvi, ResNet-50 and U-Net runs.
+
+| Model | Pretraining | Bands used here | Parameters (whole net) |
+|---|---|---|---|
+| Prithvi-EO-2.0-300M, 600M-TL | masked autoencoder, HLS (Landsat + Sentinel-2) | 6 | 319 M, ~640 M |
+| TerraMind-1.0-base | any-to-any generation over S1, S2 L1C/L2A, DEM, land cover, NDVI | 13 (S2 L1C) | 100 M |
+| DOFA-base | wavelength-conditioned patch embedding, many sensors, MAE | 9 | 124 M |
+| TerraMind-1.0-large, DOFA-large (size-matched, added later) | as their Base versions | 13, 9 | 321 M, 353 M |
+| Satlas Swin-B (Sentinel-2, single image) | supervised, SatlasPretrain (137 label types) | 9 | 98 M |
+| SSL4EO-S12 ResNet-50 | MoCo-v2 on Sentinel-2 L1C | 13 | 40 M |
+| ResNet-50 (ImageNet), U-Net (no pretraining) | reference points from the Prithvi study | 6 | |
+
+## How the comparison is kept fair
+
+* **Same everything but the encoder.** Data, official splits, 224 px random crops with flips/turns, UperNet decoder,
+  AdamW (weight decay 0.1), StepLR, 100 epochs, batch 16, bf16, best checkpoint on validation mIoU, tiled inference
+  (nine 224 px windows per 512 px chip), per-band z-score from the training split, and the same label subsets for
+  every model (`scripts/fm_flood.py`).
+* **Each model's own bands**, plus a **6-band control** per new model (Prithvi's six bands) to separate a better
+  encoder from more bands.
+* **Learning rate** chosen per model on validation from {1e-4, 1e-3}.
+* **Label efficiency:** 10 %, 25 % and 100 % of the 252 training chips, three seeds each.
+* **Two test sets:** 90 test chips from the 10 other flood events, and the 15 chips of the Bolivia flood (an event held out of
+  all training).
+* **Statistics:** water IoU pooled over chips; 95 % bootstrap intervals over chips and seeds; differences to
+  Prithvi-300M with a two-level paired bootstrap.
+* **Software check:** TerraMind needs TerraTorch ≥ 1.0, the Prithvi study used 0.99.8; Prithvi-300M is re-trained in
+  1.2.11 to check that the version does not move the scores.
+
+![Flood mapping on Sen1Floods11: water IoU of every model](/assets/portfolio/tutorials/foundation-models--getting-started.webp){: loading="lazy"}
+
+## The lessons in this series
+
+1. [Flood mapping with Earth-observation foundation models: Prithvi-EO-2.0 and four others](/geoai/foundation-models/flood-mapping/): Train TerraMind, DOFA, Satlas and SSL4EO with Prithvi's exact recipe on Sen1Floods11, then test label efficiency, band choice, frozen encoders, radar and model size.
+2. [Landslide mapping: Prithvi-EO-2.0 against size-matched TerraMind and DOFA](/geoai/foundation-models/landslide-mapping/): Compare Prithvi-300M with size-matched TerraMind-L and DOFA-L on landslides, from 5 % of the labels to all of them, with frozen and 6-band controls.
+3. [Crop-type mapping: Prithvi-EO-2.0 against size-matched TerraMind and DOFA](/geoai/foundation-models/crop-mapping/): Map 13 crop and land-cover classes with Prithvi-300M, TerraMind-L and DOFA-L, and use a date-by-date Prithvi control to find where the difference comes from.
+4. [Hurricane damage seen by frozen embeddings: Prithvi-EO-2.0 against TerraMind and DOFA](/geoai/foundation-models/storm-embeddings/): Repeat the storm-embedding analysis with frozen TerraMind-L and DOFA-L on exactly the same images, and compare how each encoder's change tracks wind and power outages.
+5. [Hurricane damage in frozen embeddings, on the ground: Prithvi-EO-2.0 vs TerraMind vs DOFA](/geoai/foundation-models/storm-embeddings-geospatial/): Put every 480 m patch on the map and test each encoder against local gust, distance to the track, a forest damage survey, a no-hurricane placebo and land cover.
+6. [Filling clouds after a hurricane: Prithvi-EO-2.0 against TerraMind and DOFA](/geoai/foundation-models/cloud-reconstruction/): Give Prithvi, TerraMind-L and DOFA-L the same trained reconstruction head and compare how well each fills cloud-hidden ground, and whether the fill keeps the storm damage.
+7. [Filling clouds after a hurricane: a geospatial look at Prithvi, TerraMind and DOFA](/geoai/foundation-models/cloud-reconstruction-geospatial/): Map the reconstruction error of every hidden patch and test whether the ranking holds across space, distance to visible ground, land cover, gust and the forest-damage survey.
+
+## Where things live
+
+```
+scripts/fm_flood.py        data, models (MODELS), run folders, tiled prediction, scores, bootstrap
+scripts/train.py           one run:  python scripts/train.py <model> <fraction> <seed>  |  <model> lr <lr>
+scripts/run_many.sbatch    several runs in one GPU job (TerraTorch 1.2.11 environment)
+scripts/build_notebook.py  builds notebooks/flood_foundation_model_comparison.ipynb (CPU)
+scripts/fm_tasks.py, train_task.py   landslide / crop models, recipes and one run: train_task.py <task> <model> <fraction> <seed>
+scripts/build_task_notebooks.py      builds the landslide and crop notebooks
+scripts/storm_embed.py, storm_compare.py, build_storm_notebook.py       storm embeddings
+scripts/cloud_prep.py, cloud_train.py, build_cloud_notebook.py           cloud reconstruction
+scripts/*_geo_layers.py, geo_stats.py, build_*_geo_notebook.py          geospatial follow-up
+scripts/worker.sbatch, queue_pop.py  GPU workers that take runs from a queue file (one line per run)
+scripts/write_findings.py  writes each notebook's Findings cell from its tables (every claim checked by an assert)
+scripts/figstyle.py        model colours, names, figure style
+runs/<model>/...           per run: key_numbers.json, chip_confusion.npz, learning_curves.csv, train_compute.json
+results/, figures/         tables and figures written by the notebook
+```
+
+Checkpoints, training logs and probability maps are kept on lab storage
+(`/network/rit/lab/basulab/Kachinga/nasa_project/prithvi_vs_eo_fm`), not in git.
+
+## Reproducing the results
+
+```bash
+sbatch --job-name=fm run_many.sbatch dofa_base:lr:1e-4 dofa_base:lr:1e-3 dofa_base:0.1:0 ...   # see the notebook
+python scripts/build_notebook.py
+sbatch --job-name=fm_nb scripts/run_notebook.sbatch notebooks/flood_foundation_model_comparison.ipynb
+```
+
+Weights: TerraMind from Hugging Face (`ibm-esa-geospatial/TerraMind-1.0-base`); DOFA, Satlas and SSL4EO-S12 through
+torchgeo's weight registry (Hugging Face `torchgeo/*`).
+{% endraw %}

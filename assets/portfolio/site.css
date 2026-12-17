@@ -307,3 +307,41 @@ body.reading {
   .masthead, .footer, #publication-filters, .publication-item .resource-links { display: none; }
   .resume-section { padding-block: .8rem; }
 }
+
+/* Floating menu button on phones, shown once the header has scrolled out of view (navigation.js) */
+#menu-float {
+  position: fixed;
+  z-index: 20;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #3d4d62;
+  border-radius: 50%;
+  background: #0a1b2f;
+  color: white;
+  box-shadow: 0 6px 20px #0b223c40;
+  cursor: pointer;
+}
+#menu-float[hidden] {
+  display: none;
+}
+#menu-float span {
+  display: block;
+  width: 20px;
+  height: 12px;
+  border-block: 1.8px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1.8px no-repeat;
+}
+#menu-float:focus-visible {
+  outline: 2px solid #ffb367;
+  outline-offset: 3px;
+}
+@media print {
+  #menu-float {
+    display: none !important;
+  }
+}

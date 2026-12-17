@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "Choosing a threshold for landslide maps"
-permalink: /tutorials/model-study/landslide-threshold/
+permalink: /geoai/model-study/landslide-threshold/
+redirect_from: /tutorials/model-study/landslide-threshold/
 description: "A segmentation model outputs a probability for every pixel; a map needs a yes/no. Where you cut decides which landslides you find and how many false alarms you accept."
 track: model-study
 number: 8
@@ -30,7 +31,7 @@ explorer: threshold
 
 ## Before you start
 
-Read [Tutorial 0](/tutorials/model-study/getting-started/) for the saved predictions and the helper module `additional_utils` (`au`).
+Read [Tutorial 0](/geoai/model-study/getting-started/) for the saved predictions and the helper module `additional_utils` (`au`).
 
 ## Background: pixels vs objects
 
@@ -108,7 +109,7 @@ grey one is 0.5.
 
 - **Small landslides are not rescued by a lower threshold.** Finding half of them needs a threshold of 0.10, which more
   than doubles the false alarms and drops pixel F1 to 0.43. The model does not rank small landslides much above the
-  background; it mostly does not see them. [Tutorial 9](/tutorials/model-study/landslide-small-vs-baselines/) asks whether other models do
+  background; it mostly does not see them. [Tutorial 9](/geoai/model-study/landslide-small-vs-baselines/) asks whether other models do
   better.
 - **Report the threshold with every number.** A map at 0.5 and a map at 0.325 have nearly the same IoU but very
   different object counts.
@@ -128,5 +129,5 @@ grey one is 0.5.
 - Between 0.3 and 0.5 the headline IoU barely moves, while small-landslide detection halves.
 - Figure L5(b) uses the validation-tuned threshold (0.325), not 0.5.
 
-**Previous:** [Tutorial 7](/tutorials/model-study/crop-step-by-step/) · **Next:** [Tutorial 9: Small landslides vs baselines](/tutorials/model-study/landslide-small-vs-baselines/)
+**Previous:** [Tutorial 7](/geoai/model-study/crop-step-by-step/) · **Next:** [Tutorial 9: Small landslides vs baselines](/geoai/model-study/landslide-small-vs-baselines/)
 {% endraw %}

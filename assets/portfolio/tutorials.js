@@ -114,7 +114,7 @@
       root.querySelectorAll("[data-part-group], [data-track-section]").forEach(g => {
         g.hidden = !g.querySelector("[data-tut]:not([hidden])");
       });
-      count.textContent = shown + " of " + cards.length + " tutorials";
+      count.textContent = shown + " of " + cards.length + " lessons";
       empty.hidden = shown > 0;
       const extras = state.level.size + Number(state.compute !== "all") + Number(state.hideDone);
       toolbar.querySelector("[data-filter-number]").textContent = extras || "";
@@ -215,7 +215,7 @@
         if (section) progress.append(" · " + section.title);
       } else if (!available.length) {
         progress.hidden = false;
-        progress.textContent = "You’ve completed all " + cards.length + " tutorials in this browser.";
+        progress.textContent = "You’ve completed all " + cards.length + " lessons in this browser.";
         start.firstChild.textContent = "Review the series ";
       }
       apply();

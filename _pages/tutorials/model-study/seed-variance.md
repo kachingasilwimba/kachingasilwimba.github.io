@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "Is a bigger model really better? Seed variance"
-permalink: /tutorials/model-study/seed-variance/
+permalink: /geoai/model-study/seed-variance/
+redirect_from: /tutorials/model-study/seed-variance/
 description: "Training the same model twice with a different random seed gives a slightly different score. A comparison between two models is only convincing if their gap is larger than that run-to-run noise."
 track: model-study
 number: 16
@@ -110,5 +111,5 @@ obs, lo, hi, p = su.two_level_bootstrap(cms_300, cms_600, miou, n_boot=2000)
 - A two-level bootstrap accounts for both seed and test-set uncertainty.
 - For crop mapping, 600M beats 300M by +0.023 mIoU [+0.019, +0.026], well beyond seed noise.
 
-**Previous:** [Tutorial 15](/tutorials/model-study/crop-confidence/) · **Back to the [tutorial index](/tutorials/#model-study)**
+**Previous:** [Tutorial 15](/geoai/model-study/crop-confidence/) · **Back to the [tutorial index](/geoai/#model-study)**
 {% endraw %}

@@ -1,18 +1,20 @@
 ---
-title: Tutorials
-permalink: /tutorials/
+title: GeoAI Projects
+permalink: /geoai/
+redirect_from:
+  - /tutorials/
 description: Learn how Prithvi-EO-2.0 maps landslides and crops and measures change after hurricanes. Explore the satellite images, Python code and interactive results behind two research projects.
 image: /assets/portfolio/tutorials/model-study--multicrop-explained-600m-tl-figures-C1-the-data.webp
 ---
 {% assign tracks = site.data.tutorials.tracks %}
 {% assign total = 0 %}{% for track in tracks %}{% assign total = total | plus: track.items.size %}{% endfor %}
-{% assign crop_url = '/tutorials/model-study/crop-step-by-step/' %}
+{% assign crop_url = '/geoai/model-study/crop-step-by-step/' %}
 {% assign crop_example = site.data.lesson_editorial[crop_url] %}
 {% include lesson-icons.html %}
 <div class="tutorials-index reader-width" data-tutorials-index>
   <header class="lesson-header catalogue-header">
     <div class="lesson-heading">
-      <p class="lesson-index"><span></span>{{ total }} tutorials <b aria-hidden="true">/</b> {{ tracks.size }} research projects</p>
+      <p class="lesson-index"><span></span>{{ total }} lessons <b aria-hidden="true">/</b> {{ tracks.size }} research projects</p>
       <h1>Mapping Earth with Prithvi</h1>
       <p class="standfirst">Learn how NASA and IBM’s Prithvi-EO-2.0 model turns satellite images into maps. Follow the Python code, inspect predictions and explore the results.</p>
       <nav class="library-actions" aria-label="Start learning">
@@ -50,14 +52,14 @@ image: /assets/portfolio/tutorials/model-study--multicrop-explained-600m-tl-figu
   <div class="catalogue-tools" data-toolbar hidden>
     <div class="tool-row">
       <div class="project-options" role="group" aria-label="Project">
-        <button type="button" data-track-btn value="all">All<span class="wide-only"> tutorials</span> <span class="total">{{ total }}</span></button>
+        <button type="button" data-track-btn value="all">All<span class="wide-only"> lessons</span> <span class="total">{{ total }}</span></button>
         {% for track in tracks %}
         <button type="button" data-track-btn value="{{ track.id }}">{% if track.id == 'model-study' %}Landslides &amp; crops{% else %}Hurricanes{% endif %} <span class="total">{{ track.items.size }}</span></button>
         {% endfor %}
       </div>
       <div class="find-tools">
         <label class="library-search">
-          <span class="visually-hidden">Search tutorials</span>
+          <span class="visually-hidden">Search lessons</span>
           <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
           <input type="search" placeholder="Search lessons" data-filter-q autocomplete="off" aria-keyshortcuts="/">
           <kbd aria-hidden="true">/</kbd>

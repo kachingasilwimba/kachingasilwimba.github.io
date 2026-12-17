@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "Downloading HLS imagery and building cloud-free composites"
-permalink: /tutorials/storm-embeddings/hls-download-and-composites/
+permalink: /geoai/storm-embeddings/hls-download-and-composites/
+redirect_from: /tutorials/storm-embeddings/hls-download-and-composites/
 description: "Find every Harmonized Landsat–Sentinel-2 (HLS) image of the storm area in four windows, download only the bands Prithvi needs, and combine each window into one cloud-free median image per tile."
 track: storm-embeddings
 number: 1
@@ -103,7 +104,7 @@ Each composite has 8 bands: the 6 reflectances, the **number of clear observatio
   early recovery are blended.
 - Cloud cover is the main limitation of the whole method. For Laura, the short post window (17 days, before Hurricane
   Sally) and a cloudy baseline year left 66% clear coverage and a median of **one** clear observation
-  ([Tutorial 4](/tutorials/storm-embeddings/laura-patch-level/)).
+  ([Tutorial 4](/geoai/storm-embeddings/laura-patch-level/)).
 
 ## Try it yourself
 
@@ -116,5 +117,5 @@ Each composite has 8 bands: the 6 reflectances, the **number of clear observatio
 - A per-pixel median over a window gives a near cloud-free image from 2–4 clear looks.
 - Record clear-observation counts and water frequency with every composite; later steps filter on them.
 
-**Previous:** [Tutorial 0](/tutorials/storm-embeddings/getting-started/) · **Next:** [Tutorial 2: From composites to embeddings](/tutorials/storm-embeddings/embeddings-and-storm-effect/)
+**Previous:** [Tutorial 0](/geoai/storm-embeddings/getting-started/) · **Next:** [Tutorial 2: From composites to embeddings](/geoai/storm-embeddings/embeddings-and-storm-effect/)
 {% endraw %}

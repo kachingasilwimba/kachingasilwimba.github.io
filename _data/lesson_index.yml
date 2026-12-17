@@ -9,10 +9,10 @@ series:
 charts:
   - id: threshold
     name: Landslide threshold
-    lesson: /tutorials/model-study/landslide-threshold/
+    lesson: /geoai/model-study/landslide-threshold/
   - id: labels
     name: Labels and accuracy
-    lesson: /tutorials/model-study/baselines-label-efficiency/
+    lesson: /geoai/model-study/baselines-label-efficiency/
   - id: storms
     name: Hurricanes
-    lesson: /tutorials/storm-embeddings/michael-and-model-comparison/
+    lesson: /geoai/storm-embeddings/michael-and-model-comparison/

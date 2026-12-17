@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "Measuring hurricane damage at different depths of the Prithvi encoder"
-permalink: /tutorials/storm-embeddings/storm-signal-by-encoder-block/
+permalink: /geoai/storm-embeddings/storm-signal-by-encoder-block/
+redirect_from: /tutorials/storm-embeddings/storm-signal-by-encoder-block/
 description: "The storm study measures how much each 480 m patch changed across a hurricane, using the **last** layer of the frozen Prithvi encoder. This tutorial repeats the measurement at four depths and asks whether an earlier layer sees the storm better."
 track: storm-embeddings
 number: 11
@@ -156,5 +157,5 @@ rho, p = stats.spearmanr(effect, outage)
 - Compare layers with scale-free statistics (AUC, ranks), not raw distances.
 - For hurricane damage, the block barely changes the result; Ida's block 6 outage signal is a lead to test on more storms.
 
-**Previous:** [Tutorial 10](/tutorials/storm-embeddings/publication-figures/) · **Back to the [tutorial index](/tutorials/#storm-embeddings)**
+**Previous:** [Tutorial 10](/geoai/storm-embeddings/publication-figures/) · **Back to the [tutorial index](/geoai/#storm-embeddings)**
 {% endraw %}

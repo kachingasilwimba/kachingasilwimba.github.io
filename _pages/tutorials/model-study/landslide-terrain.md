@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "Landslide errors by terrain"
-permalink: /tutorials/model-study/landslide-terrain/
+permalink: /geoai/model-study/landslide-terrain/
+redirect_from: /tutorials/model-study/landslide-terrain/
 description: "The landslide model sees only six optical bands, but the dataset also has slope and elevation. Are the model's false alarms on terrain where landslides are unlikely, and would a simple slope rule remove them?"
 track: model-study
 number: 10
@@ -116,5 +117,5 @@ False-alarm objects go **up**, from 1,305 to 1,456, and 3 of 2,074 real landslid
 - Choose any post-processing rule on validation and test it once, with a paired interval.
 - For this model, slope does not separate false alarms from real landslides.
 
-**Previous:** [Tutorial 9](/tutorials/model-study/landslide-small-vs-baselines/) · **Next:** [Tutorial 11: Can the landslide probabilities be trusted?](/tutorials/model-study/landslide-confidence/)
+**Previous:** [Tutorial 9](/geoai/model-study/landslide-small-vs-baselines/) · **Next:** [Tutorial 11: Can the landslide probabilities be trusted?](/geoai/model-study/landslide-confidence/)
 {% endraw %}

@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "Comparing four Prithvi-EO-2.0 backbones fairly"
-permalink: /tutorials/model-study/backbone-comparison/
+permalink: /geoai/model-study/backbone-comparison/
+redirect_from: /tutorials/model-study/backbone-comparison/
 description: "Fine-tune all four Prithvi-EO-2.0 encoders (300M, 300M-TL, 600M, 600M-TL) with an identical recipe, then compare them with a paired bootstrap, per-class scores, test-time ablations and compute cost."
 track: model-study
 number: 3
@@ -90,7 +91,7 @@ If the 95% interval of the difference excludes zero, the gap is larger than test
 - **A criss-cross, not a size effect:** doubling the encoder lowers IoU without TL and raises it with TL. A real
   architectural effect would show up in both pairs.
 - The paired tests call some gaps "significant" (600M-TL − 600M = +0.032, p = 0.017), but they resample tiles only.
-  [Tutorial 4](/tutorials/model-study/landslide-seed-variance/) shows that retraining with another seed moves IoU by about 0.02,
+  [Tutorial 4](/geoai/model-study/landslide-seed-variance/) shows that retraining with another seed moves IoU by about 0.02,
   and the ranking disappears.
 - Validation is a poor guide: the best validation IoU ranks the models differently from the test set.
 
@@ -112,5 +113,5 @@ If the 95% interval of the difference excludes zero, the gap is larger than test
 - Paired bootstrap intervals detect small differences, but only test-sampling noise, not training noise.
 - 600M helps crops by +0.020 mIoU; no backbone wins on landslides; TL pre-training adds nothing on either task.
 
-**Previous:** [Tutorial 2](/tutorials/model-study/crop-mapping-band-order/) · **Next:** [Tutorial 4: Seed variance on landslides](/tutorials/model-study/landslide-seed-variance/)
+**Previous:** [Tutorial 2](/geoai/model-study/crop-mapping-band-order/) · **Next:** [Tutorial 4: Seed variance on landslides](/geoai/model-study/landslide-seed-variance/)
 {% endraw %}

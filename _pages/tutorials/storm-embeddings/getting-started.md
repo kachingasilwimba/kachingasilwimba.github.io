@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "Getting started with the storm-embeddings project"
-permalink: /tutorials/storm-embeddings/getting-started/
+permalink: /geoai/storm-embeddings/getting-started/
+redirect_from: /tutorials/storm-embeddings/getting-started/
 description: "Do Prithvi-EO-2.0 embeddings see hurricane damage? This tutorial explains the question, the study design shared by every analysis, where the code and data live, and how the pipeline runs on the cluster."
 track: storm-embeddings
 number: 0
@@ -63,18 +64,18 @@ All storm-specific settings live in `STORMS` in `scripts/storm_config.py`; the e
 
 | Step | Script | Tutorial |
 |---|---|---|
-| Download HLS (6 bands + Fmask) | `01_download_hls.py` | [1](/tutorials/storm-embeddings/hls-download-and-composites/) |
-| Cloud-free median composites | `02_composite.py` | [1](/tutorials/storm-embeddings/hls-download-and-composites/) |
-| Prithvi embeddings per 224 px chip | `03_embed.py` | [2](/tutorials/storm-embeddings/embeddings-and-storm-effect/) |
-| Per-storm analysis: hit vs control, gust, outages | `build_notebook.py` → notebooks | [3](/tutorials/storm-embeddings/ida-detection/) |
-| Patch-level cloud mask | `04_patches.py` | [4](/tutorials/storm-embeddings/laura-patch-level/) |
-| Third storm, two models compared | `build_comparison.py` | [5](/tutorials/storm-embeddings/michael-and-model-comparison/) |
-| Within-county detail on the gust grid | `05_within_county.py` | [6](/tutorials/storm-embeddings/within-county-detail/) |
-| Pre-storm embeddings as exposure features | `06_prestorm_exposure.py` | [7](/tutorials/storm-embeddings/prestorm-exposure/) |
-| Step-by-step embeddings from single images | `07_scout_scenes.py`, explained notebook 01 | [8](/tutorials/storm-embeddings/embeddings-step-by-step/) |
-| Reconstruction under clouds | explained notebook 02 | [9](/tutorials/storm-embeddings/reconstruction-under-clouds/) |
-| Publication figures | `make_pub_figures.py` | [10](/tutorials/storm-embeddings/publication-figures/) |
-| Storm signal by encoder block | `08_embed_blocks.py` | [11](/tutorials/storm-embeddings/storm-signal-by-encoder-block/) |
+| Download HLS (6 bands + Fmask) | `01_download_hls.py` | [1](/geoai/storm-embeddings/hls-download-and-composites/) |
+| Cloud-free median composites | `02_composite.py` | [1](/geoai/storm-embeddings/hls-download-and-composites/) |
+| Prithvi embeddings per 224 px chip | `03_embed.py` | [2](/geoai/storm-embeddings/embeddings-and-storm-effect/) |
+| Per-storm analysis: hit vs control, gust, outages | `build_notebook.py` → notebooks | [3](/geoai/storm-embeddings/ida-detection/) |
+| Patch-level cloud mask | `04_patches.py` | [4](/geoai/storm-embeddings/laura-patch-level/) |
+| Third storm, two models compared | `build_comparison.py` | [5](/geoai/storm-embeddings/michael-and-model-comparison/) |
+| Within-county detail on the gust grid | `05_within_county.py` | [6](/geoai/storm-embeddings/within-county-detail/) |
+| Pre-storm embeddings as exposure features | `06_prestorm_exposure.py` | [7](/geoai/storm-embeddings/prestorm-exposure/) |
+| Step-by-step embeddings from single images | `07_scout_scenes.py`, explained notebook 01 | [8](/geoai/storm-embeddings/embeddings-step-by-step/) |
+| Reconstruction under clouds | explained notebook 02 | [9](/geoai/storm-embeddings/reconstruction-under-clouds/) |
+| Publication figures | `make_pub_figures.py` | [10](/geoai/storm-embeddings/publication-figures/) |
+| Storm signal by encoder block | `08_embed_blocks.py` | [11](/geoai/storm-embeddings/storm-signal-by-encoder-block/) |
 
 ## 4. Where things are
 
@@ -103,5 +104,5 @@ sbatch --job-name=se_nb --export=ALL run_step.sbatch notebook ../notebooks/laura
 
 ## Next
 
-Continue with [Tutorial 1: Downloading HLS and building cloud-free composites](/tutorials/storm-embeddings/hls-download-and-composites/).
+Continue with [Tutorial 1: Downloading HLS and building cloud-free composites](/geoai/storm-embeddings/hls-download-and-composites/).
 {% endraw %}

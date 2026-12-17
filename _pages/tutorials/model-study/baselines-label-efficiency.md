@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "Does Prithvi beat standard models, and does it need fewer labels?"
-permalink: /tutorials/model-study/baselines-label-efficiency/
+permalink: /geoai/model-study/baselines-label-efficiency/
+redirect_from: /tutorials/model-study/baselines-label-efficiency/
 description: "Compare Prithvi-EO-2.0-300M with two standard baselines, an ImageNet ResNet-50 and a U-Net trained from scratch, using all the training labels and only 5%, 10% or 25% of them. 72 training runs in total."
 track: model-study
 number: 5
@@ -110,5 +111,5 @@ Each job runs a baseline's learning-rate search first, then its runs, so later r
 - Crops: Prithvi needs ~3× fewer labels than an ImageNet ResNet and beats both baselines at every budget.
 - Landslides: a from-scratch U-Net matches Prithvi at every budget.
 
-**Previous:** [Tutorial 4](/tutorials/model-study/landslide-seed-variance/) · **Next:** [Tutorial 6: The landslide model, step by step](/tutorials/model-study/landslide-step-by-step/)
+**Previous:** [Tutorial 4](/geoai/model-study/landslide-seed-variance/) · **Next:** [Tutorial 6: The landslide model, step by step](/geoai/model-study/landslide-step-by-step/)
 {% endraw %}

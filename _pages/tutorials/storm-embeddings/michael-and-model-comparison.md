@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "A third storm (Michael), and 300M-TL vs 600M-TL"
-permalink: /tutorials/storm-embeddings/michael-and-model-comparison/
+permalink: /geoai/storm-embeddings/michael-and-model-comparison/
+redirect_from: /tutorials/storm-embeddings/michael-and-model-comparison/
 description: "Run the same pipeline on Hurricane Michael in Florida, the first storm outside Louisiana, compare the three storms, and test whether the bigger 600M-TL encoder measures damage any better than 300M-TL."
 track: storm-embeddings
 number: 5
@@ -104,5 +105,5 @@ difference in what the models detect.
 - Across three storms, the embedding adds to gust only where gust explains outages least (Ida).
 - 300M-TL and 600M-TL rank units almost identically (ρ ≥ 0.98); use 300M-TL.
 
-**Previous:** [Tutorial 4](/tutorials/storm-embeddings/laura-patch-level/) · **Next:** [Tutorial 6: Within-county detail](/tutorials/storm-embeddings/within-county-detail/)
+**Previous:** [Tutorial 4](/geoai/storm-embeddings/laura-patch-level/) · **Next:** [Tutorial 6: Within-county detail](/geoai/storm-embeddings/within-county-detail/)
 {% endraw %}

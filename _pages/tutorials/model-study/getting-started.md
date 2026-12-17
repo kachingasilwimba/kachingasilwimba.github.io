@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "Getting started"
-permalink: /tutorials/model-study/getting-started/
+permalink: /geoai/model-study/getting-started/
+redirect_from: /tutorials/model-study/getting-started/
 description: "How the study is organised, the few ideas every notebook shares, and how to run them on the cluster."
 track: model-study
 number: 0
@@ -41,13 +42,13 @@ encoder and decoder, was trained further on the task's labels.
 
 | Stage | What it answers | Tutorials |
 |---|---|---|
-| 1. Per-backbone runs | How well does each Prithvi model map landslides and crops? | [1](/tutorials/model-study/landslide-finetuning/), [2](/tutorials/model-study/crop-mapping-band-order/) |
-| 2. Band-order fix | Does TerraTorch read the crop data correctly? (no: fixed, +0.046 mIoU) | [2](/tutorials/model-study/crop-mapping-band-order/) |
-| 3. Backbone comparison | Does size or -TL pre-training help? | [3](/tutorials/model-study/backbone-comparison/) |
-| 4. Seed variance | Are single-run differences real? | [4](/tutorials/model-study/landslide-seed-variance/), [16](/tutorials/model-study/seed-variance/) |
-| 5. Baselines and label efficiency | Does Prithvi beat standard models with fewer labels? | [5](/tutorials/model-study/baselines-label-efficiency/) |
-| 6. Step-by-step 600M-TL | What happens inside the fine-tuned models? | [6](/tutorials/model-study/landslide-step-by-step/), [7](/tutorials/model-study/crop-step-by-step/) |
-| 7. Follow-up analyses A2–A9 | Thresholds, small objects, terrain, calibration, dates, field edges, regions | [8](/tutorials/model-study/landslide-threshold/)–[15](/tutorials/model-study/crop-confidence/) |
+| 1. Per-backbone runs | How well does each Prithvi model map landslides and crops? | [1](/geoai/model-study/landslide-finetuning/), [2](/geoai/model-study/crop-mapping-band-order/) |
+| 2. Band-order fix | Does TerraTorch read the crop data correctly? (no: fixed, +0.046 mIoU) | [2](/geoai/model-study/crop-mapping-band-order/) |
+| 3. Backbone comparison | Does size or -TL pre-training help? | [3](/geoai/model-study/backbone-comparison/) |
+| 4. Seed variance | Are single-run differences real? | [4](/geoai/model-study/landslide-seed-variance/), [16](/geoai/model-study/seed-variance/) |
+| 5. Baselines and label efficiency | Does Prithvi beat standard models with fewer labels? | [5](/geoai/model-study/baselines-label-efficiency/) |
+| 6. Step-by-step 600M-TL | What happens inside the fine-tuned models? | [6](/geoai/model-study/landslide-step-by-step/), [7](/geoai/model-study/crop-step-by-step/) |
+| 7. Follow-up analyses A2–A9 | Thresholds, small objects, terrain, calibration, dates, field edges, regions | [8](/geoai/model-study/landslide-threshold/)–[15](/geoai/model-study/crop-confidence/) |
 
 ## 3. Where things are
 
@@ -148,5 +149,5 @@ build_additional_600m_tl.py A4`); editing the notebook directly works too, but t
 
 ## Next
 
-Continue with [Tutorial 1: Fine-tuning Prithvi-EO-2.0 for landslide mapping](/tutorials/model-study/landslide-finetuning/).
+Continue with [Tutorial 1: Fine-tuning Prithvi-EO-2.0 for landslide mapping](/geoai/model-study/landslide-finetuning/).
 {% endraw %}

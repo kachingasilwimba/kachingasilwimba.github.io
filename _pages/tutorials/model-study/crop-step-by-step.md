@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "The crop model, step by step"
-permalink: /tutorials/model-study/crop-step-by-step/
+permalink: /geoai/model-study/crop-step-by-step/
+redirect_from: /tutorials/model-study/crop-step-by-step/
 description: "Follow one HLS chip, seen on three dates of the 2022 season, through the fine-tuned Prithvi-EO-2.0-600M-TL crop model: why three dates matter, how dates and location enter, what the encoder describes, and how good the map is."
 track: model-study
 number: 7
@@ -100,5 +101,5 @@ alfalfa → natural vegetation (12%).
 - The encoder's description of a place becomes more crop-specific as the season goes on.
 - The model depends on the season (−0.21 to −0.29 mIoU with one date), not on the date/location inputs (−0.002).
 
-**Previous:** [Tutorial 6](/tutorials/model-study/landslide-step-by-step/) · **Next:** [Tutorial 8: Choosing a threshold for landslide maps](/tutorials/model-study/landslide-threshold/)
+**Previous:** [Tutorial 6](/geoai/model-study/landslide-step-by-step/) · **Next:** [Tutorial 8: Choosing a threshold for landslide maps](/geoai/model-study/landslide-threshold/)
 {% endraw %}

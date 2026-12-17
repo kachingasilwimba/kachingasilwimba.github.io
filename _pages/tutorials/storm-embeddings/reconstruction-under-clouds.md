@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "Can Prithvi fill clouds and show the damage underneath?"
-permalink: /tutorials/storm-embeddings/reconstruction-under-clouds/
+permalink: /geoai/storm-embeddings/reconstruction-under-clouds/
+redirect_from: /tutorials/storm-embeddings/reconstruction-under-clouds/
 description: "Prithvi was pre-trained to repaint hidden patches. Here the full masked autoencoder (encoder + decoder) is given cloudy post-storm images, and controlled tests with known answers ask whether what it paints under a cloud shows real storm damage."
 track: storm-embeddings
 number: 9
@@ -78,7 +79,7 @@ change with the true change. Slope ≈ 1 = damage recovered; slope ≈ 0 = pre-s
 
 Across all three storms, for patches that truly lost more than 0.1 NDVI: with no view of the post-storm land, Prithvi
 puts back only 5–9% of the loss; with part of the after-image visible, 94–97% (figure R4 in
-[Tutorial 10](/tutorials/storm-embeddings/publication-figures/)).
+[Tutorial 10](/geoai/storm-embeddings/publication-figures/)).
 
 ## Interpreting the result
 
@@ -101,5 +102,5 @@ puts back only 5–9% of the loss; with part of the after-image visible, 94–97
 - Before-only reconstruction recovers 5–9% of real damage; with partial views, 94–97%, by inference from neighbours.
 - The main analysis is right to use only observed clear pixels.
 
-**Previous:** [Tutorial 8](/tutorials/storm-embeddings/embeddings-step-by-step/) · **Next:** [Tutorial 10: Publication figures](/tutorials/storm-embeddings/publication-figures/)
+**Previous:** [Tutorial 8](/geoai/storm-embeddings/embeddings-step-by-step/) · **Next:** [Tutorial 10: Publication figures](/geoai/storm-embeddings/publication-figures/)
 {% endraw %}

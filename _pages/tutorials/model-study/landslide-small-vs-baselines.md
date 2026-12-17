@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "Small landslides — a Prithvi problem or everyone's problem?"
-permalink: /tutorials/model-study/landslide-small-vs-baselines/
+permalink: /geoai/model-study/landslide-small-vs-baselines/
+redirect_from: /tutorials/model-study/landslide-small-vs-baselines/
 description: "Prithvi finds few landslides smaller than 0.1 ha. Before blaming its coarse patches, compare it with models that see every pixel, under fair conditions."
 track: model-study
 number: 9
@@ -111,5 +112,5 @@ Every run is scored on the same 2,074 landslides. The difference between two mod
 - At equal precision, all six models find about the same 8–11% of landslides under 0.1 ha.
 - Improving small-landslide detection needs better data (resolution, labels), not a different backbone.
 
-**Previous:** [Tutorial 8](/tutorials/model-study/landslide-threshold/) · **Next:** [Tutorial 10: Errors by terrain](/tutorials/model-study/landslide-terrain/)
+**Previous:** [Tutorial 8](/geoai/model-study/landslide-threshold/) · **Next:** [Tutorial 10: Errors by terrain](/geoai/model-study/landslide-terrain/)
 {% endraw %}

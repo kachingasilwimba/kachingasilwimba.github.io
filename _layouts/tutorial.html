@@ -26,9 +26,9 @@ layout: portfolio
   <div class="reader-bar">
     <div class="reader-width">
       <nav class="trail" aria-label="Lesson breadcrumb">
-        <a href="{{ '/tutorials/' | relative_url }}"><svg aria-hidden="true"><use href="#i-left"/></svg>Tutorials</a>
+        <a href="{{ '/geoai/' | relative_url }}"><svg aria-hidden="true"><use href="#i-left"/></svg>GeoAI Projects</a>
         <span aria-hidden="true">/</span>
-        <a href="{{ '/tutorials/' | relative_url }}#{{ track.id }}">{{ series }}</a>
+        <a href="{{ '/geoai/' | relative_url }}#{{ track.id }}">{{ series }}</a>
       </nav>
       <button class="outline-button" aria-controls="reader-outline" aria-expanded="false" type="button" hidden><svg aria-hidden="true"><use href="#i-list"/></svg>Contents</button>
       {% include reading-controls.html %}
@@ -112,8 +112,8 @@ layout: portfolio
         <span class="tutorial-track-status" data-track-status aria-live="polite" hidden></span>
       </div>
       <nav class="tutorial-pager" aria-label="Tutorial navigation">
-        {% if idx > 0 %}{% assign prev = items[prev_i] %}<a class="pager-prev" href="{{ prev.url | relative_url }}"><span><svg aria-hidden="true"><use href="#i-left"/></svg> Previous lesson</span>{{ site.data.lesson_editorial[prev.url].title | default: prev.title | escape }}</a>{% else %}<a class="pager-prev" href="{{ '/tutorials/' | relative_url }}#{{ track.id }}"><span><svg aria-hidden="true"><use href="#i-left"/></svg> Series overview</span>{{ series }}</a>{% endif %}
-        {% if next_i < items.size %}{% assign nxt = items[next_i] %}<a class="pager-next" href="{{ nxt.url | relative_url }}"><span>Next lesson <svg aria-hidden="true"><use href="#icon-next"/></svg></span>{{ site.data.lesson_editorial[nxt.url].title | default: nxt.title | escape }}</a>{% else %}<a class="pager-next" href="{{ '/tutorials/' | relative_url }}"><span>End of series <svg aria-hidden="true"><use href="#icon-next"/></svg></span>All tutorials</a>{% endif %}
+        {% if idx > 0 %}{% assign prev = items[prev_i] %}<a class="pager-prev" href="{{ prev.url | relative_url }}"><span><svg aria-hidden="true"><use href="#i-left"/></svg> Previous lesson</span>{{ site.data.lesson_editorial[prev.url].title | default: prev.title | escape }}</a>{% else %}<a class="pager-prev" href="{{ '/geoai/' | relative_url }}#{{ track.id }}"><span><svg aria-hidden="true"><use href="#i-left"/></svg> Series overview</span>{{ series }}</a>{% endif %}
+        {% if next_i < items.size %}{% assign nxt = items[next_i] %}<a class="pager-next" href="{{ nxt.url | relative_url }}"><span>Next lesson <svg aria-hidden="true"><use href="#icon-next"/></svg></span>{{ site.data.lesson_editorial[nxt.url].title | default: nxt.title | escape }}</a>{% else %}<a class="pager-next" href="{{ '/geoai/' | relative_url }}"><span>End of series <svg aria-hidden="true"><use href="#icon-next"/></svg></span>All GeoAI Projects</a>{% endif %}
       </nav>
     </div>
     <aside class="lesson-rail" id="reader-outline" aria-label="Lesson navigation" hidden>

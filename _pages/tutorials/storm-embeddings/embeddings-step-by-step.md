@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "Prithvi storm embeddings, step by step"
-permalink: /tutorials/storm-embeddings/embeddings-step-by-step/
+permalink: /geoai/storm-embeddings/embeddings-step-by-step/
+redirect_from: /tutorials/storm-embeddings/embeddings-step-by-step/
 description: "Rebuild the storm signal in the simplest possible way: two single satellite images per year, one tile, one chip at a time, showing every step from pixels to a damage map."
 track: storm-embeddings
 number: 8
@@ -100,5 +101,5 @@ Repeating the recipe for every chip that is at least half clear (79 chips, 12,32
 - Storm effect per patch = (1 − cos) in the storm year − (1 − cos) in the baseline year.
 - Single-date and composite results agree (ρ = 0.83) where single dates are clear.
 
-**Previous:** [Tutorial 7](/tutorials/storm-embeddings/prestorm-exposure/) · **Next:** [Tutorial 9: Reconstruction under clouds](/tutorials/storm-embeddings/reconstruction-under-clouds/)
+**Previous:** [Tutorial 7](/geoai/storm-embeddings/prestorm-exposure/) · **Next:** [Tutorial 9: Reconstruction under clouds](/geoai/storm-embeddings/reconstruction-under-clouds/)
 {% endraw %}

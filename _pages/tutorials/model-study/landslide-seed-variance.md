@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "How much does retraining change the landslide score?"
-permalink: /tutorials/model-study/landslide-seed-variance/
+permalink: /geoai/model-study/landslide-seed-variance/
+redirect_from: /tutorials/model-study/landslide-seed-variance/
 description: "The backbone comparison used one training run per model. Here 300M and 600M-TL are each trained four times with different random seeds, to measure how much a score moves when nothing but the seed changes."
 track: model-study
 number: 4
@@ -74,7 +75,7 @@ obs, lo, hi, p = su.two_level_bootstrap(cms_300m_by_seed, cms_600mtl_by_seed,
 
 - On landslides, **one run per model cannot rank backbones**: any two runs could differ by up to 0.05 IoU by chance.
 - The 245-tile validation split is too small and noisy to choose checkpoints or models reliably.
-- Compare with crops ([Tutorial 16](/tutorials/model-study/seed-variance/)), where seed SD is ≤ 0.004 and the 600M gain survives. With
+- Compare with crops ([Tutorial 16](/geoai/model-study/seed-variance/)), where seed SD is ≤ 0.004 and the 600M gain survives. With
   far fewer positive pixels, landslides are much noisier.
 
 ## Try it yourself
@@ -88,5 +89,5 @@ obs, lo, hi, p = su.two_level_bootstrap(cms_300m_by_seed, cms_600mtl_by_seed,
 - On landslides, 300M and 600M-TL are equal (+0.003 IoU [−0.026, +0.031]).
 - A noisy validation split makes checkpoint selection part of the seed noise.
 
-**Previous:** [Tutorial 3](/tutorials/model-study/backbone-comparison/) · **Next:** [Tutorial 5: Baselines and label efficiency](/tutorials/model-study/baselines-label-efficiency/)
+**Previous:** [Tutorial 3](/geoai/model-study/backbone-comparison/) · **Next:** [Tutorial 5: Baselines and label efficiency](/geoai/model-study/baselines-label-efficiency/)
 {% endraw %}

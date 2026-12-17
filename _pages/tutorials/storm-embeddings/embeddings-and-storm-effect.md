@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "From composites to embeddings and a storm effect"
-permalink: /tutorials/storm-embeddings/embeddings-and-storm-effect/
+permalink: /geoai/storm-embeddings/embeddings-and-storm-effect/
+redirect_from: /tutorials/storm-embeddings/embeddings-and-storm-effect/
 description: "Cut every composite into 224 × 224 chips, run the frozen Prithvi encoder on each, and turn the before/after embeddings into a storm effect that removes normal seasonal change."
 track: storm-embeddings
 number: 2
@@ -48,7 +49,7 @@ chip_embedding = tokens.mean(1)                       # one 1,024-number vector 
 - 300M-TL uses 16 px patches, so each chip has 14 × 14 = **196 tokens** of 480 m. 600M-TL uses 14 px patches:
   16 × 16 = 256 tokens of 420 m and 1,280 numbers each.
 - The script also saves the middle block (12 of 24) as a check, and the per-patch cosine similarity for both pairs of
-  windows, used later at patch level ([Tutorial 4](/tutorials/storm-embeddings/laura-patch-level/)).
+  windows, used later at patch level ([Tutorial 4](/geoai/storm-embeddings/laura-patch-level/)).
 
 ## Step 3: Change and storm effect
 
@@ -99,5 +100,5 @@ of New Orleans, east of Ida's track, where a northward-moving hurricane's strong
 - Storm effect = storm-year change − baseline-year change; without the baseline, harvest looks like damage.
 - Filter chips on cloud gaps and water before scoring.
 
-**Previous:** [Tutorial 1](/tutorials/storm-embeddings/hls-download-and-composites/) · **Next:** [Tutorial 3: Detecting Ida's footprint](/tutorials/storm-embeddings/ida-detection/)
+**Previous:** [Tutorial 1](/geoai/storm-embeddings/hls-download-and-composites/) · **Next:** [Tutorial 3: Detecting Ida's footprint](/geoai/storm-embeddings/ida-detection/)
 {% endraw %}

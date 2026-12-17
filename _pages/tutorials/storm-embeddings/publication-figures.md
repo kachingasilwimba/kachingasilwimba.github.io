@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "The publication figures, and how to read them"
-permalink: /tutorials/storm-embeddings/publication-figures/
+permalink: /geoai/storm-embeddings/publication-figures/
+redirect_from: /tutorials/storm-embeddings/publication-figures/
 description: "Nine figures summarise the project: five on storm embeddings (E1–E5) and four on reconstruction under clouds (R1–R4). This tutorial shows how they are made from the pipeline's outputs and what each one says."
 track: storm-embeddings
 number: 10
@@ -40,7 +41,7 @@ sbatch --gres=gpu:1 --export=ALL run_step.sbatch notebook ../notebooks/publicati
 ## The embedding figures
 
 **E1: how an embedding is made.** A 6.7 km chip, 196 patches of 480 m, the frozen encoder, 1,024 numbers per patch
-([Tutorial 8](/tutorials/storm-embeddings/embeddings-step-by-step/)).
+([Tutorial 8](/geoai/storm-embeddings/embeddings-step-by-step/)).
 
 ![E1](/assets/portfolio/tutorials/storm-embeddings--figures-publication-E1-how-an-embedding-is-made.webp){: loading="lazy"}
 
@@ -49,13 +50,13 @@ change**: the same chip in 2021, a storm-free year, changes far less.
 
 ![E3](/assets/portfolio/tutorials/storm-embeddings--figures-publication-E3-removing-seasonal-change.webp){: loading="lazy"}
 
-**E4: one map per storm**, per 480 m patch, from monthly composites ([Tutorials 2](/tutorials/storm-embeddings/embeddings-and-storm-effect/)
-and [4](/tutorials/storm-embeddings/laura-patch-level/)).
+**E4: one map per storm**, per 480 m patch, from monthly composites ([Tutorials 2](/geoai/storm-embeddings/embeddings-and-storm-effect/)
+and [4](/geoai/storm-embeddings/laura-patch-level/)).
 
 ![E4 Michael](/assets/portfolio/tutorials/storm-embeddings--figures-publication-E4-map-michael2018.webp){: loading="lazy"}
 
 **E5: hit vs far, all storms.** The storm effect is larger in the 10 hardest-hit units than in 10 far from the storm for
-Ida and Michael; for Laura only the landfall core stands out ([Tutorials 3–5](/tutorials/storm-embeddings/ida-detection/)).
+Ida and Michael; for Laura only the landfall core stands out ([Tutorials 3–5](/geoai/storm-embeddings/ida-detection/)).
 
 ![E5](/assets/portfolio/tutorials/storm-embeddings--figures-publication-E5-hit-vs-far-all-storms.webp){: loading="lazy"}
 
@@ -83,17 +84,17 @@ hidden, it paints back the healthy pre-storm forest.
 - E1–E5 make one argument: a frozen foundation model, with a storm-free baseline year, maps hurricane damage without
   labels, clearly for Ida and Michael and only at the core for Laura.
 - R1–R4 make a second one: reconstruction under clouds is inference from visible neighbours, not observation
-  ([Tutorial 9](/tutorials/storm-embeddings/reconstruction-under-clouds/)).
+  ([Tutorial 9](/geoai/storm-embeddings/reconstruction-under-clouds/)).
 
 ## Try it yourself
 
 1. Change the hurricane in E1–E3 to Ida (the explained notebooks include an Ida chip set). Which chip would you follow?
-2. Add a figure E6 from the within-county analysis ([Tutorial 6](/tutorials/storm-embeddings/within-county-detail/)) in the same style.
+2. Add a figure E6 from the within-county analysis ([Tutorial 6](/geoai/storm-embeddings/within-county-detail/)) in the same style.
 
 ## Key takeaways
 
 - Every figure is rebuilt from code, with its caption, data source and pipeline step recorded.
 - E-figures: the storm signal, and why the baseline matters. R-figures: what reconstruction can and cannot show.
 
-**Previous:** [Tutorial 9](/tutorials/storm-embeddings/reconstruction-under-clouds/) · **Next:** [Tutorial 11: Storm signal by encoder block](/tutorials/storm-embeddings/storm-signal-by-encoder-block/)
+**Previous:** [Tutorial 9](/geoai/storm-embeddings/reconstruction-under-clouds/) · **Next:** [Tutorial 11: Storm signal by encoder block](/geoai/storm-embeddings/storm-signal-by-encoder-block/)
 {% endraw %}

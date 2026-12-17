@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "Which date matters for crop mapping?"
-permalink: /tutorials/model-study/crop-dates/
+permalink: /geoai/model-study/crop-dates/
+redirect_from: /tutorials/model-study/crop-dates/
 description: "The crop model sees three images from one growing season. Changing the inputs at test time, without retraining, reveals which image carries the signal and whether the model relies on their order."
 track: model-study
 number: 12
@@ -102,7 +103,7 @@ Sorghum (−0.31) lose the most; Corn and Soybeans lose about 0.2. Wetlands depe
 
 1. **Swap only the first two dates.** Is the drop smaller than for a full reversal?
 2. **Shift the date inputs by ±30 days** without touching the images. If the model ignored dates, nothing changes.
-3. Combine with [Tutorial 14](/tutorials/model-study/crop-regions/): is the late date more important in the South, where the season starts
+3. Combine with [Tutorial 14](/geoai/model-study/crop-regions/): is the late date more important in the South, where the season starts
    earlier?
 
 ## Key takeaways
@@ -111,5 +112,5 @@ Sorghum (−0.31) lose the most; Corn and Soybeans lose about 0.2. Wetlands depe
 - The late-season image matters most (−0.185 mIoU when removed).
 - The model uses the **position** of each image, not the date inputs, to know the season.
 
-**Previous:** [Tutorial 11](/tutorials/model-study/landslide-confidence/) · **Next:** [Tutorial 13: Field edges vs real confusions](/tutorials/model-study/crop-field-edges/)
+**Previous:** [Tutorial 11](/geoai/model-study/landslide-confidence/) · **Next:** [Tutorial 13: Field edges vs real confusions](/geoai/model-study/crop-field-edges/)
 {% endraw %}

@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "Can the landslide probabilities be trusted?"
-permalink: /tutorials/model-study/landslide-confidence/
+permalink: /geoai/model-study/landslide-confidence/
+redirect_from: /tutorials/model-study/landslide-confidence/
 description: "A map is more useful when it also says where it is unsure. This tutorial checks whether the model's probabilities mean what they say, and whether \"unsure\" pixels are where the mistakes are."
 track: model-study
 number: 11
@@ -112,5 +113,5 @@ for w in np.arange(0.02, 0.30, 0.02):
   the errors.
 - Summed probabilities overestimate area where there are no landslides.
 
-**Previous:** [Tutorial 10](/tutorials/model-study/landslide-terrain/) · **Next:** [Tutorial 12: Which date matters?](/tutorials/model-study/crop-dates/)
+**Previous:** [Tutorial 10](/geoai/model-study/landslide-terrain/) · **Next:** [Tutorial 12: Which date matters?](/geoai/model-study/crop-dates/)
 {% endraw %}

@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "Within-county detail: does the storm effect show what the gust field cannot?"
-permalink: /tutorials/storm-embeddings/within-county-detail/
+permalink: /geoai/storm-embeddings/within-county-detail/
+redirect_from: /tutorials/storm-embeddings/within-county-detail/
 description: "At county level the embedding mostly re-measures the wind. Downscaling county outage predictions needs something else: a signal that varies *inside* counties, where the 2.5 km gust field is nearly flat. This tutorial puts the patch storm effect on the gust grid and tests whether its detail is real."
 track: storm-embeddings
 number: 6
@@ -86,5 +87,5 @@ matched by NDVI loss, while gust is a smooth field peaking at the coast.
 - Ida shows strong, coherent sub-parish detail; Michael some; Laura little above noise.
 - The detail follows vegetation loss, not gust; validating it for outages needs feeder-level or outage-map data.
 
-**Previous:** [Tutorial 5](/tutorials/storm-embeddings/michael-and-model-comparison/) · **Next:** [Tutorial 7: Pre-storm embeddings as exposure features](/tutorials/storm-embeddings/prestorm-exposure/)
+**Previous:** [Tutorial 5](/geoai/storm-embeddings/michael-and-model-comparison/) · **Next:** [Tutorial 7: Pre-storm embeddings as exposure features](/geoai/storm-embeddings/prestorm-exposure/)
 {% endraw %}

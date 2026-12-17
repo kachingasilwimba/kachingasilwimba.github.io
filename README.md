@@ -1,6 +1,6 @@
 # kachingasilwimba.com
 
-Kachinga Silwimba’s research portfolio and tutorials run on Jekyll and GitHub Pages.
+Kachinga Silwimba’s research portfolio and GeoAI Projects lessons run on Jekyll and GitHub Pages.
 
 ## Structure
 

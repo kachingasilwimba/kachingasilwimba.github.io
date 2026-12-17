@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "Fine-tuning Prithvi-EO-2.0 for landslide mapping"
-permalink: /tutorials/model-study/landslide-finetuning/
+permalink: /geoai/model-study/landslide-finetuning/
+redirect_from: /tutorials/model-study/landslide-finetuning/
 description: "Take a pre-trained Prithvi-EO-2.0 encoder, add a decoder, train both on Landslide4Sense, and evaluate the result honestly: pixel scores with confidence intervals, a threshold tuned on validation, and a count of individual landslides found."
 track: model-study
 number: 1
@@ -81,7 +82,7 @@ trainer.fit(model, datamodule=data_module)
 
 Training IoU climbs to 0.65 while validation IoU peaks at 0.32 (epoch 35): the 600M model fits the training tiles much
 more closely than new ones. Validation IoU also jumps by several hundredths between epochs, so the kept epoch is partly
-luck. Keep that in mind; [Tutorial 4](/tutorials/model-study/landslide-seed-variance/) measures it.
+luck. Keep that in mind; [Tutorial 4](/geoai/model-study/landslide-seed-variance/) measures it.
 
 ## Step 3: Evaluate on the native grid with bootstrap intervals
 
@@ -136,5 +137,5 @@ Of the predicted objects, 49% touch no real landslide; most are small.
 - Tune the threshold on validation; report the test set once, with bootstrap intervals over tiles.
 - Fine-tuned 600M-TL reaches landslide IoU 0.42 and finds two thirds of landslides, but few of the smallest ones.
 
-**Previous:** [Tutorial 0](/tutorials/model-study/getting-started/) · **Next:** [Tutorial 2: Crop mapping and the band-order bug](/tutorials/model-study/crop-mapping-band-order/)
+**Previous:** [Tutorial 0](/geoai/model-study/getting-started/) · **Next:** [Tutorial 2: Crop mapping and the band-order bug](/geoai/model-study/crop-mapping-band-order/)
 {% endraw %}

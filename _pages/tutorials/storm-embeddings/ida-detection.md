@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "Detecting Hurricane Ida's footprint, and relating it to gusts and outages"
-permalink: /tutorials/storm-embeddings/ida-detection/
+permalink: /geoai/storm-embeddings/ida-detection/
+redirect_from: /tutorials/storm-embeddings/ida-detection/
 description: "Score every Louisiana parish with the storm effect, then ask three questions: are hit parishes different from controls, does the effect rise with gust, and does it add anything beyond gust for predicting power outages?"
 track: storm-embeddings
 number: 3
@@ -91,7 +92,7 @@ def partial_spearman(y, x, z, n_perm=5000):
   at least as well as gust, and adds information beyond gust.
 - **But NDVI does about as well.** At parish scale, much of what the embedding captures is vegetation loss.
 - The imagery is post-event, so as an outage feature it can serve damage assessment or restoration estimates, not a
-  pre-landfall forecast ([Tutorial 7](/tutorials/storm-embeddings/prestorm-exposure/) tests a forecast-mode feature).
+  pre-landfall forecast ([Tutorial 7](/geoai/storm-embeddings/prestorm-exposure/) tests a forecast-mode feature).
 
 ## Try it yourself
 
@@ -104,5 +105,5 @@ def partial_spearman(y, x, z, n_perm=5000):
 - NDVI change is the honest benchmark and does about as well at parish scale.
 - Small samples call for rank statistics, bootstrap intervals and permutation tests.
 
-**Previous:** [Tutorial 2](/tutorials/storm-embeddings/embeddings-and-storm-effect/) · **Next:** [Tutorial 4: Laura and the patch-level cloud mask](/tutorials/storm-embeddings/laura-patch-level/)
+**Previous:** [Tutorial 2](/geoai/storm-embeddings/embeddings-and-storm-effect/) · **Next:** [Tutorial 4: Laura and the patch-level cloud mask](/geoai/storm-embeddings/laura-patch-level/)
 {% endraw %}

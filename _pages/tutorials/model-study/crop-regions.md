@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "Does crop accuracy hold up across US regions?"
-permalink: /tutorials/model-study/crop-regions/
+permalink: /geoai/model-study/crop-regions/
+redirect_from: /tutorials/model-study/crop-regions/
 description: "A single test score averages over very different places. Splitting it by region, and by distance to the nearest training chip, shows where the model can be trusted."
 track: model-study
 number: 14
@@ -111,5 +112,5 @@ Removing the date and location inputs changes regional mIoU by −0.002 to −0.
 - Regional mIoU ranges from 0.40 (Northeast) to 0.55 (Midwest), partly because of different crop mixes.
 - There is no general drop in accuracy with distance; only the few chips more than 40 km away score lower.
 
-**Previous:** [Tutorial 13](/tutorials/model-study/crop-field-edges/) · **Next:** [Tutorial 15: Can the crop confidence be trusted?](/tutorials/model-study/crop-confidence/)
+**Previous:** [Tutorial 13](/geoai/model-study/crop-field-edges/) · **Next:** [Tutorial 15: Can the crop confidence be trusted?](/geoai/model-study/crop-confidence/)
 {% endraw %}

@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "Multi-temporal crop mapping, and the band-order bug"
-permalink: /tutorials/model-study/crop-mapping-band-order/
+permalink: /geoai/model-study/crop-mapping-band-order/
+redirect_from: /tutorials/model-study/crop-mapping-band-order/
 description: "Fine-tune Prithvi-EO-2.0 on three HLS images from one growing season to map 13 crop and land-cover classes. Along the way, find and fix a bug in TerraTorch that scrambles the bands and dates, and measure what it cost."
 track: model-study
 number: 2
@@ -98,7 +99,7 @@ same, so selecting on 10% of the training chips did not inflate it.
 - **Easiest:** open water (0.68), corn (0.66), soybeans (0.62). **Hardest:** alfalfa (0.39), cotton (0.42),
   fallow/idle (0.43). The largest confusion is forest ↔ wetlands.
 - **The band-order fix is worth +0.046 mIoU**, more than twice the gain from a 300M → 600M encoder
-  ([Tutorial 3](/tutorials/model-study/backbone-comparison/)). Every class improves, most of all soybeans (+0.070) and corn (+0.059),
+  ([Tutorial 3](/geoai/model-study/backbone-comparison/)). Every class improves, most of all soybeans (+0.070) and corn (+0.059),
   the crops that depend on the seasonal trajectory.
 
 ![Band-order check](/assets/portfolio/tutorials/model-study--multicrop-model-comparison-figures-figC7-band-order-check.webp){: loading="lazy"}
@@ -138,5 +139,5 @@ logits = net(x, temporal_coords=tc, location_coords=loc).output
 - A data-loading bug cost 0.046 mIoU, more than doubling the model size gained.
 - The model depends on the time series (−0.20 to −0.28 mIoU with one date) but hardly on the date/location inputs (−0.005).
 
-**Previous:** [Tutorial 1](/tutorials/model-study/landslide-finetuning/) · **Next:** [Tutorial 3: Comparing four backbones](/tutorials/model-study/backbone-comparison/)
+**Previous:** [Tutorial 1](/geoai/model-study/landslide-finetuning/) · **Next:** [Tutorial 3: Comparing four backbones](/geoai/model-study/backbone-comparison/)
 {% endraw %}

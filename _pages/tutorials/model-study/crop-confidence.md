@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "Can the crop model's confidence be trusted?"
-permalink: /tutorials/model-study/crop-confidence/
+permalink: /geoai/model-study/crop-confidence/
+redirect_from: /tutorials/model-study/crop-confidence/
 description: "For every pixel, the crop model reports how sure it is of the class it picked. If that confidence tracks accuracy, it can tell users which pixels, and which chips, to check."
 track: model-study
 number: 15
@@ -29,7 +30,7 @@ compute: "CPU, under 1 minute"
 
 ## Background
 
-[Tutorial 11](/tutorials/model-study/landslide-confidence/) introduced reliability diagrams and ECE for a two-class model. With 13 classes,
+[Tutorial 11](/geoai/model-study/landslide-confidence/) introduced reliability diagrams and ECE for a two-class model. With 13 classes,
 the model outputs 13 probabilities per pixel; its **confidence** is the largest one, and the pixel is **correct** if
 that class matches the label. A calibrated model is right 70% of the time on pixels with confidence 0.7.
 
@@ -87,9 +88,9 @@ Average confidence per chip and correlate it with chip accuracy. Then ask how we
 
 ## Try it yourself
 
-1. Repeat the reliability diagram separately for edge and interior pixels (see [Tutorial 13](/tutorials/model-study/crop-field-edges/)).
+1. Repeat the reliability diagram separately for edge and interior pixels (see [Tutorial 13](/geoai/model-study/crop-field-edges/)).
    Is the over-confidence mainly at boundaries?
-2. Combine chip confidence and region ([Tutorial 14](/tutorials/model-study/crop-regions/)): are low-confidence chips concentrated in the
+2. Combine chip confidence and region ([Tutorial 14](/geoai/model-study/crop-regions/)): are low-confidence chips concentrated in the
    West and Northeast?
 
 ## Key takeaways
@@ -98,5 +99,5 @@ Average confidence per chip and correlate it with chip accuracy. Then ask how we
 - Confidence ranks pixels well: the top 50% are 89% accurate.
 - Chip mean confidence identifies the worst chips almost perfectly (AUROC 0.97).
 
-**Previous:** [Tutorial 14](/tutorials/model-study/crop-regions/) · **Next:** [Tutorial 16: Seed variance](/tutorials/model-study/seed-variance/)
+**Previous:** [Tutorial 14](/geoai/model-study/crop-regions/) · **Next:** [Tutorial 16: Seed variance](/geoai/model-study/seed-variance/)
 {% endraw %}

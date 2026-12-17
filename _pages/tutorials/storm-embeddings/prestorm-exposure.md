@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "Pre-storm embeddings as exposure features for outage forecasts"
-permalink: /tutorials/storm-embeddings/prestorm-exposure/
+permalink: /geoai/storm-embeddings/prestorm-exposure/
+redirect_from: /tutorials/storm-embeddings/prestorm-exposure/
 description: "Post-storm change only exists after landfall. A forecast needs information available *before* landfall. This tutorial asks whether the pre-storm embedding, a description of what is on the ground, explains outages beyond gust and beyond the exposure features an outage model already has."
 track: storm-embeddings
 number: 7
@@ -84,5 +85,5 @@ python 06_prestorm_exposure.py prithvi_eo_v2_300_tl 5      # 5 principal compone
 - They explain outages beyond gust within storms, but hurt prediction for a new storm with only three storms.
 - Evaluate forecast features with leave-one-storm-out, never only within the storms you trained on.
 
-**Previous:** [Tutorial 6](/tutorials/storm-embeddings/within-county-detail/) · **Next:** [Tutorial 8: Embeddings step by step](/tutorials/storm-embeddings/embeddings-step-by-step/)
+**Previous:** [Tutorial 6](/geoai/storm-embeddings/within-county-detail/) · **Next:** [Tutorial 8: Embeddings step by step](/geoai/storm-embeddings/embeddings-step-by-step/)
 {% endraw %}

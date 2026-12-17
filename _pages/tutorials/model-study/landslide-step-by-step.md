@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "The landslide model, step by step"
-permalink: /tutorials/model-study/landslide-step-by-step/
+permalink: /geoai/model-study/landslide-step-by-step/
+redirect_from: /tutorials/model-study/landslide-step-by-step/
 description: "Follow one Sentinel-2 tile through the fine-tuned Prithvi-EO-2.0-600M-TL model: bands in, patches, tokens inside the encoder, probabilities out, and a landslide map. Then see how the model does on all 800 test tiles."
 track: model-study
 number: 6
@@ -80,7 +81,7 @@ At threshold 0.5: precision 0.68, recall 0.53, F1 0.59 and IoU 0.42. Counted as 
 at least partly found; 20% of those under 0.1 ha and 98% of those over 4 ha.
 
 > **Note on panel (b).** The share of landslides found by size was computed at the validation-tuned threshold (0.325),
-> not at 0.5. [Tutorial 8](/tutorials/model-study/landslide-threshold/) shows both thresholds.
+> not at 0.5. [Tutorial 8](/geoai/model-study/landslide-threshold/) shows both thresholds.
 
 ## Step 6: Where it works and fails
 
@@ -105,5 +106,5 @@ riverbeds) are its main false alarms, and things smaller than a patch or two are
 - Landslide patches are already distinct inside the encoder, most clearly in the middle blocks.
 - Errors are mostly edges, thin parts and small landslides, plus bright bare ground.
 
-**Previous:** [Tutorial 5](/tutorials/model-study/baselines-label-efficiency/) · **Next:** [Tutorial 7: The crop model, step by step](/tutorials/model-study/crop-step-by-step/)
+**Previous:** [Tutorial 5](/geoai/model-study/baselines-label-efficiency/) · **Next:** [Tutorial 7: The crop model, step by step](/geoai/model-study/crop-step-by-step/)
 {% endraw %}

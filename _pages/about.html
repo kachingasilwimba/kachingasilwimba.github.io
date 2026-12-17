@@ -18,7 +18,7 @@ redirect_from:
         <p>I compared satellite images before and after three hurricanes, using a storm-free year to account for seasonal changes.</p>
         <p>For Michael, the biggest changes tended to occur where winds were strongest. For Ida and Laura, that relationship was much weaker.</p>
         <p>Could we forecast outages before landfall? When I trained on two storms and tested on the third, adding pre-storm satellite features lowered the average correlation between predicted and observed outages.</p>
-        <div class="links"><a class="link" href="{{ '/tutorials/storm-embeddings/michael-and-model-comparison/' | relative_url }}">Read the analysis <svg aria-hidden="true"><use href="#up"/></svg></a><a class="link" href="{{ '/tutorials/storm-embeddings/prestorm-exposure/' | relative_url }}">See the forecast test <svg aria-hidden="true"><use href="#up"/></svg></a></div>
+        <div class="links"><a class="link" href="{{ '/geoai/storm-embeddings/michael-and-model-comparison/' | relative_url }}">Read the analysis <svg aria-hidden="true"><use href="#up"/></svg></a><a class="link" href="{{ '/geoai/storm-embeddings/prestorm-exposure/' | relative_url }}">See the forecast test <svg aria-hidden="true"><use href="#up"/></svg></a></div>
       </div>
       <figure id="chart" class="chart" data-source="{{ '/assets/portfolio/tutorials/data/explorers.json' | relative_url }}">
         <div id="interactive-storms" hidden>
@@ -36,7 +36,7 @@ redirect_from:
         <a class="link" href="{{ '/assets/portfolio/tutorials/data/explorers.json' | relative_url }}">Source data (JSON) <svg aria-hidden="true"><use href="#up"/></svg></a>
         </details>
         </div>
-        <p id="chart-fallback">Explore the findings in the full study. <a href="{{ '/tutorials/storm-embeddings/michael-and-model-comparison/' | relative_url }}">Read the three-storm comparison</a></p>
+        <p id="chart-fallback">Explore the findings in the full study. <a href="{{ '/geoai/storm-embeddings/michael-and-model-comparison/' | relative_url }}">Read the three-storm comparison</a></p>
       </figure>
     </article>
     <article class="row" id="vegetation">
@@ -82,11 +82,11 @@ redirect_from:
           <figcaption>NASA HLS · Northern Mexico · 30 m pixels</figcaption>
         </figure>
       </div>
-      <div class="heading"><h3>From the tutorials</h3><a class="link" href="{{ '/tutorials/' | relative_url }}">{% assign total = 0 %}{% for track in site.data.tutorials.tracks %}{% assign total = total | plus: track.items.size %}{% endfor %}All {{ total }} tutorials <svg aria-hidden="true"><use href="#up"/></svg></a></div>
+      <div class="heading"><h3>From GeoAI Projects</h3><a class="link" href="{{ '/geoai/' | relative_url }}">{% assign total = 0 %}{% for track in site.data.tutorials.tracks %}{% assign total = total | plus: track.items.size %}{% endfor %}All {{ total }} lessons <svg aria-hidden="true"><use href="#up"/></svg></a></div>
       <div class="list">
-        <a href="{{ '/tutorials/model-study/landslide-threshold/' | relative_url }}"><span>Beginner</span><b>Why do landslide maps miss small landslides?</b><span>3 min <svg aria-hidden="true"><use href="#up"/></svg></span></a>
-        <a href="{{ '/tutorials/model-study/crop-mapping-band-order/' | relative_url }}"><span>Intermediate</span><b>How a data-loading bug changed a crop map</b><span>4 min <svg aria-hidden="true"><use href="#up"/></svg></span></a>
-        <a href="{{ '/tutorials/storm-embeddings/prestorm-exposure/' | relative_url }}"><span>Advanced</span><b>Can a model trained on two storms predict outages in a third?</b><span>3 min <svg aria-hidden="true"><use href="#up"/></svg></span></a>
+        <a href="{{ '/geoai/model-study/landslide-threshold/' | relative_url }}"><span>Beginner</span><b>Why do landslide maps miss small landslides?</b><span>3 min <svg aria-hidden="true"><use href="#up"/></svg></span></a>
+        <a href="{{ '/geoai/model-study/crop-mapping-band-order/' | relative_url }}"><span>Intermediate</span><b>How a data-loading bug changed a crop map</b><span>4 min <svg aria-hidden="true"><use href="#up"/></svg></span></a>
+        <a href="{{ '/geoai/storm-embeddings/prestorm-exposure/' | relative_url }}"><span>Advanced</span><b>Can a model trained on two storms predict outages in a third?</b><span>3 min <svg aria-hidden="true"><use href="#up"/></svg></span></a>
       </div>
     </div>
   </section>

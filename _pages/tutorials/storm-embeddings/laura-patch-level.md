@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "When clouds win: Hurricane Laura and the patch-level cloud mask"
-permalink: /tutorials/storm-embeddings/laura-patch-level/
+permalink: /geoai/storm-embeddings/laura-patch-level/
+redirect_from: /tutorials/storm-embeddings/laura-patch-level/
 description: "The whole-chip filter that worked for Ida leaves Laura's landfall parishes with no usable chip. Scoring parishes from individual 480 m patches that were clear in all four windows recovers them, and shows where the method's limits are."
 track: storm-embeddings
 number: 4
@@ -95,5 +96,5 @@ where cloud gaps were filled with the band mean. The robustness check also requi
 - Laura's footprint is visible only in the landfall core; no reliable parish-scale detection or dose–response.
 - Always check whether a null result is a coverage failure.
 
-**Previous:** [Tutorial 3](/tutorials/storm-embeddings/ida-detection/) · **Next:** [Tutorial 5: Michael, and 300M-TL vs 600M-TL](/tutorials/storm-embeddings/michael-and-model-comparison/)
+**Previous:** [Tutorial 3](/geoai/storm-embeddings/ida-detection/) · **Next:** [Tutorial 5: Michael, and 300M-TL vs 600M-TL](/geoai/storm-embeddings/michael-and-model-comparison/)
 {% endraw %}

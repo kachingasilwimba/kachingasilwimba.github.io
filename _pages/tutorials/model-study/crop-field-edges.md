@@ -1,7 +1,8 @@
 ---
 layout: tutorial
 title: "Field edges or real confusions?"
-permalink: /tutorials/model-study/crop-field-edges/
+permalink: /geoai/model-study/crop-field-edges/
+redirect_from: /tutorials/model-study/crop-field-edges/
 description: "Many crop-map errors sit on the border between two classes, where a 30 m pixel mixes both and the label itself is uncertain. Separating those from errors inside fields shows what the model really gets wrong."
 track: model-study
 number: 13
@@ -111,5 +112,5 @@ intervals. Repeat for the other Prithvi backbones.
 - 93% of errors are within 1 px of a label boundary; interior mIoU is 0.84.
 - Interior scores describe the easy 27% of pixels; report them alongside, not instead of, the overall score.
 
-**Previous:** [Tutorial 12](/tutorials/model-study/crop-dates/) · **Next:** [Tutorial 14: Accuracy across US regions](/tutorials/model-study/crop-regions/)
+**Previous:** [Tutorial 12](/geoai/model-study/crop-dates/) · **Next:** [Tutorial 14: Accuracy across US regions](/geoai/model-study/crop-regions/)
 {% endraw %}

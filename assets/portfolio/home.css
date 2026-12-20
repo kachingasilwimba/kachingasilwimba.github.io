@@ -1564,3 +1564,13 @@ footer .wrap {
     display: none !important;
   }
 }
+
+/* Role line under the name: break only between roles, and use one line where there is room */
+.intro .tag .roles span {
+  white-space: nowrap;
+}
+@media (min-width: 1131px) {
+  .intro .tag {
+    width: max-content;
+  }
+}

@@ -7,7 +7,7 @@ track: foundation-models
 number: 1
 source: https://github.com/kachingasilwimba/prithvi-vs-eo-foundation-models/blob/main/notebooks/flood_foundation_model_comparison.ipynb
 image: /assets/portfolio/tutorials/foundation-models--flood-mapping-01.webp
-minutes: 16
+minutes: 18
 level: "Intermediate"
 compute: "Training: 1 A100 GPU, minutes per run; notebook: CPU"
 ---
@@ -268,6 +268,27 @@ control (all chips, seed 0). Bands as for their Base versions (TerraMind 13 L1C 
 | DOFA-B | 123.766 | 6.085 | 0.052 | 4.146 |
 | DOFA-L | 352.602 | 8.508 | 0.075 | 10.030 |
 
+## Step 12 · Against the largest Prithvi: Prithvi-EO-2.0-600M-TL as reference
+
+Prithvi-EO-2.0-600M-TL (ViT-H, about 630 M encoder parameters, pretrained with time and location embeddings; its runs
+come from the Prithvi study with exactly this recipe and these label subsets) is the strongest Prithvi on the label-poor
+end of step 5. Here every model, including the size-matched TerraMind-L and DOFA-L, is compared with it instead of with
+Prithvi-300M: differences other − 600M-TL with the same two-level paired bootstrap.
+
+![Against the largest Prithvi: Prithvi-EO-2.0-600M-TL as reference](/assets/portfolio/tutorials/foundation-models--flood-mapping-11.webp){: loading="lazy"}
+
+| split | bolivia | test |
+|---|---|---|
+| DOFA-B | 0.0376 | -0.0152 |
+| DOFA-L | 0.0404 | -0.0153 |
+| Prithvi-300M | 0.0206 | -0.0018 |
+| ResNet-50 (ImageNet) | 0.0156 | -0.0261 |
+| SSL4EO ResNet-50 | 0.0303 | -0.0231 |
+| Satlas Swin-B | -0.1152 | -0.0181 |
+| TerraMind-B | 0.0309 | -0.0086 |
+| TerraMind-L | 0.0440 | -0.0053 |
+| U-Net (no pretraining) | 0.0314 | 0.0030 |
+
 ## Summary
 
 * **Test chips (10 flood events).** Best: U-Net (no pretraining) (0.828); within 0.01 of it: U-Net (no pretraining), Prithvi-600M-TL, Prithvi-300M. Prithvi-300M 0.823. Reliably above Prithvi-300M: none; reliably below: DOFA-B, Satlas Swin-B, SSL4EO ResNet-50, ResNet-50 (ImageNet).
@@ -284,6 +305,8 @@ control (all chips, seed 0). Bands as for their Base versions (TerraMind 13 L1C 
 * **Cost:** fastest to train U-Net (no pretraining) (5 min); Prithvi-300M 17 min.
 * **Size-matched, all chips, test chips:** TerraMind-L 0.820 (-0.004 vs Prithvi-300M [-0.013, +0.004]); DOFA-L 0.810 (-0.013 vs Prithvi-300M [-0.024, -0.006]); Large − Base: TerraMind-L +0.003 [-0.004, +0.010]; DOFA-L -0.000 [-0.005, +0.004].
 * **Size-matched, all chips, bolivia:** TerraMind-L 0.794 (+0.023 vs Prithvi-300M [-0.002, +0.068]); DOFA-L 0.791 (+0.020 vs Prithvi-300M [-0.008, +0.068]); Large − Base: TerraMind-L +0.013 [-0.007, +0.053]; DOFA-L +0.003 [-0.019, +0.027].
+* **Against Prithvi-600M-TL, all chips, test chips:** reliably above: none; reliably below: DOFA-B, Satlas Swin-B, SSL4EO ResNet-50, ResNet-50 (ImageNet), DOFA-L.
+* **Against Prithvi-600M-TL, all chips, bolivia:** reliably above: none; reliably below: Satlas Swin-B.
 
 ## Findings: size-matched models (Step 11)
 
@@ -303,4 +326,20 @@ control (all chips, seed 0). Bands as for their Base versions (TerraMind 13 L1C 
    (own − six +0.150 [+0.068, +0.265]; seed 0 only).
 5. **Cost.** The Large models train in 10 (TerraMind-L) and 9 min (DOFA-L) against
    17 min for Prithvi-300M, with about the same peak GPU memory (≈10 GB).
+
+<!-- findings600 -->
+## Findings: Prithvi-EO-2.0-600M-TL as reference (Step 12)
+
+1. **On floods the largest Prithvi is no better than Prithvi-300M.** With all chips it scores 0.825 on the
+   test chips (0.823 for 300M) and 0.750 on Bolivia (0.771); none of the six
+   600M-TL − 300M differences (3 label fractions × 2 splits) is reliable (largest: test at 10 %,
+   +0.008). Its Bolivia seeds spread widely
+   (0.750 ± 0.051 SD).
+2. **Nothing reliably beats 600M-TL on the test chips.** DOFA-B, DOFA-L, ResNet-50 (ImageNet), SSL4EO ResNet-50, Satlas Swin-B are reliably below it at every label fraction
+   (by 0.015-0.033); Prithvi-300M, TerraMind-B, TerraMind-L, U-Net (no pretraining) are level with it. The same models fall below Prithvi-300M, though against 300M
+   DOFA-B and Satlas Swin-B are reliably below at only some fractions. Water is mapped equally
+   well by both Prithvi sizes, TerraMind (either size) and a U-Net trained from scratch.
+3. **On the unseen Bolivia flood** only 3 differences are reliable: with 10 % of the chips
+   TerraMind-B (+0.031) and U-Net (no pretraining) (+0.053) are above 600M-TL, and Satlas
+   Swin-B with all chips is below it (-0.115). With 15 chips these are fragile.
 {% endraw %}

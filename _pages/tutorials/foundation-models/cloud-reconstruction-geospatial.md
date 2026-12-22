@@ -7,7 +7,7 @@ track: foundation-models
 number: 7
 source: https://github.com/kachingasilwimba/prithvi-vs-eo-foundation-models/blob/main/notebooks/cloud_reconstruction_geospatial.ipynb
 image: /assets/portfolio/tutorials/foundation-models--cloud-reconstruction-geospatial-01.webp
-minutes: 14
+minutes: 16
 level: "Advanced"
 compute: "Embeddings: 1 GPU; notebook: CPU"
 ---
@@ -35,7 +35,7 @@ patches. Here every hidden 480 m patch is put back on the map to ask **where** e
    the filled image keep the damage contrast that the real image shows?
 
 **Data.** The same test as the comparison notebook (Ida, Laura, Michael; 4 HLS tiles each; partly and fully hidden clear
-post-storm chips) with the same per-patch scores: three seeds of each encoder + the shared reconstruction head, and the four
+post-storm chips) with the same per-patch scores (Prithvi-600M-TL + head added as a second Prithvi): three seeds of each encoder + the shared reconstruction head, and the four
 reference methods. Per patch, `cloud_geo_layers.py` adds its position, county, main land cover (USDA Cropland Data
 Layer of the storm year, ≥ 60 % of the patch, else "mixed"), tree cover (USFS Tree Canopy Cover), highest gust (NOAA URMA,
 2.5 km, one day before to two days after landfall; only inside the storm's state, which the URMA file covers), distance to the NHC best track (HURDAT2), the US Forest Service
@@ -98,21 +98,27 @@ so here the same paired differences (method − Prithvi-300M-TL + head, per stor
 | 3 | Ida (2021) | full | Prithvi MAE decoder | 15.400000 | 9.6 | 20.8 | 6.0 | 25.5 | 82 | 306 | 1.7 | True |
 | 4 | Ida (2021) | full | TerraMind-L + head | 17.000000 | 15.3 | 18.8 | 14.5 | 19.4 | 82 | 306 | 1.4 | True |
 | 5 | Ida (2021) | full | DOFA-L + head | 56.000000 | 53.4 | 58.7 | 52.3 | 59.8 | 82 | 306 | 1.4 | True |
-| 9 | Ida (2021) | partial | Prithvi MAE decoder | -64.900002 | -67.7 | -62.1 | -68.9 | -61.3 | 82 | 306 | 1.4 | True |
-| 10 | Ida (2021) | partial | TerraMind-L + head | 19.000000 | 17.4 | 20.7 | 17.2 | 21.3 | 82 | 306 | 1.2 | True |
-| 11 | Ida (2021) | partial | DOFA-L + head | 64.800003 | 62.1 | 67.8 | 61.1 | 68.8 | 82 | 306 | 1.3 | True |
-| 15 | Laura (2020) | full | Prithvi MAE decoder | 39.599998 | 30.7 | 49.8 | 25.2 | 55.4 | 59 | 178 | 1.6 | True |
-| 16 | Laura (2020) | full | TerraMind-L + head | 19.799999 | 17.2 | 22.3 | 17.1 | 22.9 | 59 | 178 | 1.1 | True |
-| 17 | Laura (2020) | full | DOFA-L + head | 62.200001 | 58.1 | 66.4 | 55.5 | 68.9 | 59 | 178 | 1.6 | True |
-| 21 | Laura (2020) | partial | Prithvi MAE decoder | -68.900002 | -74.3 | -64.0 | -75.2 | -62.9 | 58 | 178 | 1.2 | True |
-| 22 | Laura (2020) | partial | TerraMind-L + head | 21.600000 | 19.3 | 24.1 | 19.3 | 24.2 | 58 | 178 | 1.0 | True |
-| 23 | Laura (2020) | partial | DOFA-L + head | 68.000000 | 64.6 | 71.3 | 61.9 | 73.8 | 58 | 178 | 1.8 | True |
-| 27 | Michael (2018) | full | Prithvi MAE decoder | 36.700001 | 32.1 | 41.5 | 27.2 | 45.5 | 102 | 545 | 1.9 | True |
-| 28 | Michael (2018) | full | TerraMind-L + head | 17.299999 | 16.0 | 18.6 | 15.1 | 19.4 | 102 | 545 | 1.7 | True |
-| 29 | Michael (2018) | full | DOFA-L + head | 59.200001 | 56.6 | 61.6 | 54.4 | 64.1 | 102 | 545 | 1.9 | True |
-| 33 | Michael (2018) | partial | Prithvi MAE decoder | -62.799999 | -65.2 | -60.8 | -66.8 | -58.5 | 101 | 545 | 1.9 | True |
-| 34 | Michael (2018) | partial | TerraMind-L + head | 18.900000 | 17.9 | 19.9 | 16.9 | 21.0 | 101 | 545 | 2.0 | True |
-| 35 | Michael (2018) | partial | DOFA-L + head | 72.599998 | 70.3 | 75.3 | 67.5 | 77.9 | 101 | 545 | 2.1 | True |
+| 6 | Ida (2021) | full | Prithvi-600M-TL + head | -5.000000 | -6.3 | -3.7 | -7.2 | -2.6 | 82 | 306 | 1.7 | True |
+| 10 | Ida (2021) | partial | Prithvi MAE decoder | -64.900002 | -67.7 | -62.1 | -68.9 | -61.3 | 82 | 306 | 1.4 | True |
+| 11 | Ida (2021) | partial | TerraMind-L + head | 19.000000 | 17.4 | 20.7 | 17.2 | 21.3 | 82 | 306 | 1.2 | True |
+| 12 | Ida (2021) | partial | DOFA-L + head | 64.800003 | 62.1 | 67.8 | 61.1 | 68.8 | 82 | 306 | 1.3 | True |
+| 13 | Ida (2021) | partial | Prithvi-600M-TL + head | -1.300000 | -2.7 | 0.1 | -3.6 | 1.5 | 82 | 306 | 1.8 | False |
+| 17 | Laura (2020) | full | Prithvi MAE decoder | 39.599998 | 30.7 | 49.8 | 25.2 | 55.4 | 59 | 178 | 1.6 | True |
+| 18 | Laura (2020) | full | TerraMind-L + head | 19.799999 | 17.2 | 22.3 | 17.1 | 22.9 | 59 | 178 | 1.1 | True |
+| 19 | Laura (2020) | full | DOFA-L + head | 62.200001 | 58.1 | 66.4 | 55.5 | 68.9 | 59 | 178 | 1.6 | True |
+| 20 | Laura (2020) | full | Prithvi-600M-TL + head | -3.800000 | -5.7 | -1.9 | -5.9 | -1.5 | 59 | 178 | 1.2 | True |
+| 24 | Laura (2020) | partial | Prithvi MAE decoder | -68.900002 | -74.3 | -64.0 | -75.2 | -62.9 | 58 | 178 | 1.2 | True |
+| 25 | Laura (2020) | partial | TerraMind-L + head | 21.600000 | 19.3 | 24.1 | 19.3 | 24.2 | 58 | 178 | 1.0 | True |
+| 26 | Laura (2020) | partial | DOFA-L + head | 68.000000 | 64.6 | 71.3 | 61.9 | 73.8 | 58 | 178 | 1.8 | True |
+| 27 | Laura (2020) | partial | Prithvi-600M-TL + head | -1.500000 | -3.3 | 0.4 | -3.7 | 0.5 | 58 | 178 | 1.1 | False |
+| 31 | Michael (2018) | full | Prithvi MAE decoder | 36.700001 | 32.1 | 41.5 | 27.2 | 45.5 | 102 | 545 | 1.9 | True |
+| 32 | Michael (2018) | full | TerraMind-L + head | 17.299999 | 16.0 | 18.6 | 15.1 | 19.4 | 102 | 545 | 1.7 | True |
+| 33 | Michael (2018) | full | DOFA-L + head | 59.200001 | 56.6 | 61.6 | 54.4 | 64.1 | 102 | 545 | 1.9 | True |
+| 34 | Michael (2018) | full | Prithvi-600M-TL + head | -6.500000 | -7.5 | -5.6 | -7.6 | -5.4 | 102 | 545 | 1.1 | True |
+| 38 | Michael (2018) | partial | Prithvi MAE decoder | -62.799999 | -65.2 | -60.8 | -66.8 | -58.5 | 101 | 545 | 1.9 | True |
+| 39 | Michael (2018) | partial | TerraMind-L + head | 18.900000 | 17.9 | 19.9 | 16.9 | 21.0 | 101 | 545 | 2.0 | True |
+| 40 | Michael (2018) | partial | DOFA-L + head | 72.599998 | 70.3 | 75.3 | 67.5 | 77.9 | 101 | 545 | 2.1 | True |
+| 41 | Michael (2018) | partial | Prithvi-600M-TL + head | -3.500000 | -4.2 | -2.7 | -4.5 | -2.3 | 101 | 545 | 1.4 | True |
 
 ## Step 4 · Error and distance to visible ground (partly hidden chips)
 
@@ -126,6 +132,7 @@ could see in the post-storm target image. Distance 1 = next to visible ground; 4
 | Copy before-image | 284.0 | 278.0 | 279.0 | 266.0 | 267.0 |
 | DOFA-L + head | 294.0 | 292.0 | 296.0 | 287.0 | 285.0 |
 | Prithvi-300M-TL + head | 221.0 | 225.0 | 229.0 | 226.0 | 227.0 |
+| Prithvi-600M-TL + head | 219.0 | 222.0 | 227.0 | 223.0 | 222.0 |
 | Prithvi MAE decoder | 143.0 | 169.0 | 179.0 | 180.0 | 185.0 |
 | TerraMind-L + head | 242.0 | 243.0 | 248.0 | 242.0 | 240.0 |
 
@@ -136,16 +143,16 @@ patch; otherwise "mixed"). Both hiding scenarios pooled. Classes with fewer than
 
 ![Error by land cover](/assets/portfolio/tutorials/foundation-models--cloud-reconstruction-geospatial-05.webp){: loading="lazy"}
 
-| method | Copy before-image | Colour-matched before | Similar land | Prithvi MAE decoder | Prithvi-300M-TL + head | TerraMind-L + head | DOFA-L + head |
-|---|---|---|---|---|---|---|---|
-| woody wetland | 206.0 | 180.0 | 176.0 | 169.0 | 163.0 | 174.0 | 210.0 |
-| forest | 188.0 | 171.0 | 169.0 | 166.0 | 175.0 | 190.0 | 228.0 |
-| pasture, hay, grass | 257.0 | 246.0 | 244.0 | 229.0 | 249.0 | 271.0 | 318.0 |
-| mixed | 278.0 | 257.0 | 258.0 | 241.0 | 252.0 | 273.0 | 323.0 |
-| marsh | 346.0 | 325.0 | 323.0 | 286.0 | 314.0 | 343.0 | 384.0 |
-| developed | 204.0 | 202.0 | 196.0 | 279.0 | 333.0 | 362.0 | 397.0 |
-| crop | 547.0 | 497.0 | 505.0 | 402.0 | 388.0 | 414.0 | 470.0 |
-| other | 907.0 | 797.0 | 825.0 | 664.0 | 605.0 | 626.0 | 623.0 |
+| method | Copy before-image | Colour-matched before | Similar land | Prithvi MAE decoder | Prithvi-300M-TL + head | TerraMind-L + head | DOFA-L + head | Prithvi-600M-TL + head |
+|---|---|---|---|---|---|---|---|---|
+| woody wetland | 206.0 | 180.0 | 176.0 | 169.0 | 163.0 | 174.0 | 210.0 | 158.0 |
+| forest | 188.0 | 171.0 | 169.0 | 166.0 | 175.0 | 190.0 | 228.0 | 172.0 |
+| pasture, hay, grass | 257.0 | 246.0 | 244.0 | 229.0 | 249.0 | 271.0 | 318.0 | 247.0 |
+| mixed | 278.0 | 257.0 | 258.0 | 241.0 | 252.0 | 273.0 | 323.0 | 245.0 |
+| marsh | 346.0 | 325.0 | 323.0 | 286.0 | 314.0 | 343.0 | 384.0 | 324.0 |
+| developed | 204.0 | 202.0 | 196.0 | 279.0 | 333.0 | 362.0 | 397.0 | 329.0 |
+| crop | 547.0 | 497.0 | 505.0 | 402.0 | 388.0 | 414.0 | 470.0 | 386.0 |
+| other | 907.0 | 797.0 | 825.0 | 664.0 | 605.0 | 626.0 | 623.0 | 619.0 |
 
 ## Step 6 · Storm exposure: gust, distance to the track, and recovered damage
 
@@ -161,6 +168,7 @@ NDVI_true), median per gust class, both scenarios. 0 = the fill shows the pre-st
 | Copy before-image | 222.0 | 256.0 | 268.0 | 246.0 | 297.0 |
 | DOFA-L + head | 278.0 | 305.0 | 291.0 | 256.0 | 310.0 |
 | Prithvi-300M-TL + head | 216.0 | 247.0 | 235.0 | 211.0 | 262.0 |
+| Prithvi-600M-TL + head | 212.0 | 242.0 | 228.0 | 204.0 | 259.0 |
 | Prithvi MAE decoder | 237.0 | 262.0 | 259.0 | 244.0 | 299.0 |
 | TerraMind-L + head | 235.0 | 266.0 | 251.0 | 224.0 | 277.0 |
 
@@ -187,6 +195,7 @@ real post-storm image. A method that keeps the damage shows a contrast as negati
 | DOFA-L + head | 0.41 | 0.19 | 0.08 | 0.30 |
 | Prithvi MAE decoder | 0.29 | 0.32 | 0.34 | 0.31 |
 | Prithvi-300M-TL + head | 0.25 | 0.67 | 0.71 | 0.44 |
+| Prithvi-600M-TL + head | 0.42 | 0.66 | 0.56 | 0.54 |
 | Real post-storm image | 1.00 | 1.00 | 1.00 | 1.00 |
 | TerraMind-L + head | 0.32 | 0.84 | 0.69 | 0.50 |
 
@@ -194,16 +203,20 @@ real post-storm image. A method that keeps the damage shows a contrast as negati
 |---|---|---|---|---|---|
 | 2 | ida2021 | TerraMind-L + head | -0.002 | -0.006 | 0.002 |
 | 3 | ida2021 | DOFA-L + head | -0.005 | -0.012 | 0.003 |
-| 4 | ida2021 | Prithvi MAE decoder | -0.001 | -0.007 | 0.005 |
-| 8 | laura2020 | TerraMind-L + head | -0.005 | -0.013 | 0.004 |
-| 9 | laura2020 | DOFA-L + head | 0.013 | 0.005 | 0.024 |
-| 10 | laura2020 | Prithvi MAE decoder | 0.009 | -0.000 | 0.018 |
-| 14 | michael2018 | TerraMind-L + head | 0.001 | -0.010 | 0.010 |
-| 15 | michael2018 | DOFA-L + head | 0.036 | -0.004 | 0.046 |
-| 16 | michael2018 | Prithvi MAE decoder | 0.021 | 0.014 | 0.031 |
-| 20 | pooled | TerraMind-L + head | -0.002 | -0.006 | 0.001 |
-| 21 | pooled | DOFA-L + head | 0.005 | -0.004 | 0.016 |
-| 22 | pooled | Prithvi MAE decoder | 0.005 | -0.001 | 0.010 |
+| 4 | ida2021 | Prithvi-600M-TL + head | -0.005 | -0.012 | 0.002 |
+| 5 | ida2021 | Prithvi MAE decoder | -0.001 | -0.007 | 0.005 |
+| 9 | laura2020 | TerraMind-L + head | -0.005 | -0.013 | 0.004 |
+| 10 | laura2020 | DOFA-L + head | 0.013 | 0.005 | 0.024 |
+| 11 | laura2020 | Prithvi-600M-TL + head | 0.000 | -0.003 | 0.004 |
+| 12 | laura2020 | Prithvi MAE decoder | 0.009 | -0.000 | 0.018 |
+| 16 | michael2018 | TerraMind-L + head | 0.001 | -0.010 | 0.010 |
+| 17 | michael2018 | DOFA-L + head | 0.036 | -0.004 | 0.046 |
+| 18 | michael2018 | Prithvi-600M-TL + head | 0.008 | 0.004 | 0.015 |
+| 19 | michael2018 | Prithvi MAE decoder | 0.021 | 0.014 | 0.031 |
+| 23 | pooled | TerraMind-L + head | -0.002 | -0.006 | 0.001 |
+| 24 | pooled | DOFA-L + head | 0.005 | -0.004 | 0.016 |
+| 25 | pooled | Prithvi-600M-TL + head | -0.004 | -0.010 | 0.002 |
+| 26 | pooled | Prithvi MAE decoder | 0.005 | -0.001 | 0.010 |
 
 ## Findings
 
@@ -241,4 +254,23 @@ real post-storm image. A method that keeps the damage shows a contrast as negati
 
 **Caveats.** Gust and track distance are tied to place, so their curves also reflect land cover. Twenty-kilometre blocks
 remove most but not all spatial dependence. The survey labels whole polygons, not single patches.
+
+<!-- findings600 -->
+## Findings: Prithvi-EO-2.0-600M-TL as a second reference
+
+1. **Its small advantage over 300M-TL survives the block bootstrap.** Fully hidden chips: -6.5 to
+   -3.8 RMSE, reliable in all three storms. Partly hidden chips: -3.5 to -1.3, reliable only
+   in Michael. Resampling 20 km blocks instead of chips changes none of these verdicts.
+2. **It holds on the common land covers, not on all.** 600M-TL is reliably better on mixed patches, woody wetland, forest and
+   crops (-6.8 to -3.0), level on pasture, developed land and marsh, and
+   reliably worse on the rare "other" class (+13.7, 1,801 patches).
+3. **No dependence on the storm.** Its mean error is below 300M-TL's in every gust, track-distance and
+   distance-to-visible-ground class. The share of real NDVI loss it reproduces is about the same
+   (0.51-0.58 vs 0.50-0.56).
+4. **Forest-damage survey: no reliable overall gain.** The fills keep 54% of the real damaged-undamaged
+   contrast against 44% for 300M-TL, but the pooled difference includes zero, and in Michael 600M-TL keeps
+   reliably less.
+
+**Caveat.** 600M-TL's head works on a finer token grid (14 px instead of 16 px), so the gain may come from the grid rather than
+from the larger encoder.
 {% endraw %}

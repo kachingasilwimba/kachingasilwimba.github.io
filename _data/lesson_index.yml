@@ -11,7 +11,7 @@ series:
   foundation-models:
     title: Prithvi vs other foundation models
     short: Model comparison
-    description: Train Prithvi-EO-2.0 against TerraMind, DOFA, Satlas and SSL4EO with the same recipe. See where Prithvi leads, where it ties, and where a U-Net trained from scratch does just as well.
+    description: Train Prithvi-EO-2.0 against TerraMind, DOFA, Satlas and SSL4EO with the same recipe. See where Prithvi leads, where it ties, where a U-Net trained from scratch does just as well, and how far each model’s uncertainty can be trusted.
 charts:
   - id: threshold
     name: Landslide threshold

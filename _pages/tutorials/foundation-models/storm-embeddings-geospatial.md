@@ -7,7 +7,7 @@ track: foundation-models
 number: 5
 source: https://github.com/kachingasilwimba/prithvi-vs-eo-foundation-models/blob/main/notebooks/storm_embedding_geospatial.ipynb
 image: /assets/portfolio/tutorials/foundation-models--storm-embeddings-geospatial-01.webp
-minutes: 15
+minutes: 17
 level: "Advanced"
 compute: "Embeddings: 1 GPU; notebook: CPU"
 ---
@@ -22,7 +22,7 @@ compute: "Embeddings: 1 GPU; notebook: CPU"
 
 ## The question and the set-up
 
-[storm embedding comparison](/geoai/foundation-models/storm-embeddings/) compared the three encoders over whole parishes/counties (36-62 per storm), which is
+[storm embedding comparison](/geoai/foundation-models/storm-embeddings/) compared the encoders over whole parishes/counties (36-62 per storm), which is
 the scale of the outage data but leaves few units and wide intervals. This notebook uses the **hundreds of thousands of
 480 m patches** behind those parish scores and asks five questions with independent, finer data:
 
@@ -39,7 +39,8 @@ storm-free baseline year); per patch and encoder, storm effect = (1 − cos(pre,
 baseline year). Good patches: ≥ 90 % clear in all four windows, < 30 % water, inside a county of the storm's state; all tiles of each
 storm. Only the forest-survey test (Step 3) also uses good patches outside the state (the URMA gust file covers the state
 only, the survey does not need it): all of Michael's survey-mapped damage lies in south-west Georgia.
-Prithvi-EO-2.0-300M-TL comes from the storm study; TerraMind-1.0-large and DOFA-large from `storm_embed.py`. Added per
+Prithvi-EO-2.0-300M-TL and -600M-TL come from the storm study (600M-TL's 14 px patches are area-averaged onto the same
+480 m grid); TerraMind-1.0-large and DOFA-large from `storm_embed.py`. Added per
 patch (`storm_geo_layers.py`): NOAA URMA highest gust (2.5 km, one day before to two days after landfall), distance to the
 NHC best track, USFS tree cover, USDA Cropland Data Layer land cover (four tiles per storm), USFS Region 8 aerial damage
 survey of the storm year, NDVI change.
@@ -67,15 +68,15 @@ spared counties is removed and only local variation is left).
 
 ![Storm effect against the local gust](/assets/portfolio/tutorials/foundation-models--storm-embeddings-geospatial-01.webp){: loading="lazy"}
 
-|  | signal | Prithvi-300M-TL | TerraMind-L | DOFA-L | NDVI loss (no model) |
-|---|---|---|---|---|---|
-| storm | within_county |  |  |  |  |
-| Ida (2021) | False | 0.05 | -0.04 | -0.07 | 0.39 |
-| True | -0.01 | -0.01 | -0.03 | 0.04 |  |
-| Laura (2020) | False | 0.25 | 0.24 | 0.16 | 0.16 |
-| True | 0.13 | 0.12 | 0.03 | 0.14 |  |
-| Michael (2018) | False | 0.45 | 0.44 | 0.39 | 0.37 |
-| True | 0.04 | 0.01 | -0.06 | 0.03 |  |
+|  | signal | Prithvi-300M-TL | TerraMind-L | DOFA-L | Prithvi-600M-TL | NDVI loss (no model) |
+|---|---|---|---|---|---|---|
+| storm | within_county |  |  |  |  |  |
+| Ida (2021) | False | 0.05 | -0.04 | -0.07 | 0.02 | 0.39 |
+| True | -0.01 | -0.01 | -0.03 | -0.01 | 0.04 |  |
+| Laura (2020) | False | 0.25 | 0.24 | 0.16 | 0.27 | 0.16 |
+| True | 0.13 | 0.12 | 0.03 | 0.11 | 0.14 |  |
+| Michael (2018) | False | 0.45 | 0.44 | 0.39 | 0.43 | 0.37 |
+| True | 0.04 | 0.01 | -0.06 | 0.02 | 0.03 |  |
 
 ## Step 2 · Distance to the track
 
@@ -89,6 +90,7 @@ from the eye; a damage signal should do the same, and not before the noise floor
 | DOFA-L | -0.07 | 0.44 | 0.35 |
 | NDVI loss (no model) | 0.65 | 0.04 | 0.25 |
 | Prithvi-300M-TL | 0.48 | 0.60 | 0.71 |
+| Prithvi-600M-TL | 0.39 | 0.66 | 0.72 |
 | TerraMind-L | 0.07 | 0.50 | 0.34 |
 
 ## Step 3 · Forest damage mapped by the US Forest Service
@@ -109,18 +111,18 @@ clouds). The storm effect already subtracts each patch's baseline-year change, s
 
 ![Forest damage mapped by the US Forest Service](/assets/portfolio/tutorials/foundation-models--storm-embeddings-geospatial-03.webp){: loading="lazy"}
 
-|  | signal | Prithvi-300M-TL | TerraMind-L | DOFA-L | NDVI loss (no model) |
-|---|---|---|---|---|---|
-| storm | year |  |  |  |  |
-| Ida (2021) | baseline | 0.718 | 0.773 | 0.745 | 0.480 |
-| storm | 0.696 | 0.504 | 0.474 | 0.932 |  |
-| storm_only | 0.860 | 0.767 | 0.724 | 0.946 |  |
-| Laura (2020) | baseline | 0.532 | 0.516 | 0.497 | 0.436 |
-| storm | 0.657 | 0.655 | 0.645 | 0.749 |  |
-| storm_only | 0.788 | 0.738 | 0.688 | 0.748 |  |
-| Michael (2018) | baseline | 0.730 | 0.678 | 0.596 | 0.824 |
-| storm | 0.840 | 0.721 | 0.623 | 0.824 |  |
-| storm_only | 0.938 | 0.851 | 0.717 | 0.951 |  |
+|  | signal | Prithvi-300M-TL | TerraMind-L | DOFA-L | Prithvi-600M-TL | NDVI loss (no model) |
+|---|---|---|---|---|---|---|
+| storm | year |  |  |  |  |  |
+| Ida (2021) | baseline | 0.718 | 0.773 | 0.745 | 0.736 | 0.480 |
+| storm | 0.696 | 0.504 | 0.474 | 0.651 | 0.932 |  |
+| storm_only | 0.860 | 0.767 | 0.724 | 0.845 | 0.946 |  |
+| Laura (2020) | baseline | 0.532 | 0.516 | 0.497 | 0.556 | 0.436 |
+| storm | 0.657 | 0.655 | 0.645 | 0.632 | 0.749 |  |
+| storm_only | 0.788 | 0.738 | 0.688 | 0.774 | 0.748 |  |
+| Michael (2018) | baseline | 0.730 | 0.678 | 0.596 | 0.759 | 0.824 |
+| storm | 0.840 | 0.721 | 0.623 | 0.812 | 0.824 |  |
+| storm_only | 0.938 | 0.851 | 0.717 | 0.936 | 0.951 |  |
 
 ## Step 4 · Placebo: the same tests without a hurricane
 
@@ -139,15 +141,18 @@ depend on the choice of baseline year.
 | 0 | Ida (2021) | DOFA-L | 0.343 | 0.280 | -0.069 | -0.412 |
 | 1 | Ida (2021) | NDVI loss (no model) | 0.013 | 0.597 | 0.393 | 0.380 |
 | 2 | Ida (2021) | Prithvi-300M-TL | 0.313 | 0.380 | 0.048 | -0.265 |
-| 3 | Ida (2021) | TerraMind-L | 0.303 | 0.292 | -0.040 | -0.343 |
-| 4 | Laura (2020) | DOFA-L | 0.038 | 0.215 | 0.157 | 0.119 |
-| 5 | Laura (2020) | NDVI loss (no model) | 0.052 | 0.276 | 0.164 | 0.112 |
-| 6 | Laura (2020) | Prithvi-300M-TL | 0.131 | 0.400 | 0.254 | 0.123 |
-| 7 | Laura (2020) | TerraMind-L | 0.086 | 0.338 | 0.244 | 0.157 |
-| 8 | Michael (2018) | DOFA-L | -0.405 | -0.086 | 0.385 | 0.790 |
-| 9 | Michael (2018) | NDVI loss (no model) | -0.010 | 0.314 | 0.373 | 0.384 |
-| 10 | Michael (2018) | Prithvi-300M-TL | -0.318 | 0.078 | 0.455 | 0.773 |
-| 11 | Michael (2018) | TerraMind-L | -0.399 | -0.028 | 0.435 | 0.834 |
+| 3 | Ida (2021) | Prithvi-600M-TL | 0.325 | 0.357 | 0.017 | -0.308 |
+| 4 | Ida (2021) | TerraMind-L | 0.303 | 0.292 | -0.040 | -0.343 |
+| 5 | Laura (2020) | DOFA-L | 0.038 | 0.215 | 0.157 | 0.119 |
+| 6 | Laura (2020) | NDVI loss (no model) | 0.052 | 0.276 | 0.164 | 0.112 |
+| 7 | Laura (2020) | Prithvi-300M-TL | 0.131 | 0.400 | 0.254 | 0.123 |
+| 8 | Laura (2020) | Prithvi-600M-TL | 0.058 | 0.353 | 0.271 | 0.213 |
+| 9 | Laura (2020) | TerraMind-L | 0.086 | 0.338 | 0.244 | 0.157 |
+| 10 | Michael (2018) | DOFA-L | -0.405 | -0.086 | 0.385 | 0.790 |
+| 11 | Michael (2018) | NDVI loss (no model) | -0.010 | 0.314 | 0.373 | 0.384 |
+| 12 | Michael (2018) | Prithvi-300M-TL | -0.318 | 0.078 | 0.455 | 0.773 |
+| 13 | Michael (2018) | Prithvi-600M-TL | -0.354 | 0.010 | 0.426 | 0.780 |
+| 14 | Michael (2018) | TerraMind-L | -0.399 | -0.028 | 0.435 | 0.834 |
 
 ## Step 5 · False alarms by land cover
 
@@ -158,23 +163,23 @@ cover shows which covers change on their own (harvest).
 
 ![False alarms by land cover](/assets/portfolio/tutorials/foundation-models--storm-embeddings-geospatial-05.webp){: loading="lazy"}
 
-|  | signal | Prithvi-300M-TL | TerraMind-L | DOFA-L | NDVI loss (no model) |
-|---|---|---|---|---|---|
-| gust_third | cover |  |  |  |  |
-| high | crop | 0.08 | 0.07 | 0.08 | -0.08 |
-| developed | 0.26 | 0.05 | 0.22 | 0.04 |  |
-| forest | 0.49 | 0.29 | 0.31 | 0.18 |  |
-| marsh | 1.16 | 0.49 | 0.20 | 0.77 |  |
-| mixed | 0.58 | 0.27 | 0.26 | 0.25 |  |
-| pasture, hay, grass | 0.87 | 0.35 | 0.25 | 0.45 |  |
-| woody wetland | 0.55 | 0.26 | 0.19 | 0.21 |  |
-| low | crop | -0.48 | -0.22 | -0.09 | -0.14 |
-| developed | -0.09 | -0.04 | -0.02 | 0.02 |  |
-| forest | 0.07 | 0.11 | 0.12 | 0.00 |  |
-| marsh | 0.16 | -0.05 | -0.10 | 0.11 |  |
-| mixed | -0.04 | 0.01 | 0.03 | -0.02 |  |
-| pasture, hay, grass | -0.10 | -0.05 | 0.02 | -0.05 |  |
-| woody wetland | -0.26 | -0.26 | -0.29 | 0.02 |  |
+|  | signal | Prithvi-300M-TL | TerraMind-L | DOFA-L | Prithvi-600M-TL | NDVI loss (no model) |
+|---|---|---|---|---|---|---|
+| gust_third | cover |  |  |  |  |  |
+| high | crop | 0.08 | 0.07 | 0.08 | 0.14 | -0.08 |
+| developed | 0.26 | 0.05 | 0.22 | 0.26 | 0.04 |  |
+| forest | 0.49 | 0.29 | 0.31 | 0.48 | 0.18 |  |
+| marsh | 1.16 | 0.49 | 0.20 | 1.12 | 0.77 |  |
+| mixed | 0.58 | 0.27 | 0.26 | 0.58 | 0.25 |  |
+| pasture, hay, grass | 0.87 | 0.35 | 0.25 | 0.88 | 0.45 |  |
+| woody wetland | 0.55 | 0.26 | 0.19 | 0.53 | 0.21 |  |
+| low | crop | -0.48 | -0.22 | -0.09 | -0.43 | -0.14 |
+| developed | -0.09 | -0.04 | -0.02 | -0.09 | 0.02 |  |
+| forest | 0.07 | 0.11 | 0.12 | 0.09 | 0.00 |  |
+| marsh | 0.16 | -0.05 | -0.10 | 0.12 | 0.11 |  |
+| mixed | -0.04 | 0.01 | 0.03 | -0.01 | -0.02 |  |
+| pasture, hay, grass | -0.10 | -0.05 | 0.02 | -0.08 | -0.05 |  |
+| woody wetland | -0.26 | -0.26 | -0.29 | -0.31 | 0.02 |  |
 
 ## Step 6 · Spatial structure and the share of the signal that is local
 
@@ -188,44 +193,54 @@ lies **within** counties (the part a county-level outage model cannot see). Gust
 | DOFA-L | 0.64 | 0.57 | 0.60 | 0.56 | 0.58 | 0.66 |
 | NDVI loss (no model) | 0.63 | 0.31 | 0.14 | 0.57 | 0.88 | 0.92 |
 | Prithvi-300M-TL | 0.64 | 0.62 | 0.60 | 0.61 | 0.61 | 0.65 |
+| Prithvi-600M-TL | 0.64 | 0.62 | 0.60 | 0.62 | 0.61 | 0.66 |
 | TerraMind-L | 0.65 | 0.60 | 0.64 | 0.55 | 0.60 | 0.62 |
 | gust (URMA) | 0.99 | 0.98 | 0.99 | 0.04 | 0.11 | 0.05 |
 
 ## Step 7 · Scoreboard: is any encoder better than Prithvi?
 
 Every test above, per storm: the encoder's value minus Prithvi-300M-TL's with its paired 95 % block-bootstrap interval.
+A second table repeats the scoreboard with Prithvi-EO-2.0-600M-TL as the reference.
 "better" / "worse" only when the interval excludes zero (higher ρ / AUC / near-minus-far is better).
+
+| verdict | better than Prithvi-600M-TL | no clear difference | worse than Prithvi-600M-TL |
+|---|---|---|---|
+| DOFA-L | 0 | 4 | 17 |
+| NDVI loss (no model) | 10 | 8 | 3 |
+| Prithvi-300M-TL | 15 | 5 | 1 |
+| TerraMind-L | 2 | 8 | 11 |
 
 | verdict | better than Prithvi | no clear difference | worse than Prithvi |
 |---|---|---|---|
 | DOFA-L | 0 | 3 | 18 |
 | NDVI loss (no model) | 8 | 9 | 4 |
+| Prithvi-600M-TL | 1 | 5 | 15 |
 | TerraMind-L | 0 | 9 | 12 |
 
-|  | signal | DOFA-L | NDVI loss (no model) | TerraMind-L |
-|---|---|---|---|---|
-| test | storm |  |  |  |
-| forest survey AUC | Ida (2021) | worse than Prithvi | better than Prithvi | worse than Prithvi |
-| Laura (2020) | no clear difference | better than Prithvi | no clear difference |  |
-| Michael (2018) | worse than Prithvi | no clear difference | worse than Prithvi |  |
-| forest survey AUC, storm-year change alone | Ida (2021) | worse than Prithvi | better than Prithvi | worse than Prithvi |
-| Laura (2020) | worse than Prithvi | worse than Prithvi | worse than Prithvi |  |
-| Michael (2018) | worse than Prithvi | no clear difference | worse than Prithvi |  |
-| near (<50 km) − far (>100 km) | Ida (2021) | worse than Prithvi | no clear difference | worse than Prithvi |
-| Laura (2020) | worse than Prithvi | worse than Prithvi | no clear difference |  |
-| Michael (2018) | worse than Prithvi | worse than Prithvi | worse than Prithvi |  |
-| ρ with gust, overall | Ida (2021) | worse than Prithvi | better than Prithvi | worse than Prithvi |
-| Laura (2020) | worse than Prithvi | no clear difference | no clear difference |  |
-| Michael (2018) | worse than Prithvi | no clear difference | no clear difference |  |
-| ρ with gust, overall, storm-year change alone | Ida (2021) | worse than Prithvi | better than Prithvi | worse than Prithvi |
-| Laura (2020) | worse than Prithvi | worse than Prithvi | worse than Prithvi |  |
-| Michael (2018) | worse than Prithvi | better than Prithvi | worse than Prithvi |  |
-| ρ with gust, within counties | Ida (2021) | no clear difference | no clear difference | no clear difference |
-| Laura (2020) | worse than Prithvi | no clear difference | no clear difference |  |
-| Michael (2018) | worse than Prithvi | no clear difference | no clear difference |  |
-| ρ with gust, within counties, storm-year change alone | Ida (2021) | worse than Prithvi | no clear difference | no clear difference |
-| Laura (2020) | no clear difference | better than Prithvi | no clear difference |  |
-| Michael (2018) | worse than Prithvi | better than Prithvi | worse than Prithvi |  |
+|  | signal | DOFA-L | NDVI loss (no model) | Prithvi-600M-TL | TerraMind-L |
+|---|---|---|---|---|---|
+| test | storm |  |  |  |  |
+| forest survey AUC | Ida (2021) | worse than Prithvi | better than Prithvi | worse than Prithvi | worse than Prithvi |
+| Laura (2020) | no clear difference | better than Prithvi | worse than Prithvi | no clear difference |  |
+| Michael (2018) | worse than Prithvi | no clear difference | worse than Prithvi | worse than Prithvi |  |
+| forest survey AUC, storm-year change alone | Ida (2021) | worse than Prithvi | better than Prithvi | worse than Prithvi | worse than Prithvi |
+| Laura (2020) | worse than Prithvi | worse than Prithvi | worse than Prithvi | worse than Prithvi |  |
+| Michael (2018) | worse than Prithvi | no clear difference | no clear difference | worse than Prithvi |  |
+| near (<50 km) − far (>100 km) | Ida (2021) | worse than Prithvi | no clear difference | worse than Prithvi | worse than Prithvi |
+| Laura (2020) | worse than Prithvi | worse than Prithvi | better than Prithvi | no clear difference |  |
+| Michael (2018) | worse than Prithvi | worse than Prithvi | no clear difference | worse than Prithvi |  |
+| ρ with gust, overall | Ida (2021) | worse than Prithvi | better than Prithvi | worse than Prithvi | worse than Prithvi |
+| Laura (2020) | worse than Prithvi | no clear difference | no clear difference | no clear difference |  |
+| Michael (2018) | worse than Prithvi | no clear difference | worse than Prithvi | no clear difference |  |
+| ρ with gust, overall, storm-year change alone | Ida (2021) | worse than Prithvi | better than Prithvi | worse than Prithvi | worse than Prithvi |
+| Laura (2020) | worse than Prithvi | worse than Prithvi | worse than Prithvi | worse than Prithvi |  |
+| Michael (2018) | worse than Prithvi | better than Prithvi | worse than Prithvi | worse than Prithvi |  |
+| ρ with gust, within counties | Ida (2021) | no clear difference | no clear difference | no clear difference | no clear difference |
+| Laura (2020) | worse than Prithvi | no clear difference | worse than Prithvi | no clear difference |  |
+| Michael (2018) | worse than Prithvi | no clear difference | worse than Prithvi | no clear difference |  |
+| ρ with gust, within counties, storm-year change alone | Ida (2021) | worse than Prithvi | no clear difference | no clear difference | no clear difference |
+| Laura (2020) | no clear difference | better than Prithvi | worse than Prithvi | no clear difference |  |
+| Michael (2018) | worse than Prithvi | better than Prithvi | worse than Prithvi | worse than Prithvi |  |
 
 ## Findings
 
@@ -268,4 +283,23 @@ DOFA-L is behind on most. The weak point is the design rather than the encoder: 
 real storm signal (Ida) or add after-effects of the storm itself (Michael). The storm-year change alone matched the
 independent damage survey best; cropland needs separate handling. In the storm study gust was the stronger county-level
 predictor of outages; the embeddings add detail within counties.
+
+<!-- findings600 -->
+## Findings: Prithvi-EO-2.0-600M-TL as a second reference
+
+1. **The larger Prithvi is slightly weaker on the ground, not stronger.** Against 600M-TL, Prithvi-300M-TL is reliably
+   better in 15 of 21 tests and worse in 1 (near (<50 km) − far (>100 km), Laura).
+   The margins are small (a few hundredths of ρ or AUC), but consistent across storms and tests.
+2. **It still beats TerraMind-L and DOFA-L clearly.** TerraMind-L is reliably worse than 600M-TL in 11 of
+   21 tests (better in 2), DOFA-L in 17 (better in none). On the forest survey, the storm-year
+   change of 600M-TL separates damaged from undamaged forest with AUC 0.84 / 0.77 /
+   0.94 (Ida / Laura / Michael), close to 300M-TL (0.86 / 0.79 /
+   0.94) and well above TerraMind-L (0.77 / 0.74 /
+   0.85) and DOFA-L.
+3. **So the Prithvi advantage here is the pretraining, not the size**: both Prithvi sizes lead, and doubling the
+   encoder adds nothing.
+
+**Caveat.** 600M-TL's patches are 420 m: its cosine distances were area-averaged onto the 480 m grid, which mixes in
+neighbouring patches and smooths the patch signal a little. Small deficits of 600M-TL in patch-level tests may partly
+come from that; the parish-level comparison (storm notebook) is not affected.
 {% endraw %}

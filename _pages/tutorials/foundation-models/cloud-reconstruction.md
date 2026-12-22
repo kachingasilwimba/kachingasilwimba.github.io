@@ -7,7 +7,7 @@ track: foundation-models
 number: 6
 source: https://github.com/kachingasilwimba/prithvi-vs-eo-foundation-models/blob/main/notebooks/cloud_reconstruction_comparison.ipynb
 image: /assets/portfolio/tutorials/foundation-models--cloud-reconstruction-01.webp
-minutes: 9
+minutes: 11
 level: "Advanced"
 compute: "Embeddings: 1 GPU; notebook: CPU"
 ---
@@ -25,7 +25,7 @@ compute: "Embeddings: 1 GPU; notebook: CPU"
 **Question.** After a hurricane the first clear satellite view is often days away; clouds hide part of the scene. The
 storm study showed that Prithvi-EO-2.0's own masked-autoencoder decoder can fill hidden patches from a pre-storm image.
 Which **encoder** carries the most useful information for this? TerraMind-1.0-large and DOFA-large have no pixel
-decoder that works on HLS like Prithvi's, so we give all three encoders the **same trained reconstruction head** and
+decoder that works on HLS like Prithvi's, so we give every encoder the **same trained reconstruction head** and
 compare them on the storm study's own cloud test.
 
 **Data (storm study, unchanged).** HLS surface reflectance (30 m, 6 bands: blue, green, red, NIR, SWIR 1, SWIR 2) of the
@@ -48,14 +48,17 @@ checked in `cloud_prep.py`.)
 | **Prithvi-300M-TL + head** | frozen encoder + reconstruction head | head only |
 | **TerraMind-L + head** | frozen encoder + the same head | head only |
 | **DOFA-L + head** | frozen encoder + the same head | head only |
+| **Prithvi-600M-TL + head** | largest Prithvi, frozen, + the same head (second reference) | head only |
 
-**Reconstruction head (identical for all three encoders).** Each image (before, target) goes through the frozen encoder
+**Reconstruction head (identical for every encoder).** Each image (before, target) goes through the frozen encoder
 separately; per patch the two last-layer tokens and three flags (hidden, target seen, before seen) go through a linear
 layer, a position code and 4 transformer layers (512 wide, 8 heads), and a linear layer outputs the patch's 16 × 16 × 6
-reflectances. About 13 M trainable parameters. Loss: squared error on the clear pixels of hidden patches. **Training
+reflectances. About 14.5 M trainable parameters. Loss: squared error on the clear pixels of hidden patches. **Training
 data:** post-storm clear chips of the same tiles at chip positions that **never occur in the test set**, each hidden
 with a random real cloud shape (2/3) or completely (1/3); 10 % kept aside to pick the best step. 6000 steps of 16 chips,
-AdamW 3e-4, cosine decay; seeds 0-2 for every encoder.
+AdamW 3e-4, cosine decay; seeds 0-2 for every encoder. Prithvi-600M-TL has 14 px patches (16 × 16 tokens of 1280 per
+chip): its tokens are area-averaged onto the same 14 × 14 grid of 16 px patches before the head (whose input layer is
+therefore wider, 2 × 1280 + 3; the rest of the head is unchanged).
 
 **Scores.** Per hidden patch: RMSE of the reflectance over its clear pixels (reflectance × 10,000, the HLS scale; lower is
 better) and the NDVI error of the patch. Intervals: 95 % bootstrap resampling test chips (cases), seeds averaged.
@@ -69,7 +72,7 @@ better) and the NDVI error of the patch. Intervals: 95 % bootstrap resampling te
 ## Step 1 · What the task looks like
 
 One partly hidden test chip per storm (first eligible case in a fixed order; nothing is cherry-picked). Natural colour,
-the same contrast stretch in every panel of a row. In the second column the hidden patches are shaded; the last three
+the same contrast stretch in every panel of a row. In the second column the hidden patches are shaded; the last four
 columns show the hidden patches filled by each encoder + head (seed 0), with the visible pixels of the target around them.
 
 ![What the task looks like](/assets/portfolio/tutorials/foundation-models--cloud-reconstruction-01.webp){: loading="lazy"}
@@ -83,9 +86,10 @@ during training, mean of the three seeds. The step with the lowest validation lo
 
 | model | encoder_params_M | head_params_M | best_val_loss | best_step | fit_seconds | peak_gpu_mem_gb |
 |---|---|---|---|---|---|---|
-| DOFA-L | 337.152 | 14.55 | 0.055 | 5833.333 | 295.375 | 2.088 |
-| Prithvi-300M-TL | 303.886 | 14.55 | 0.033 | 5666.667 | 1653.273 | 2.558 |
-| TerraMind-L | 303.565 | 14.55 | 0.039 | 5833.333 | 334.217 | 3.046 |
+| DOFA-L | 337.152 | 14.550 | 0.055 | 5833.333 | 295.375 | 2.088 |
+| Prithvi-300M-TL | 303.886 | 14.550 | 0.033 | 5666.667 | 1653.273 | 2.558 |
+| Prithvi-600M-TL | 631.188 | 14.658 | 0.032 | 5666.667 | 2288.539 | 4.773 |
+| TerraMind-L | 303.565 | 14.550 | 0.039 | 5833.333 | 334.217 | 3.046 |
 
 ## Step 3 · Which method reconstructs hidden ground best?
 
@@ -102,6 +106,7 @@ decoder is pretrained); colour: frozen encoder + the same trained head (mean of 
 | DOFA-L + head | 303.200012 | 292.899994 |
 | Prithvi MAE decoder | 275.299988 | 158.899994 |
 | Prithvi-300M-TL + head | 244.399994 | 223.600006 |
+| Prithvi-600M-TL + head | 238.800003 | 221.100006 |
 | Similar land | 280.799988 | 211.399994 |
 | TerraMind-L + head | 262.100006 | 243.000000 |
 
@@ -116,22 +121,38 @@ per storm and scenario. Negative = smaller error than Prithvi. Bars: 95 % bootst
 |---|---|---|---|---|---|---|---|
 | 0 | Ida | partial | TerraMind-L + head | 19.000000 | 17.5 | 20.9 | 306 |
 | 1 | Ida | partial | DOFA-L + head | 64.800003 | 62.1 | 67.6 | 306 |
-| 2 | Ida | partial | Prithvi MAE decoder | -64.900002 | -67.8 | -61.9 | 306 |
-| 3 | Ida | full | TerraMind-L + head | 17.000000 | 15.3 | 18.7 | 306 |
-| 4 | Ida | full | DOFA-L + head | 56.000000 | 53.5 | 58.8 | 306 |
-| 5 | Ida | full | Prithvi MAE decoder | 15.400000 | 10.3 | 20.5 | 306 |
-| 6 | Laura | partial | TerraMind-L + head | 21.600000 | 19.3 | 24.0 | 178 |
-| 7 | Laura | partial | DOFA-L + head | 68.000000 | 64.7 | 71.2 | 178 |
-| 8 | Laura | partial | Prithvi MAE decoder | -68.900002 | -74.2 | -63.9 | 178 |
-| 9 | Laura | full | TerraMind-L + head | 19.799999 | 17.1 | 22.4 | 178 |
-| 10 | Laura | full | DOFA-L + head | 62.200001 | 58.2 | 66.3 | 178 |
-| 11 | Laura | full | Prithvi MAE decoder | 39.599998 | 30.7 | 49.7 | 178 |
-| 12 | Michael | partial | TerraMind-L + head | 18.900000 | 17.8 | 19.9 | 545 |
-| 13 | Michael | partial | DOFA-L + head | 72.599998 | 70.3 | 75.3 | 545 |
-| 14 | Michael | partial | Prithvi MAE decoder | -62.799999 | -64.8 | -60.7 | 545 |
-| 15 | Michael | full | TerraMind-L + head | 17.299999 | 16.0 | 18.7 | 545 |
-| 16 | Michael | full | DOFA-L + head | 59.200001 | 56.8 | 61.5 | 545 |
-| 17 | Michael | full | Prithvi MAE decoder | 36.700001 | 32.5 | 41.3 | 545 |
+| 2 | Ida | partial | Prithvi-600M-TL + head | -1.300000 | -2.6 | 0.1 | 306 |
+| 3 | Ida | partial | Prithvi MAE decoder | -64.900002 | -67.7 | -62.4 | 306 |
+| 4 | Ida | full | TerraMind-L + head | 17.000000 | 15.2 | 18.8 | 306 |
+| 5 | Ida | full | DOFA-L + head | 56.000000 | 53.3 | 58.8 | 306 |
+| 6 | Ida | full | Prithvi-600M-TL + head | -5.000000 | -6.4 | -3.7 | 306 |
+| 7 | Ida | full | Prithvi MAE decoder | 15.400000 | 10.1 | 21.3 | 306 |
+| 8 | Laura | partial | TerraMind-L + head | 21.600000 | 19.6 | 24.1 | 178 |
+| 9 | Laura | partial | DOFA-L + head | 68.000000 | 64.5 | 71.2 | 178 |
+| 10 | Laura | partial | Prithvi-600M-TL + head | -1.500000 | -3.3 | 0.5 | 178 |
+| 11 | Laura | partial | Prithvi MAE decoder | -68.900002 | -74.1 | -63.7 | 178 |
+| 12 | Laura | full | TerraMind-L + head | 19.799999 | 17.4 | 22.6 | 178 |
+| 13 | Laura | full | DOFA-L + head | 62.200001 | 58.3 | 66.4 | 178 |
+| 14 | Laura | full | Prithvi-600M-TL + head | -3.800000 | -5.6 | -1.8 | 178 |
+| 15 | Laura | full | Prithvi MAE decoder | 39.599998 | 30.7 | 49.3 | 178 |
+| 16 | Michael | partial | TerraMind-L + head | 18.900000 | 17.9 | 20.0 | 545 |
+| 17 | Michael | partial | DOFA-L + head | 72.599998 | 70.1 | 74.9 | 545 |
+| 18 | Michael | partial | Prithvi-600M-TL + head | -3.500000 | -4.2 | -2.6 | 545 |
+| 19 | Michael | partial | Prithvi MAE decoder | -62.799999 | -65.1 | -60.6 | 545 |
+| 20 | Michael | full | TerraMind-L + head | 17.299999 | 16.2 | 18.6 | 545 |
+| 21 | Michael | full | DOFA-L + head | 59.200001 | 56.9 | 61.4 | 545 |
+| 22 | Michael | full | Prithvi-600M-TL + head | -6.500000 | -7.5 | -5.6 | 545 |
+| 23 | Michael | full | Prithvi MAE decoder | 36.700001 | 32.5 | 41.3 | 545 |
+
+| scenario | full | partial |
+|---|---|---|
+| Colour-matched before | 43.200001 | -8.200000 |
+| Copy before-image | 43.200001 | 59.700001 |
+| DOFA-L + head | 64.400002 | 71.699997 |
+| Prithvi MAE decoder | 36.599998 | -62.299999 |
+| Prithvi-300M-TL + head | 5.600000 | 2.400000 |
+| Similar land | 43.200001 | -8.600000 |
+| TerraMind-L + head | 23.299999 | 21.900000 |
 
 ## Step 5 · Does the fill keep the storm damage?
 
@@ -148,6 +169,7 @@ Mean absolute NDVI error on all hidden patches and on these damaged ones, both s
 | DOFA-L + head | 0.050 | 0.089 |
 | Prithvi MAE decoder | 0.047 | 0.108 |
 | Prithvi-300M-TL + head | 0.038 | 0.074 |
+| Prithvi-600M-TL + head | 0.038 | 0.073 |
 | Similar land | 0.058 | 0.137 |
 | TerraMind-L + head | 0.041 | 0.078 |
 
@@ -177,4 +199,26 @@ tested); the validation loss was still falling slowly at 6,000 steps, so all thr
 did not change during training. TerraMind and DOFA receive HLS reflectance, not the Sentinel-2 data they were
 pretrained on, and are run one date at a time. A partly hidden chip's water patches are visible here but were hidden
 in the storm study (see the introduction).
+
+<!-- findings600 -->
+## Findings: Prithvi-EO-2.0-600M-TL as a second reference
+
+1. **The largest Prithvi fills hidden ground slightly but reliably better than Prithvi-300M-TL.** RMSE on partly / fully
+   hidden chips is 221 / 239 against 224 / 244:
+   300M-TL's error is 2.4 [1.7, 3.1] and 5.6 [4.9, 6.3] higher. That is only 1% and 2% of the error. Every
+   600M-TL seed beats every 300M-TL seed (mean RMSE 232-233 vs
+   236-238). Fully hidden chips improve reliably in all three storms, partly hidden
+   ones only in Michael.
+2. **TerraMind-L and DOFA-L are further behind:** +21.9 [21.0, 22.7] / +23.3 [22.3, 24.3] and
+   +71.7 [70.0, 73.4] / +64.4 [62.5, 66.2]. The gap between Prithvi and the other families is several times larger than the gap
+   between the two Prithvi sizes.
+3. **Damage.** The NDVI error on damaged patches is 0.0732, against 0.0743 for 300M-TL: practically the same.
+4. **Prithvi's pretrained decoder** stays best on partly hidden chips (159) and is worse than
+   the 600M-TL head on fully hidden ones (275).
+5. **Cost.** Head training takes 38 min against 28 min, with 4.8 against 2.6 GB of GPU memory.
+
+**Caveats.** The small gain cannot be assigned to encoder size alone: 600M-TL has 14 px patches, so its head works on
+16 × 16 tokens instead of 14 × 14, a finer grid. The grid matters: a first version that averaged its tokens onto
+the 14 × 14 grid reached only 277 / 292, worse than TerraMind-L. It was replaced for that reason, after its test
+score had been seen; both versions are kept in `runs/cloud/`.
 {% endraw %}

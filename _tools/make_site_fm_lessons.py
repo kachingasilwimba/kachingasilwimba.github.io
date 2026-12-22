@@ -21,10 +21,14 @@ REPO_URL, BRANCH = "https://github.com/kachingasilwimba/prithvi-vs-eo-foundation
 TITLE = "Prithvi-EO-2.0 vs other Earth-observation foundation models"
 BLURB = ("Training Prithvi-EO-2.0 against TerraMind, DOFA, Satlas and SSL4EO with one fixed recipe on flood, landslide "
          "and crop mapping, then comparing frozen Prithvi, TerraMind-L and DOFA-L embeddings for hurricane damage and "
-         "cloud filling, with geospatial checks against independent data.")
+         "cloud filling, with geospatial checks against independent data, and how far each model's uncertainty can "
+         "be trusted.")
 P1, P2 = "Part 1 · Fine-tuned mapping", "Part 2 · Hurricanes with frozen encoders"
+P3 = "Part 3 · How sure are the models?"
 TRAIN = "Training: 1 A100 GPU, minutes per run; notebook: CPU"
 FROZEN = "Embeddings: 1 GPU; notebook: CPU"
+UQ_SEEDS = "No new training; seed predictions: 1 GPU; notebook: CPU"
+UQ_CPU = "No new training: saved probabilities; CPU only"
 
 # (notebook, slug, part, level, compute, data, question, summary, takeaway)
 LESSONS = [
@@ -77,6 +81,42 @@ LESSONS = [
      "to visible ground, land cover, gust and the forest-damage survey.",
      "Prithvi plus the trained head is best on every land cover, gust and track-distance class, and every encoder "
      "difference survives a 20 km block bootstrap."),
+    ("flood_uncertainty", "flood-uncertainty", P3, "Advanced", UQ_SEEDS,
+     "The flood comparison's three fine-tuned seeds per model and training fraction, on the test chips and Bolivia",
+     "How sure is each model about its flood map, and does its uncertainty point at the wrong pixels?",
+     "Use the three seeds of every flood model as a deep ensemble, split each pixel's uncertainty into aleatoric and "
+     "epistemic parts, and test calibration, error detection and the unseen Bolivia flood.",
+     "Flood uncertainty is mostly aleatoric (epistemic 2-4 %) and finds the errors: setting aside Prithvi's 10 % most "
+     "uncertain pixels cuts wrong pixels from 2.1 % to 0.3 %. The U-Net that wins on IoU has the least useful uncertainty."),
+    ("crop_uncertainty", "crop-uncertainty", P3, "Advanced", UQ_SEEDS,
+     "The crop comparison's three seeds per model and label fraction, on the 771 test chips",
+     "How calibrated are the crop maps, and where does epistemic uncertainty come from?",
+     "Ensemble the crop models' seeds, measure calibration and the two kinds of uncertainty from 5 % to 100 % of the "
+     "labels, and look at rare crops.",
+     "Calibration flips with labels: Prithvi is over-confident with 5 % of the labels and best calibrated with all of "
+     "them. Prithvi-600M-TL's uncertainty finds wrong pixels best at every fraction, and rare crops carry the most "
+     "epistemic uncertainty."),
+    ("landslide_uncertainty", "landslide-uncertainty", P3, "Advanced", UQ_CPU,
+     "The landslide comparison's saved test probabilities: three seeds per model and label fraction, 2,074 test landslides",
+     "Are the landslide probabilities calibrated, and are the landslides a model misses marked as uncertain?",
+     "Read back every landslide run's probabilities as seed ensembles, for the four foundation models and two "
+     "baselines, and test uncertainty per pixel and per landslide.",
+     "Uncertainty finds wrong pixels (the 5 % most uncertain hold 76-84 % of errors) but not missed landslides, which "
+     "are less uncertain than found ones. Every model is under-confident and needs recalibration."),
+    ("storm_uncertainty", "storm-uncertainty", P3, "Advanced", "Probe ensembles: CPU only",
+     "Each encoder's per-patch storm change, with the US Forest Service damage survey for Ida, Laura and Michael",
+     "Can frozen-encoder change signals give trustworthy damage probabilities, and do they warn on an unseen storm?",
+     "Turn each encoder's change signal into a damage probability with bootstrap probe ensembles, within a storm and "
+     "transferred to an unseen one.",
+     "Damage probabilities are calibrated within a storm, but on an unseen storm they are 2-5 times off and epistemic "
+     "uncertainty gives no warning. Prithvi-TL encoders give the most useful probabilities in all six cases."),
+    ("cloud_uncertainty", "cloud-uncertainty", P3, "Advanced", "Heads: 12 GPU runs; notebook: CPU",
+     "The cloud comparison's chips, with mean-and-variance heads retrained on the same frozen encoders and seeds",
+     "Can a cloud fill come with an honest error bar, and does it flag the worst fills?",
+     "Retrain the cloud head to predict a mean and a variance per pixel, ensemble three seeds and test interval "
+     "coverage, error detection and where the intervals fail.",
+     "90 % intervals cover 90-92 % with no loss of fill quality, and the predicted error tracks the real one "
+     "(Spearman 0.78-0.87), but intervals are too narrow at gusts above 40 m/s and over marsh."),
 ]
 URL = {nb: f"/geoai/{TRACK}/{slug}/" for nb, slug, *_ in LESSONS}
 
@@ -135,8 +175,22 @@ def thumb_of(path):
     return "/" + str(t.relative_to(site))
 
 
+def tex(m):
+    """The notebooks' few inline formulas ($\\bar p$, $\\frac13\\sum_s H(p_s)$) as plain HTML: the site loads no math library."""
+    s = m.group(1)
+    s = re.sub(r"\\frac\s*1\s*3", "⅓", s)
+    s = re.sub(r"\\frac\s*\{?(\w+)\}?\s*\{?(\w+)\}?", r"\1/\2 ", s)
+    s = re.sub(r"\\bar\s*\{?(\w)\}?", "\\1\u0304", s)
+    s = re.sub(r"\\sum_\{?(\w+)\}?\s*", r"Σ<sub>\1</sub> ", s)
+    s = re.sub(r"(\w)_\{?(\w+)\}?", r"\1<sub>\2</sub>", s)
+    s = s.replace("\\", "").replace("{", "").replace("}", "")
+    return f"<i>{s.strip()}</i>"
+
+
 def fix_links(md):
     """Notebook names written as code become links to their lesson; relative repo links point at GitHub."""
+    md = re.sub(r"(?<![\w$])\$([^$\n]+?)\$(?![\w$])", tex, md)
+    md = md.replace("| | formula | meaning |", "| Uncertainty | formula | meaning |")   # the layout would say "Comparison"
     md = re.sub(r"`(?:notebooks/)?(\w+)\.ipynb`", lambda m: f"[{m.group(1).replace('_', ' ')}]({URL[m.group(1)]})"
                 if m.group(1) in URL else m.group(0), md)
     def rel(m):
@@ -170,7 +224,7 @@ def reading_minutes(body):
 LESSON_SUMMARY = {slug: summary for _, slug, _, _, _, _, _, summary, _ in LESSONS}
 entries = []
 
-# ------------------------------------------------------------------ lessons 1-7: one per notebook
+# ------------------------------------------------------------------ lessons 1-12: one per notebook
 for number, (nb, slug, part, level, compute, data, question, summary, takeaway) in enumerate(LESSONS, start=1):
     cells = json.loads((repo / "notebooks" / f"{nb}.ipynb").read_text())["cells"]
     first = "".join(cells[0]["source"])
@@ -190,6 +244,8 @@ for number, (nb, slug, part, level, compute, data, question, summary, takeaway) 
             if re.fullmatch(r"##\s+Summary(\s+tables)?", src):
                 pending = src            # only kept if the next cell writes something worth showing
                 continue
+            if re.fullmatch(r"##\s+Findings\s*\*\(written by [^)]*\)\*", src.replace("\n", " ")):
+                continue                 # the next cell's output starts with its own "## Findings"
             pending = None
             m = re.match(r"#+\s+(.+)", src)
             heading = m.group(1) if m else heading
@@ -226,7 +282,7 @@ for number, (nb, slug, part, level, compute, data, question, summary, takeaway) 
     write_page(slug, title, number, notebook_url, image, reading_minutes(body), level, compute, body)
     entries.append(dict(number=number, title=title, url=URL[nb], summary=summary, question=question, level=level,
                         compute=compute, part=part, thumb=thumb, takeaway=takeaway,
-                        minutes=reading_minutes(body), gpu=True))
+                        minutes=reading_minutes(body), gpu="GPU" in compute))
 
 # ------------------------------------------------------------------ lesson 0: getting started, from the README
 readme = (repo / "README.md").read_text()

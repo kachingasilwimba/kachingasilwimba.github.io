@@ -20,20 +20,8 @@ compute: ""
 
 ## What this project asks
 
-Is Prithvi-EO-2.0's flood-mapping skill special to Prithvi, or would any Earth-observation foundation model do as
-well? This repository trains four other foundation models with exactly the recipe of the
-[Prithvi model study](https://github.com/kachingasilwimba/prithvi-eo2-model-study) on **Sen1Floods11** (hand-labelled
-Sentinel-2 flood chips), and compares them with its Prithvi, ResNet-50 and U-Net runs.
-
-| Model | Pretraining | Bands used here | Parameters (whole net) |
-|---|---|---|---|
-| Prithvi-EO-2.0-300M, 600M-TL | masked autoencoder, HLS (Landsat + Sentinel-2) | 6 | 319 M, ~640 M |
-| TerraMind-1.0-base | any-to-any generation over S1, S2 L1C/L2A, DEM, land cover, NDVI | 13 (S2 L1C) | 100 M |
-| DOFA-base | wavelength-conditioned patch embedding, many sensors, MAE | 9 | 124 M |
-| TerraMind-1.0-large, DOFA-large (size-matched, added later) | as their Base versions | 13, 9 | 321 M, 353 M |
-| Satlas Swin-B (Sentinel-2, single image) | supervised, SatlasPretrain (137 label types) | 9 | 98 M |
-| SSL4EO-S12 ResNet-50 | MoCo-v2 on Sentinel-2 L1C | 13 | 40 M |
-| ResNet-50 (ImageNet), U-Net (no pretraining) | reference points from the Prithvi study | 6 | |
+The repository started with flood mapping (below) and now covers five tasks: floods, landslides, crop types, hurricane
+damage from embeddings, and cloud reconstruction. The full write-up is `Prithvi_vs_EO_Foundation_Models_Report.pdf`.
 
 ## How the comparison is kept fair
 
@@ -63,6 +51,11 @@ Sentinel-2 flood chips), and compares them with its Prithvi, ResNet-50 and U-Net
 5. [Hurricane damage in frozen embeddings, on the ground: Prithvi-EO-2.0 vs TerraMind vs DOFA](/geoai/foundation-models/storm-embeddings-geospatial/): Put every 480 m patch on the map and test each encoder against local gust, distance to the track, a forest damage survey, a no-hurricane placebo and land cover.
 6. [Filling clouds after a hurricane: Prithvi-EO-2.0 against TerraMind and DOFA](/geoai/foundation-models/cloud-reconstruction/): Give Prithvi, TerraMind-L and DOFA-L the same trained reconstruction head and compare how well each fills cloud-hidden ground, and whether the fill keeps the storm damage.
 7. [Filling clouds after a hurricane: a geospatial look at Prithvi, TerraMind and DOFA](/geoai/foundation-models/cloud-reconstruction-geospatial/): Map the reconstruction error of every hidden patch and test whether the ranking holds across space, distance to visible ground, land cover, gust and the forest-damage survey.
+8. [How sure is Prithvi about a flood map? Aleatoric and epistemic uncertainty from seed ensembles](/geoai/foundation-models/flood-uncertainty/): Use the three seeds of every flood model as a deep ensemble, split each pixel's uncertainty into aleatoric and epistemic parts, and test calibration, error detection and the unseen Bolivia flood.
+9. [How sure is Prithvi about a crop map? Aleatoric and epistemic uncertainty from seed ensembles](/geoai/foundation-models/crop-uncertainty/): Ensemble the crop models' seeds, measure calibration and the two kinds of uncertainty from 5 % to 100 % of the labels, and look at rare crops.
+10. [How sure is Prithvi about a landslide map? Aleatoric and epistemic uncertainty from seed ensembles](/geoai/foundation-models/landslide-uncertainty/): Read back every landslide run's probabilities as seed ensembles, for the four foundation models and two baselines, and test uncertainty per pixel and per landslide.
+11. [How sure can we be that a forest patch was damaged? Uncertainty of storm-damage probes on frozen embeddings](/geoai/foundation-models/storm-uncertainty/): Turn each encoder's change signal into a damage probability with bootstrap probe ensembles, within a storm and transferred to an unseen one.
+12. [How sure is a cloud fill? Aleatoric and epistemic uncertainty of cloud reconstruction from frozen encoders](/geoai/foundation-models/cloud-uncertainty/): Retrain the cloud head to predict a mean and a variance per pixel, ensemble three seeds and test interval coverage, error detection and where the intervals fail.
 
 ## Where things live
 
@@ -76,8 +69,14 @@ scripts/build_task_notebooks.py      builds the landslide and crop notebooks
 scripts/storm_embed.py, storm_compare.py, build_storm_notebook.py       storm embeddings
 scripts/cloud_prep.py, cloud_train.py, build_cloud_notebook.py           cloud reconstruction
 scripts/*_geo_layers.py, geo_stats.py, build_*_geo_notebook.py          geospatial follow-up
+scripts/flood_ens_predict.py, flood_uq.py, build_flood_uq_notebook.py     flood-map uncertainty (seed ensembles)
+scripts/crop_uq.py, build_crop_uq_notebook.py                            crop-map uncertainty (seed ensembles)
+scripts/landslide_uq.py, build_landslide_uq_notebook.py                  landslide-map uncertainty (seed ensembles)
+scripts/storm_uq.py, build_storm_uq_notebook.py                          storm-damage uncertainty (probe ensembles)
+scripts/cloud_uq_train.py, cloud_uq.py, build_cloud_uq_notebook.py      cloud-fill uncertainty (mean + variance head ensembles)
 scripts/worker.sbatch, queue_pop.py  GPU workers that take runs from a queue file (one line per run)
 scripts/write_findings.py  writes each notebook's Findings cell from its tables (every claim checked by an assert)
+scripts/make_report.py     builds Prithvi_vs_EO_Foundation_Models_Report.pdf from results/ (needs reportlab)
 scripts/figstyle.py        model colours, names, figure style
 runs/<model>/...           per run: key_numbers.json, chip_confusion.npz, learning_curves.csv, train_compute.json
 results/, figures/         tables and figures written by the notebook

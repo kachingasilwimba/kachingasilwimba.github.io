@@ -186,7 +186,7 @@
     options.forEach((btn) =>
       btn.addEventListener("click", () => selectStorm(btn.dataset.storm)),
     );
-    $("ida").addEventListener("click", () => selectStorm("ida2021"));
+    $("ida")?.addEventListener("click", () => selectStorm("ida2021"));
     selectStorm(location.hash === "#hurricanes" ? "ida2021" : "michael2018");
     if ("ResizeObserver" in window) new ResizeObserver(draw).observe($("plot"));
     else window.addEventListener("resize", draw);

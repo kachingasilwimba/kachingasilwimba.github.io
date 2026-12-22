@@ -1599,3 +1599,13 @@ footer .wrap {
 @media (max-width: 520px) {
   .uq-maps { grid-template-columns: repeat(2, 1fr); }
 }
+.scoreboard-title.uq-second {
+  margin-top: 22px;
+}
+.uq-maps.uq-storm {
+  grid-template-columns: repeat(2, 1fr);
+}
+.uq-maps.uq-storm img {
+  aspect-ratio: 640 / 408;
+  border: 1px solid #22394f;
+}

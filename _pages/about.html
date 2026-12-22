@@ -39,14 +39,15 @@ redirect_from:
     <article class="row" id="uncertainty">
       <div class="description">
         <p class="tag"><i></i>GeoAI · Uncertainty quantification</p>
-        <h3>How sure is a foundation model about its crop map?</h3>
+        <h3>How sure is a foundation model about its crop and hurricane-damage maps?</h3>
         <p>A map is only useful if it also says where it may be wrong. I combined three training runs of each model into an ensemble and split every pixel’s uncertainty into two parts: aleatoric, where the data are ambiguous (field edges, crops that look alike), and epistemic, what the model has not learned.</p>
         <p>On crop maps, Prithvi is over-confident when labels are scarce and becomes the best-calibrated model with all of them: its calibration error falls from 0.073 to 0.015, and the epistemic share of its uncertainty from 23% to 7%. When labels are scarce its uncertainty finds wrong pixels better than TerraMind-L’s and DOFA-L’s, and rare crops such as cotton and sorghum carry the most epistemic uncertainty.</p>
-        <p>The same tests on floods, landslides, hurricane damage and cloud filling show where uncertainty can be trusted and where it fails: it does not flag the landslides a model misses, and it gives no warning on a hurricane the model has not seen.</p>
-        <div class="links"><a class="link" href="{{ '/geoai/foundation-models/crop-uncertainty/' | relative_url }}">Crop uncertainty <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/foundation-models/flood-uncertainty/' | relative_url }}">Floods, landslides, storms and clouds <svg aria-hidden="true"><use href="#icon-next"/></svg></a></div>
+        <p>For hurricane damage, I turned each encoder’s change signal into a probability of forest damage with an ensemble of probes. For Hurricane Laura, probability and uncertainty both concentrate where the Forest Service found damage, and the probabilities are calibrated within the storm. On a storm the probes have not seen, they are 2–5 times off, and epistemic uncertainty gives no warning.</p>
+        <p>The same tests on floods, landslides and cloud filling show where else uncertainty can be trusted: it finds most wrong pixels, but it does not flag the landslides a model misses.</p>
+        <div class="links"><a class="link" href="{{ '/geoai/foundation-models/crop-uncertainty/' | relative_url }}">Crop uncertainty <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/foundation-models/storm-uncertainty/' | relative_url }}">Storm uncertainty <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/foundation-models/flood-uncertainty/' | relative_url }}">Floods, landslides and clouds <svg aria-hidden="true"><use href="#icon-next"/></svg></a></div>
       </div>
       <figure class="scoreboard uq">
-        <p class="scoreboard-title">Prithvi-EO-2.0 crop map and its uncertainty</p>
+        <p class="scoreboard-title">Crop map and its uncertainty</p>
         <div class="uq-maps">
           <div><img src="{{ '/assets/portfolio/uq-crop-image.webp' | relative_url }}" alt="True-colour HLS image of farmland, woodland and a town" width="400" height="400" loading="lazy"><span>Satellite image</span></div>
           <div><img src="{{ '/assets/portfolio/uq-crop-class.webp' | relative_url }}" alt="Predicted crop map with corn, winter wheat, fallow, forest and developed land" width="400" height="400" loading="lazy"><span>Crop map</span></div>
@@ -64,7 +65,14 @@ redirect_from:
           </tbody>
         </table>
         </div>
-        <figcaption>One test chip from the HLS multi-temporal crop dataset, three-seed ensemble of Prithvi-EO-2.0-300M trained on all labels. Brighter means more uncertain; aleatoric is shown from 0 to 2.5 bits, epistemic on its own scale (0 to 0.63 bits). Table: ensembles on all 771 test chips.</figcaption>
+        <p class="scoreboard-title uq-second">Hurricane Laura: forest damage and its uncertainty</p>
+        <div class="uq-maps uq-storm">
+          <div><img src="{{ '/assets/portfolio/uq-storm-survey.webp' | relative_url }}" alt="US Forest Service survey of Hurricane Laura, damaged forest patches in orange, concentrated in the southwest" width="640" height="408" loading="lazy"><span>Survey: damaged in orange</span></div>
+          <div><img src="{{ '/assets/portfolio/uq-storm-probability.webp' | relative_url }}" alt="Predicted damage probability, highest in the southwest where the survey found damage" width="640" height="408" loading="lazy"><span>Damage probability</span></div>
+          <div><img src="{{ '/assets/portfolio/uq-storm-aleatoric.webp' | relative_url }}" alt="Aleatoric uncertainty, highest in the damaged southwest and near the coast" width="640" height="408" loading="lazy"><span>Aleatoric</span></div>
+          <div><img src="{{ '/assets/portfolio/uq-storm-epistemic.webp' | relative_url }}" alt="Epistemic uncertainty, low almost everywhere, with scattered high patches in the southwest" width="640" height="408" loading="lazy"><span>Epistemic</span></div>
+        </div>
+        <figcaption>Crops: one test chip from the HLS multi-temporal crop dataset, three-seed ensemble of Prithvi-EO-2.0-300M trained on all labels; aleatoric from 0 to 2.5 bits, epistemic on its own scale (0 to 0.63 bits). Table: ensembles on all 771 test chips. Hurricane Laura (2020): surveyed 480 m forest patches; damage probability from ten probes on Prithvi-EO-2.0-300M-TL’s storm change, each patch predicted by probes that never saw its 20 km block. Brighter means higher in every map.</figcaption>
       </figure>
     </article>
     <article class="row" id="hurricanes">

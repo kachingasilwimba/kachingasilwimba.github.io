@@ -1574,3 +1574,28 @@ footer .wrap {
     width: max-content;
   }
 }
+
+/* Uncertainty card in Selected work: four map tiles above the table */
+.uq-maps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.uq-maps img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 6px;
+}
+.uq-maps span {
+  display: block;
+  margin-top: 6px;
+  font: 500 11px/1.4 var(--mono);
+  color: #a9bccf;
+  letter-spacing: 0.02em;
+}
+@media (max-width: 520px) {
+  .uq-maps { grid-template-columns: repeat(2, 1fr); }
+}

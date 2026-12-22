@@ -17,8 +17,7 @@ redirect_from:
         <h3>Is Prithvi better than other Earth-observation foundation models?</h3>
         <p>I trained NASA and IBM’s Prithvi-EO-2.0 and the two open models closest to it in size, TerraMind-L and DOFA-L, with the same recipe on five tasks: mapping floods, landslides and crops, detecting hurricane damage, and filling in ground hidden by clouds.</p>
         <p>Prithvi was strongest on crops, hurricane damage and cloud filling, where its pretraining on the same Landsat and Sentinel-2 imagery pays off. On floods and landslides the models were close, and none was reliably ahead of Prithvi.</p>
-        <p>I also tested how far each model’s uncertainty can be trusted, using ensembles to split it into aleatoric (noise in the data) and epistemic (what the model has not learned) parts. Uncertainty points at the errors: setting aside Prithvi’s 10% most uncertain flood pixels cuts wrong pixels from 2.1% to 0.3%, and 90% intervals on cloud fills cover 90–92% of the true values. It also has limits: it does not flag the landslides a model misses, and on an unseen hurricane the damage probabilities are 2–5 times off without any rise in epistemic uncertainty.</p>
-        <div class="links"><a class="link" href="{{ '/geoai/foundation-models/getting-started/' | relative_url }}">Read the series <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/foundation-models/storm-embeddings-geospatial/' | relative_url }}">Hurricane damage test <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/foundation-models/flood-uncertainty/' | relative_url }}">Uncertainty analysis <svg aria-hidden="true"><use href="#icon-next"/></svg></a></div>
+        <div class="links"><a class="link" href="{{ '/geoai/foundation-models/getting-started/' | relative_url }}">Read the series <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/foundation-models/storm-embeddings-geospatial/' | relative_url }}">Hurricane damage test <svg aria-hidden="true"><use href="#icon-next"/></svg></a></div>
       </div>
       <figure class="scoreboard">
         <p class="scoreboard-title">Same recipe, three encoders of about 300 M parameters</p>
@@ -35,6 +34,37 @@ redirect_from:
         </table>
         </div>
         <figcaption>Mapping tasks: all training data, mean of three seeds. Highlighted: best of the three. Forest damage is the storm-year change against the US Forest Service aerial survey; cloud filling is RMSE on partly hidden chips. Foundation models do not always add much: on floods a U-Net trained from scratch scores 0.828, and for hurricane damage plain NDVI loss is as strong as any encoder.</figcaption>
+      </figure>
+    </article>
+    <article class="row" id="uncertainty">
+      <div class="description">
+        <p class="tag"><i></i>GeoAI · Uncertainty quantification</p>
+        <h3>How sure is a foundation model about its crop map?</h3>
+        <p>A map is only useful if it also says where it may be wrong. I combined three training runs of each model into an ensemble and split every pixel’s uncertainty into two parts: aleatoric, where the data are ambiguous (field edges, crops that look alike), and epistemic, what the model has not learned.</p>
+        <p>On crop maps, Prithvi is over-confident when labels are scarce and becomes the best-calibrated model with all of them: its calibration error falls from 0.073 to 0.015, and the epistemic share of its uncertainty from 23% to 7%. When labels are scarce its uncertainty finds wrong pixels better than TerraMind-L’s and DOFA-L’s, and rare crops such as cotton and sorghum carry the most epistemic uncertainty.</p>
+        <p>The same tests on floods, landslides, hurricane damage and cloud filling show where uncertainty can be trusted and where it fails: it does not flag the landslides a model misses, and it gives no warning on a hurricane the model has not seen.</p>
+        <div class="links"><a class="link" href="{{ '/geoai/foundation-models/crop-uncertainty/' | relative_url }}">Crop uncertainty <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/foundation-models/flood-uncertainty/' | relative_url }}">Floods, landslides, storms and clouds <svg aria-hidden="true"><use href="#icon-next"/></svg></a></div>
+      </div>
+      <figure class="scoreboard uq">
+        <p class="scoreboard-title">Prithvi-EO-2.0 crop map and its uncertainty</p>
+        <div class="uq-maps">
+          <div><img src="{{ '/assets/portfolio/uq-crop-image.webp' | relative_url }}" alt="True-colour HLS image of farmland, woodland and a town" width="400" height="400" loading="lazy"><span>Satellite image</span></div>
+          <div><img src="{{ '/assets/portfolio/uq-crop-class.webp' | relative_url }}" alt="Predicted crop map with corn, winter wheat, fallow, forest and developed land" width="400" height="400" loading="lazy"><span>Crop map</span></div>
+          <div><img src="{{ '/assets/portfolio/uq-crop-aleatoric.webp' | relative_url }}" alt="Aleatoric uncertainty, bright along field edges and mixed land" width="400" height="400" loading="lazy"><span>Aleatoric</span></div>
+          <div><img src="{{ '/assets/portfolio/uq-crop-epistemic.webp' | relative_url }}" alt="Epistemic uncertainty, highest on a few fields and small patches" width="400" height="400" loading="lazy"><span>Epistemic</span></div>
+        </div>
+        <div class="table" tabindex="0" role="region" aria-label="Prithvi-EO-2.0 crop-map uncertainty with 5% and all of the labels">
+        <table>
+          <thead><tr><th scope="col">Prithvi, crop maps</th><th scope="col">5% of labels</th><th scope="col">All labels</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Accuracy <small>mIoU ↑</small></th><td>0.441</td><td class="best">0.524</td></tr>
+            <tr><th scope="row">Calibration error <small>ECE ↓</small></th><td>0.073</td><td class="best">0.015</td></tr>
+            <tr><th scope="row">Epistemic share <small>of total uncertainty</small></th><td>23%</td><td class="best">7%</td></tr>
+            <tr><th scope="row">Finds wrong pixels <small>AUROC ↑</small></th><td>0.761</td><td class="best">0.789</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <figcaption>One test chip from the HLS multi-temporal crop dataset, three-seed ensemble of Prithvi-EO-2.0-300M trained on all labels. Brighter means more uncertain; aleatoric is shown from 0 to 2.5 bits, epistemic on its own scale (0 to 0.63 bits). Table: ensembles on all 771 test chips.</figcaption>
       </figure>
     </article>
     <article class="row" id="hurricanes">

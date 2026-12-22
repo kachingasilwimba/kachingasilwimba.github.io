@@ -1,11 +1,14 @@
 {% assign item = include.item %}
+{% assign lead = item.authors | slice: 0, 17 %}
+{% if item.url contains '://' %}{% assign href = item.url %}{% else %}{% assign href = item.url | relative_url %}{% endif %}
 <li class="publication-item" data-topic="{{ item.topic | escape }}" data-venue="{{ item.venue | escape }}" data-kind="{{ item.kind | escape }}">
   <span class="publication-year">{{ item.year }}</span>
   <article>
-    <p class="publication-type">{{ item.venue | escape }} · {{ item.kind | escape }}</p>
-    <h3><a href="{{ item.url | escape }}">{{ item.title | escape }}</a></h3>
-    {% if item.authors %}<p class="publication-authors">{{ item.authors | escape }}</p>{% endif %}
+    <p class="publication-type">{{ item.venue | escape }} · {{ item.kind | escape }}{% if lead == "Kachinga Silwimba" and item.authors contains "," %}<span class="first-author">First author</span>{% endif %}</p>
+    <h3><a href="{{ href | escape }}">{{ item.title | escape }}</a></h3>
+    {% if item.authors %}<p class="publication-authors">{{ item.authors | escape | replace: "Kachinga Silwimba", "<strong>Kachinga Silwimba</strong>" | replace: "K. Silwimba", "<strong>K. Silwimba</strong>" }}</p>{% endif %}
     {% if item.summary %}<p class="publication-summary">{{ item.summary | escape }}</p>{% endif %}
+    {% if item.versions %}<p class="publication-versions">Earlier version: {% for v in item.versions %}<a href="{{ v.url | escape }}">{{ v.label | escape }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>{% endif %}
     <div class="resource-links">
         {% if item.study %}<a href="{{ '/research/' | append: item.study | append: '/' | relative_url }}">Case study</a>{% endif %}
         {% if item.code %}<a href="{{ item.code | escape }}" aria-label="Code for {{ item.title | escape }}">Code</a>{% endif %}

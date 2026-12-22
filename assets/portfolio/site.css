@@ -345,3 +345,11 @@ body.reading {
     display: none !important;
   }
 }
+
+/* Publications: own name in author lists, first-author tag, earlier versions, summary line */
+.publication-authors strong { color: var(--ink); font-weight: 800; }
+.publication-type .first-author { display: inline-block; margin-left: .55rem; padding: .05rem .45rem; border: 1px solid #b9c6e6; border-radius: 999px; color: var(--blue); font-size: .72rem; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; vertical-align: .08em; }
+.publication-versions { margin-top: .35rem; color: var(--muted); font-size: .85rem; }
+.publication-versions a { color: var(--blue); }
+.page-head p.publication-stats { margin-top: .6rem; font-family: var(--mono, monospace); font-size: .85rem; color: var(--muted); letter-spacing: .01em; }
+.section-note { margin: -.4rem 0 .8rem; color: var(--muted); font-size: .92rem; max-width: 46rem; }

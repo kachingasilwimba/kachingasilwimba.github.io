@@ -9,12 +9,19 @@ description: Kachinga Silwimba’s journal articles, preprints, datasets, softwa
   <header class="page-head">
     <p class="kicker"><span class="signal" aria-hidden="true"></span> Research · Publications</p>
     <h1>Research and publications</h1>
-    <p>My research examines how to make scientific models faster, how to measure their uncertainty, and how to evaluate them against observations.</p>
+    <p>I build and test machine learning for Earth-system and satellite data: emulators of land models, geospatial foundation models, and uncertainty estimates that can be checked against observations.</p>
+    {% assign pubs = site.data.research.publications %}
+    {% assign journals = pubs | where: "kind", "Journal article" %}
+    {% assign n_first = 0 %}{% for a in journals %}{% assign lead = a.authors | slice: 0, 17 %}{% if lead == "Kachinga Silwimba" %}{% assign n_first = n_first | plus: 1 %}{% endif %}{% endfor %}
+    {% assign preprints = pubs | where: "kind", "Preprint" %}
+    <p class="publication-stats">{{ journals.size }} journal articles ({{ n_first }} first-author) · {{ preprints.size }} preprints · {{ site.data.research.writing.size }} SIAM News articles</p>
     {% include portfolio-subnav.html %}
     <nav class="page-jump on-this-page" aria-label="On this page">
+      <a href="#current-work">Current work</a>
       <a href="#journal-articles">Journal articles</a>
       <a href="#other-research">Preprints and academic work</a>
       <a href="#research-writing">Research writing</a>
+      <a href="#earlier-work">Earlier work</a>
       <a href="{{ site.author.scholar | escape }}">Google Scholar <svg aria-hidden="true"><use href="#up"/></svg></a>
     </nav>
   </header>
@@ -26,19 +33,32 @@ description: Kachinga Silwimba’s journal articles, preprints, datasets, softwa
     <label>Topic
       <select name="topic">
         <option value="">All topics</option>
-        {% assign topics = site.data.research.publications | concat: site.data.research.writing | map: "topic" | uniq | sort %}
+        {% assign topics = site.data.research.current | concat: site.data.research.publications | concat: site.data.research.writing | map: "topic" | uniq | sort %}
         {% for topic in topics %}<option>{{ topic | escape }}</option>{% endfor %}
       </select>
     </label>
     <button type="reset">Reset</button>
     <output aria-live="polite"></output>
   </form>
+  <section class="collection-section" id="current-work" aria-labelledby="current-title">
+    <h2 id="current-title">Current work</h2>
+    <p class="section-note">Technical reports from my NASA-funded postdoctoral research, published as step-by-step lessons with code, figures and statistics. Not peer reviewed.</p>
+    <ol class="publication-list">
+      {% for entry in site.data.research.current %}
+        {% include portfolio-research-entry.html item=entry %}
+      {% endfor %}
+    </ol>
+  </section>
+
   <section class="collection-section" id="journal-articles" aria-labelledby="journal-title">
     <h2 id="journal-title">Journal articles</h2>
     <ol class="publication-list">
       {% assign journal_articles = site.data.research.publications | where: "kind", "Journal article" %}
-      {% for entry in journal_articles %}
-        {% include portfolio-research-entry.html item=entry %}
+      {% for entry in journal_articles %}{% assign lead = entry.authors | slice: 0, 17 %}
+        {% if lead == "Kachinga Silwimba" and entry.earlier_work != true %}{% include portfolio-research-entry.html item=entry %}{% endif %}
+      {% endfor %}
+      {% for entry in journal_articles %}{% assign lead = entry.authors | slice: 0, 17 %}
+        {% if lead != "Kachinga Silwimba" and entry.earlier_work != true %}{% include portfolio-research-entry.html item=entry %}{% endif %}
       {% endfor %}
     </ol>
   </section>
@@ -47,7 +67,7 @@ description: Kachinga Silwimba’s journal articles, preprints, datasets, softwa
     <h2 id="preprints-title">Preprints and academic work</h2>
     <ol class="publication-list">
       {% for entry in site.data.research.publications %}
-        {% unless entry.kind == "Journal article" %}
+        {% unless entry.kind == "Journal article" or entry.earlier_work %}
           {% include portfolio-research-entry.html item=entry %}
         {% endunless %}
       {% endfor %}
@@ -59,6 +79,15 @@ description: Kachinga Silwimba’s journal articles, preprints, datasets, softwa
     <ol class="publication-list">
       {% for entry in site.data.research.writing %}
         {% include portfolio-research-entry.html item=entry %}
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="collection-section" id="earlier-work" aria-labelledby="earlier-title">
+    <h2 id="earlier-title">Earlier work</h2>
+    <ol class="publication-list">
+      {% for entry in site.data.research.publications %}
+        {% if entry.earlier_work %}{% include portfolio-research-entry.html item=entry %}{% endif %}
       {% endfor %}
     </ol>
   </section>

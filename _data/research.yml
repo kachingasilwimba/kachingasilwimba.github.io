@@ -1,3 +1,37 @@
+current:
+  - title: Is Prithvi-EO-2.0 better than other Earth-observation foundation models?
+    year: 2026
+    venue: GeoAI Projects
+    authors: Kachinga Silwimba
+    url: /geoai/foundation-models/getting-started/
+    summary: Trained Prithvi-EO-2.0 and the size-matched TerraMind-L and DOFA-L with one fixed recipe on flood, landslide and crop mapping, hurricane forest damage and cloud filling, with checks against independent data. Thirteen lessons with code, figures and statistics.
+    topic: Geospatial AI
+    kind: Technical report
+  - title: How far can a foundation model's uncertainty be trusted?
+    year: 2026
+    venue: GeoAI Projects
+    authors: Kachinga Silwimba
+    url: /geoai/foundation-models/crop-uncertainty/
+    summary: Split the uncertainty of every model's maps into aleatoric and epistemic parts with seed and probe ensembles, and tested calibration, error detection and behaviour on unseen events across all five tasks.
+    topic: Geospatial AI
+    kind: Technical report
+  - title: Prithvi-EO-2.0 storm embeddings for hurricane damage and power outages
+    year: 2026
+    venue: GeoAI Projects
+    authors: Kachinga Silwimba
+    url: /geoai/storm-embeddings/getting-started/
+    summary: Compared satellite embeddings before and after Hurricanes Ida, Laura and Michael against wind, a forest-damage survey and county power outages, and tested pre-storm forecasts on an unseen storm.
+    topic: Geospatial AI
+    kind: Technical report
+  - title: 'Prithvi-EO-2.0 backbone study: landslides and crops'
+    year: 2026
+    venue: GeoAI Projects
+    authors: Kachinga Silwimba
+    url: /geoai/model-study/getting-started/
+    summary: Benchmarked four Prithvi-EO-2.0 backbones with TerraTorch in 72 label-efficiency experiments against ResNet-50 and U-Net, and traced a data-loading bug that changed crop-mapping accuracy.
+    topic: Geospatial AI
+    kind: Technical report
+
 publications:
   - title: Integrating Meteorological Forcings and Satellite-Derived Observations to Emulate Snow Water Equivalent in the Colorado Rocky Mountains Using a Spatiotemporal Deep Learning Model
     year: 2026
@@ -5,7 +39,7 @@ publications:
     authors: Stanley Akor, Alejandro Flores, Ibrahim Alabi, Hans-Peter Marshall, and Kachinga Silwimba
     url: https://doi.org/10.1175/JHM-D-25-0208.1
     summary: Combined weather model inputs with satellite observations in a convolutional recurrent network to reproduce the amount of water stored in the Colorado Rocky Mountains snowpack.
-    topic: Snowpack emulation
+    topic: Hydrology and snow
     code: https://github.com/stanleyakor1/naoh_mp_swe_emulation
     kind: Journal article
 
@@ -16,10 +50,13 @@ publications:
     url: https://doi.org/10.1029/2025MS005587
     study: emulation
     summary: Trained a surrogate on 400 Community Land Model simulations to estimate monthly vegetation canopy variation and its uncertainty across the contiguous United States. Used the surrogate to measure how 32 model parameters affect those estimates by season.
-    topic: Uncertainty quantification
+    topic: Land-surface modeling
     code: https://doi.org/10.5281/zenodo.17418678
     data: https://doi.org/10.5281/zenodo.15170936
     kind: Journal article
+    versions:
+      - label: Preprint, ESS Open Archive, 2025
+        url: https://doi.org/10.22541/essoar.176409114.40301018/v1
 
   - title: Uncertainty-Aware Diagnosis of Precipitation Type in AI Weather Models Using an Evidential Deep Neural Network
     year: 2026
@@ -27,7 +64,7 @@ publications:
     authors: Stanley Akor, Alejandro N. Flores, John Schreck, David John Gagne, Charles Becker, and Kachinga Silwimba
     url: https://doi.org/10.22541/essoar.15005511/v1
     summary: Investigates how an evidential neural network can identify precipitation types and estimate uncertainty in AI weather model output.
-    topic: Weather model diagnostics
+    topic: Weather and climate
     kind: Preprint
 
   - title: Evidential Deep Learning Emulation of Monthly Streamflow Anomalies From Land Surface Model Perturbed-Parameter Ensembles in Snow-Dominated Basins
@@ -37,7 +74,7 @@ publications:
     url: https://doi.org/10.22541/essoar.15003561/v1
     study: streamflow
     summary: Trains an evidential neural network on land-model ensembles to estimate monthly departures from typical streamflow in snow-dominated basins.
-    topic: Streamflow emulation
+    topic: Hydrology and snow
     kind: Preprint
 
   - title: Understanding Parameter Uncertainty in a Land Surface Model with Evidential Deep Learning for Enhanced Hydrological Predictions
@@ -55,16 +92,7 @@ publications:
     authors: Kachinga Silwimba, Alejandro N. Flores, Linnia Hawkins, Charles Becker, Katherine Dagon, David John Gagne, Irene Cionni, Jodi Mead, Stanley Akor, Pamela L. Sullivan, Sharon A. Billings, Daniel Hirmas, Li Li, Jesse Nippert, Andy Wood, and Guoqiang Tang
     url: https://doi.org/10.22541/essoar.176643123.38647569/v1
     summary: Explores whether training on a wider range of simulations and catchments improves streamflow predictions and uncertainty estimates for snow-dominated basins.
-    topic: Streamflow emulation
-    kind: Preprint
-
-  - title: Efficient Emulation, Uncertainty Quantification, and Sensitivity Analysis for a Land Surface Model using Evidential Deep Learning
-    year: 2025
-    venue: ESS Open Archive
-    authors: Kachinga Silwimba, Alejandro N. Flores, Linnia Hawkins, Charles Becker, Katherine Dagon, David John Gagne, Jodi Mead, Irene Cionni, Stanley Akor, Pamela L. Sullivan, Sharon A. Billings, Daniel R. Hirmas, Hoori Ajami, Li Li, Jesse B. Nippert, and Daniel Kennedy
-    url: https://doi.org/10.22541/essoar.176409114.40301018/v1
-    summary: Earlier version of the land-surface emulation study published in Journal of Advances in Modeling Earth Systems in 2026.
-    topic: Uncertainty quantification
+    topic: Hydrology and snow
     kind: Preprint
 
   - title: Soil parameterization in land surface models drives large discrepancies in soil moisture predictions across hydrologically complex regions of the contiguous United States
@@ -74,19 +102,13 @@ publications:
     url: https://doi.org/10.5194/gmd-18-7707-2025
     study: moisture
     summary: Tested alternative soil parameter settings and mapped where they change simulated soil moisture. The central Great Plains showed especially large differences.
-    topic: Soil moisture
+    topic: Land-surface modeling
     code: https://doi.org/10.5281/zenodo.14888812
     data: https://doi.org/10.5281/zenodo.15078448
     kind: Journal article
-
-  - title: Soil Parameterization in Land Surface Models Drives Large Discrepancies in Soil Moisture Predictions Across Hydrologically Complex regions of the Contiguous United States
-    year: 2025
-    venue: EGUsphere
-    authors: Kachinga Silwimba, Alejandro N. Flores, Irene Cionni, Sharon A. Billings, Pamela L. Sullivan, Hoori Ajami, Daniel R. Hirmas, and Li Li
-    url: https://doi.org/10.5194/egusphere-2025-713
-    summary: Earlier version of the soil moisture study published in Geoscientific Model Development in 2025.
-    topic: Soil moisture
-    kind: Preprint
+    versions:
+      - label: Preprint, EGUsphere, 2025
+        url: https://doi.org/10.5194/egusphere-2025-713
 
   - title: History Matching with Evidential Deep Neural Networks to Improve Terrestrial Water Storage Simulations in the Community Land Model
     year: 2024
@@ -94,8 +116,11 @@ publications:
     authors: Kachinga Silwimba, Alejandro N. Flores, Linnia Hawkins, Charles Becker, Katie Dagon, Irene Cionne, Pamela L. Sullivan, Sharon A. Billings, Daniel Hirmas, Hoori Ajami, Matthew T. Amato, and Li Li
     url: https://doi.org/10.22541/essoar.173524553.35038718/v1
     summary: Used an uncertainty-aware emulator and GRACE satellite observations to identify plausible land model settings for estimating terrestrial water storage.
-    topic: Water storage
+    topic: Land-surface modeling
     kind: Preprint
+    versions:
+      - label: AGU Fall Meeting 2024, GC11T-0152
+        url: https://ui.adsabs.harvard.edu/abs/2024AGUFMGC11T0152S/abstract
 
   - title: Deep Learning Approach to predict Snow Water Equivalent from Atmospheric Forcings
     year: 2024
@@ -103,23 +128,15 @@ publications:
     authors: Stanley Akor, Kachinga Silwimba, and Alejandro N. Flores
     url: https://doi.org/10.22541/essoar.173457175.57831871/v1
     summary: Explored combining simulated weather, terrain, vegetation, and satellite snow cover to estimate how much water is stored in snowpack.
-    topic: Snowpack emulation
+    topic: Hydrology and snow
     kind: Preprint
-
-  - title: History Matching with Evidential Deep Neural Networks to Improve Terrestrial Water Storage Simulations in the Community Land Model
-    year: 2024
-    venue: AGU Fall Meeting, GC11T-0152
-    authors: Kachinga Silwimba, Alejandro N. Flores, Charles Becker, Linnia R. Hawkins, Katherine Dagon, and Irene Cionni
-    url: https://ui.adsabs.harvard.edu/abs/2024AGUFMGC11T0152S/abstract
-    topic: Water storage
-    kind: Conference abstract
 
   - title: Examining Hydrometeorological Controls on Transpiration in a Semiarid, Snow-Dominated Watershed Using Machine-Learning Enabled Approaches
     year: 2024
     venue: AGU Fall Meeting, H21R-0875
     authors: D. Bishop, A. N. Flores, S. Akor, K. Silwimba, and I. Cionni
     url: https://ui.adsabs.harvard.edu/abs/2024AGUFMH21R.0875B/abstract
-    topic: Watershed hydrology
+    topic: Hydrology and snow
     kind: Conference abstract
 
   - title: Fitting Rwanda’s Currency Market Returns with the Poisson Compound Model with Normal Inverse Gaussian Jumps
@@ -128,15 +145,16 @@ publications:
     authors: Emmanuel Malichi, Marcel Ndengo, Danny Mukonda, Stephen Kiilu, Denish Azamuke, and Kachinga Silwimba
     url: https://doi.org/10.4236/jfrm.2023.124020
     summary: Compared three statistical models for currency returns in Rwanda. A compound Poisson model with normal inverse Gaussian jumps provided the best fit among those tested.
-    topic: Statistical modeling
+    topic: Statistics
     kind: Journal article
+    earlier_work: true
 
   - title: Integrating Empirical Orthogonal Functions (EOFs) into Machine Learning Model
     year: 2023
     venue: Boise State University Research Computing Days
     authors: Kachinga Silwimba
     url: https://scholarworks.boisestate.edu/rcd_2023/14/
-    topic: Climate data analysis
+    topic: Weather and climate
     code: https://github.com/kachingasilwimba/Research-Computing-Days
     kind: Research poster
 
@@ -146,8 +164,9 @@ publications:
     authors: Kachinga Silwimba
     url: https://library.nexteinstein.org/thesis/comparison-and-evaluation-of-cmip5-and-cmip6-global-atmospheric-models-in-simulating-precipitation-extremes-over-southern-africa/
     summary: Evaluated two generations of global climate models against observations of precipitation extremes in Southern Africa.
-    topic: Climate model evaluation
+    topic: Weather and climate
     kind: Master’s research essay
+    earlier_work: true
 
 writing:
   - title: 'When Ensembles Teach: Evidential Emulators for Snowmelt Streamflow'
@@ -156,7 +175,7 @@ writing:
     authors: Kachinga Silwimba
     url: https://www.siam.org/publications/siam-news/articles/when-ensembles-teach-evidential-emulators-for-snowmelt-streamflow/
     summary: Explains how an emulator learned from multiple simulations and used uncertainty to identify difficult predictions across 69 snow-dominated basins.
-    topic: Streamflow emulation
+    topic: Hydrology and snow
     kind: Research article
 
   - title: 'Enhancing Leaf Area Index Simulations With Evidential Deep Learning: A Probabilistic Approach to Uncertainty and Sensitivity'
@@ -165,7 +184,7 @@ writing:
     authors: Kachinga Silwimba
     url: https://www.siam.org/publications/siam-news/articles/enhancing-leaf-area-index-simulations-with-evidential-deep-learning-a-probabilistic-approach-to-uncertainty-and-sensitivity/
     summary: Explains how a probabilistic neural network estimates vegetation canopy and identifies which model settings contribute most to its variability.
-    topic: Uncertainty quantification
+    topic: Land-surface modeling
     kind: Research article
 
   - title: 'Impact of Soil Hydraulic Parameter Variability on Soil Moisture: An Empirical Orthogonal Function Analysis'
@@ -174,5 +193,5 @@ writing:
     authors: Kachinga Silwimba
     url: https://www.siam.org/publications/siam-news/articles/impact-of-soil-hydraulic-parameter-variability-on-soil-moisture-an-empirical-orthogonal-function-analysis/
     summary: Describes using empirical orthogonal functions to find dominant soil moisture patterns and see how they respond to changes in model settings.
-    topic: Soil moisture
+    topic: Land-surface modeling
     kind: Research article

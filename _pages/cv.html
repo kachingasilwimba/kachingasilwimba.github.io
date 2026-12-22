@@ -13,10 +13,10 @@ redirect_from:
   <header class="resume-head">
     <p class="kicker"><span class="signal" aria-hidden="true"></span>Résumé</p>
     <h1>Kachinga Silwimba</h1>
-    <p class="resume-headline">Data Scientist | AI, Machine Learning &amp; Data Engineering</p>
+    <p class="resume-headline">Geospatial Data Scientist | Machine Learning Engineer | Data Engineer</p>
     <p class="resume-contact"><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a> · <a href="https://kachingasilwimba.com/">kachingasilwimba.com</a> · <a href="https://www.linkedin.com/in/kachinga-silwimba/">LinkedIn</a> · <a href="https://github.com/kachingasilwimba">GitHub</a></p>
     <p><a class="resume-download" href="{{ '/assets/Kachinga_Silwimba_Resume.pdf' | relative_url }}" download>Download résumé PDF</a></p>
-    <p class="resume-summary">Data scientist with a Ph.D. in Computing (Data Science emphasis) and a NASA-funded postdoctoral appointment at the University at Albany, SUNY. Current research integrates satellite, weather, and power infrastructure data to study power outages. Experienced in uncertainty estimation, scientific machine learning, and scalable data processing on Linux and HPC.</p>
+    <p class="resume-summary">Data scientist with a Ph.D. in Computing (Data Science emphasis) and a NASA-funded postdoctoral appointment at the University at Albany, SUNY. Current research integrates satellite, weather, and power infrastructure data to study power outages. Experienced in geospatial foundation models, uncertainty quantification, scientific machine learning, and scalable data processing on Linux and HPC.</p>
   </header>
 
   <section class="resume-section" aria-labelledby="resume-skills">
@@ -36,8 +36,10 @@ redirect_from:
     <ul>
       <li>Evaluate IBM–NASA’s Prithvi-EO-2.0 geospatial foundation model on 30 m Harmonized Landsat–Sentinel-2 imagery: benchmarked four backbones with TerraTorch, ran 72 label-efficiency experiments against ResNet-50 and U-Net baselines, and found and fixed a data-loading bug that raised crop-mapping mIoU from 0.463 to 0.510.</li>
       <li>Built a GPU/HPC pipeline that combines satellite embeddings with weather and power infrastructure data to study outage location, severity, and restoration time; for Hurricane Michael, embedding change tracked peak gusts (ρ = 0.72) and power outages (ρ = 0.63).</li>
+      <li>Compared Prithvi-EO-2.0 with the size-matched TerraMind-L and DOFA-L under one fixed TerraTorch recipe on five tasks: Prithvi led on crop mapping (mIoU 0.508), hurricane forest damage (AUC 0.94 for Michael) and cloud filling (RMSE 224 vs 243 and 293), while a U-Net trained from scratch matched it on floods.</li>
+      <li>Quantified aleatoric and epistemic uncertainty on all five tasks with seed and probe ensembles: 90% cloud-fill intervals covered 90–92% of true values, setting aside the 10% most uncertain flood pixels cut errors from 2.1% to 0.3%, and epistemic uncertainty gave no warning on an unseen hurricane whose damage probabilities were 2–5× off.</li>
     </ul>
-    <p class="resume-refs"><a href="{{ '/' | relative_url }}#hurricanes">Hurricane comparison</a> · <a href="{{ '/geoai/storm-embeddings/prestorm-exposure/' | relative_url }}">Forecast evaluation</a></p>
+    <p class="resume-refs"><a href="{{ '/' | relative_url }}#hurricanes">Hurricane comparison</a> · <a href="{{ '/geoai/storm-embeddings/prestorm-exposure/' | relative_url }}">Forecast evaluation</a> · <a href="{{ '/' | relative_url }}#foundation-models">Foundation-model comparison</a> · <a href="{{ '/' | relative_url }}#uncertainty">Uncertainty analysis</a></p>
   </article>
   <article class="resume-item">
     <h3>NSF National Center for Atmospheric Research</h3>

@@ -38,7 +38,7 @@ layout: portfolio
   {% assign headline = story.title | default: page.title %}
   <header class="reader-width lesson-header">
     <div class="lesson-heading">
-      <p class="lesson-index"><span></span>Tutorial {{ page.number | prepend: '0' | slice: -2, 2 }}{% if page.level and page.level != "" %}<b aria-hidden="true">/</b>{{ page.level | escape }}{% endif %}</p>
+      <p class="lesson-index"><span></span>Lesson {{ page.number | prepend: '0' | slice: -2, 2 }}{% if page.level and page.level != "" %}<b aria-hidden="true">/</b>{{ page.level | escape }}{% endif %}</p>
       <h1{% if headline.size > 37 %} data-long{% endif %}>{{ headline | escape }}</h1>
       {% if story.summary %}<p class="standfirst">{{ story.summary | escape }}</p>{% elsif intro %}<div class="standfirst">{{ intro }}</div>{% endif %}
       <div class="reading-meta">
@@ -111,7 +111,7 @@ layout: portfolio
         <button type="button" class="complete-btn" data-complete aria-pressed="false" hidden><span class="complete-check" aria-hidden="true"></span><span data-label>Mark as complete</span></button>
         <span class="tutorial-track-status" data-track-status aria-live="polite" hidden></span>
       </div>
-      <nav class="tutorial-pager" aria-label="Tutorial navigation">
+      <nav class="tutorial-pager" aria-label="Previous and next lessons">
         {% if idx > 0 %}{% assign prev = items[prev_i] %}<a class="pager-prev" href="{{ prev.url | relative_url }}"><span><svg aria-hidden="true"><use href="#i-left"/></svg> Previous lesson</span>{{ site.data.lesson_editorial[prev.url].title | default: prev.title | escape }}</a>{% else %}<a class="pager-prev" href="{{ '/geoai/' | relative_url }}#{{ track.id }}"><span><svg aria-hidden="true"><use href="#i-left"/></svg> Series overview</span>{{ series }}</a>{% endif %}
         {% if next_i < items.size %}{% assign nxt = items[next_i] %}<a class="pager-next" href="{{ nxt.url | relative_url }}"><span>Next lesson <svg aria-hidden="true"><use href="#icon-next"/></svg></span>{{ site.data.lesson_editorial[nxt.url].title | default: nxt.title | escape }}</a>{% else %}<a class="pager-next" href="{{ '/geoai/' | relative_url }}"><span>End of series <svg aria-hidden="true"><use href="#icon-next"/></svg></span>All GeoAI Projects</a>{% endif %}
       </nav>

@@ -1,0 +1,163 @@
+{
+ "id": "rexburg-idaho",
+ "status": "done",
+ "place": "Rexburg, Idaho",
+ "bbox": [
+  -111.94,
+  43.77,
+  -111.86,
+  43.83
+ ],
+ "result": {
+  "mapped_acres": 10428.8,
+  "classes": [
+   {
+    "name": "Alfalfa",
+    "acres": 3426.4,
+    "percent": 32.86,
+    "expected_acres": 2670.2,
+    "mean_confidence": 0.655
+   },
+   {
+    "name": "Wetlands",
+    "acres": 1764.5,
+    "percent": 16.92,
+    "expected_acres": 1565.5,
+    "mean_confidence": 0.678
+   },
+   {
+    "name": "Barley",
+    "acres": 1455.1,
+    "percent": 13.95,
+    "expected_acres": 1305.1,
+    "mean_confidence": 0.588
+   },
+   {
+    "name": "Spring Wheat",
+    "acres": 1343.0,
+    "percent": 12.88,
+    "expected_acres": 1239.2,
+    "mean_confidence": 0.595
+   },
+   {
+    "name": "Natural Vegetation",
+    "acres": 1137.1,
+    "percent": 10.9,
+    "expected_acres": 1393.9,
+    "mean_confidence": 0.8
+   },
+   {
+    "name": "Developed / Barren",
+    "acres": 447.5,
+    "percent": 4.29,
+    "expected_acres": 487.6,
+    "mean_confidence": 0.425
+   },
+   {
+    "name": "Corn",
+    "acres": 315.4,
+    "percent": 3.02,
+    "expected_acres": 349.3,
+    "mean_confidence": 0.925
+   },
+   {
+    "name": "Open Water",
+    "acres": 221.5,
+    "percent": 2.12,
+    "expected_acres": 269.2,
+    "mean_confidence": 0.693
+   },
+   {
+    "name": "Winter Wheat",
+    "acres": 193.7,
+    "percent": 1.86,
+    "expected_acres": 297.3,
+    "mean_confidence": 0.683
+   },
+   {
+    "name": "Other",
+    "acres": 75.2,
+    "percent": 0.72,
+    "expected_acres": 514.8,
+    "mean_confidence": 0.36
+   },
+   {
+    "name": "Potatoes",
+    "acres": 28.0,
+    "percent": 0.27,
+    "expected_acres": 113.4,
+    "mean_confidence": 0.36
+   },
+   {
+    "name": "Fallow / Idle Cropland",
+    "acres": 20.2,
+    "percent": 0.19,
+    "expected_acres": 87.9,
+    "mean_confidence": 0.451
+   },
+   {
+    "name": "Sugar Beets",
+    "acres": 1.1,
+    "percent": 0.01,
+    "expected_acres": 41.0,
+    "mean_confidence": 0.224
+   }
+  ],
+  "mean_confidence": 0.654,
+  "mean_entropy_bits": 1.504,
+  "epistemic_share": 0.0238,
+  "year": 2024,
+  "model": "prithvi-eo-2.0-600m-tl-crops18-seeds012",
+  "image_dates": [
+   "2024-04-14",
+   "2024-06-23",
+   "2024-09-06"
+  ],
+  "clear_percent": [
+   100.0,
+   99.9,
+   98.8
+  ],
+  "requested_acres": 10605.8,
+  "classes_in_model": [
+   "Natural Vegetation",
+   "Forest",
+   "Corn",
+   "Soybeans",
+   "Wetlands",
+   "Developed / Barren",
+   "Open Water",
+   "Winter Wheat",
+   "Alfalfa",
+   "Fallow / Idle Cropland",
+   "Cotton",
+   "Sorghum",
+   "Other",
+   "Potatoes",
+   "Sugar Beets",
+   "Barley",
+   "Dry Beans",
+   "Spring Wheat"
+  ],
+  "notes": [
+   "'Other' groups every crop the model does not name."
+  ],
+  "overlay_bounds": [
+   [
+    43.760269952021176,
+    -111.9542935460247
+   ],
+   [
+    43.83963027338379,
+    -111.8461363858167
+   ]
+  ]
+ },
+ "files": {
+  "crops.tif": "maps/rexburg-idaho/crops.tif",
+  "confidence.tif": "maps/rexburg-idaho/confidence.tif",
+  "crops.png": "maps/rexburg-idaho/crops.png",
+  "confidence.png": "maps/rexburg-idaho/confidence.png",
+  "image.png": "maps/rexburg-idaho/image.png"
+ }
+}

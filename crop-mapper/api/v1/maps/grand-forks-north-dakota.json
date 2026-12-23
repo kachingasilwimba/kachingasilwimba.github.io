@@ -1,0 +1,177 @@
+{
+ "id": "grand-forks-north-dakota",
+ "status": "done",
+ "place": "Grand Forks, North Dakota",
+ "bbox": [
+  -97.35,
+  47.9,
+  -97.26,
+  47.96
+ ],
+ "result": {
+  "mapped_acres": 11085.0,
+  "classes": [
+   {
+    "name": "Natural Vegetation",
+    "acres": 4710.3,
+    "percent": 42.49,
+    "expected_acres": 3475.1,
+    "mean_confidence": 0.614
+   },
+   {
+    "name": "Wetlands",
+    "acres": 1527.9,
+    "percent": 13.78,
+    "expected_acres": 1880.6,
+    "mean_confidence": 0.619
+   },
+   {
+    "name": "Spring Wheat",
+    "acres": 1486.3,
+    "percent": 13.41,
+    "expected_acres": 1352.9,
+    "mean_confidence": 0.759
+   },
+   {
+    "name": "Soybeans",
+    "acres": 1376.6,
+    "percent": 12.42,
+    "expected_acres": 1187.1,
+    "mean_confidence": 0.641
+   },
+   {
+    "name": "Other",
+    "acres": 632.0,
+    "percent": 5.7,
+    "expected_acres": 880.5,
+    "mean_confidence": 0.423
+   },
+   {
+    "name": "Developed / Barren",
+    "acres": 350.0,
+    "percent": 3.16,
+    "expected_acres": 405.5,
+    "mean_confidence": 0.41
+   },
+   {
+    "name": "Fallow / Idle Cropland",
+    "acres": 319.4,
+    "percent": 2.88,
+    "expected_acres": 500.5,
+    "mean_confidence": 0.401
+   },
+   {
+    "name": "Open Water",
+    "acres": 205.0,
+    "percent": 1.85,
+    "expected_acres": 222.6,
+    "mean_confidence": 0.878
+   },
+   {
+    "name": "Corn",
+    "acres": 179.7,
+    "percent": 1.62,
+    "expected_acres": 325.3,
+    "mean_confidence": 0.658
+   },
+   {
+    "name": "Sugar Beets",
+    "acres": 134.8,
+    "percent": 1.22,
+    "expected_acres": 141.0,
+    "mean_confidence": 0.721
+   },
+   {
+    "name": "Dry Beans",
+    "acres": 128.1,
+    "percent": 1.16,
+    "expected_acres": 162.2,
+    "mean_confidence": 0.35
+   },
+   {
+    "name": "Alfalfa",
+    "acres": 33.4,
+    "percent": 0.3,
+    "expected_acres": 216.3,
+    "mean_confidence": 0.555
+   },
+   {
+    "name": "Forest",
+    "acres": 1.6,
+    "percent": 0.01,
+    "expected_acres": 56.6,
+    "mean_confidence": 0.415
+   },
+   {
+    "name": "Potatoes",
+    "acres": 0.0,
+    "percent": 0.0,
+    "expected_acres": 114.2,
+    "mean_confidence": null
+   },
+   {
+    "name": "Barley",
+    "acres": 0.0,
+    "percent": 0.0,
+    "expected_acres": 123.8,
+    "mean_confidence": null
+   }
+  ],
+  "mean_confidence": 0.618,
+  "mean_entropy_bits": 1.722,
+  "epistemic_share": 0.0344,
+  "year": 2024,
+  "model": "prithvi-eo-2.0-600m-tl-crops18-seeds012",
+  "image_dates": [
+   "2024-04-06",
+   "2024-06-25",
+   "2024-09-08"
+  ],
+  "clear_percent": [
+   100.0,
+   100.0,
+   100.0
+  ],
+  "requested_acres": 11085.3,
+  "classes_in_model": [
+   "Natural Vegetation",
+   "Forest",
+   "Corn",
+   "Soybeans",
+   "Wetlands",
+   "Developed / Barren",
+   "Open Water",
+   "Winter Wheat",
+   "Alfalfa",
+   "Fallow / Idle Cropland",
+   "Cotton",
+   "Sorghum",
+   "Other",
+   "Potatoes",
+   "Sugar Beets",
+   "Barley",
+   "Dry Beans",
+   "Spring Wheat"
+  ],
+  "notes": [
+   "'Other' groups every crop the model does not name."
+  ],
+  "overlay_bounds": [
+   [
+    47.899276442858074,
+    -97.35160228776343
+   ],
+   [
+    47.96127235994895,
+    -97.25871648738547
+   ]
+  ]
+ },
+ "files": {
+  "crops.tif": "maps/grand-forks-north-dakota/crops.tif",
+  "confidence.tif": "maps/grand-forks-north-dakota/confidence.tif",
+  "crops.png": "maps/grand-forks-north-dakota/crops.png",
+  "confidence.png": "maps/grand-forks-north-dakota/confidence.png",
+  "image.png": "maps/grand-forks-north-dakota/image.png"
+ }
+}

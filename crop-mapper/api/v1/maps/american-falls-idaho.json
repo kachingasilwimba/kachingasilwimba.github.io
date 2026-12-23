@@ -1,0 +1,163 @@
+{
+ "id": "american-falls-idaho",
+ "status": "done",
+ "place": "American Falls, Idaho",
+ "bbox": [
+  -112.95,
+  42.8,
+  -112.87,
+  42.86
+ ],
+ "result": {
+  "mapped_acres": 10611.3,
+  "classes": [
+   {
+    "name": "Potatoes",
+    "acres": 2727.0,
+    "percent": 25.7,
+    "expected_acres": 2533.7,
+    "mean_confidence": 0.857
+   },
+   {
+    "name": "Winter Wheat",
+    "acres": 2325.6,
+    "percent": 21.92,
+    "expected_acres": 2154.4,
+    "mean_confidence": 0.857
+   },
+   {
+    "name": "Sugar Beets",
+    "acres": 1439.8,
+    "percent": 13.57,
+    "expected_acres": 1355.6,
+    "mean_confidence": 0.885
+   },
+   {
+    "name": "Open Water",
+    "acres": 1179.8,
+    "percent": 11.12,
+    "expected_acres": 1156.5,
+    "mean_confidence": 0.97
+   },
+   {
+    "name": "Spring Wheat",
+    "acres": 1161.1,
+    "percent": 10.94,
+    "expected_acres": 1113.6,
+    "mean_confidence": 0.757
+   },
+   {
+    "name": "Barley",
+    "acres": 549.1,
+    "percent": 5.17,
+    "expected_acres": 664.4,
+    "mean_confidence": 0.732
+   },
+   {
+    "name": "Developed / Barren",
+    "acres": 464.6,
+    "percent": 4.38,
+    "expected_acres": 464.5,
+    "mean_confidence": 0.418
+   },
+   {
+    "name": "Alfalfa",
+    "acres": 397.2,
+    "percent": 3.74,
+    "expected_acres": 396.7,
+    "mean_confidence": 0.521
+   },
+   {
+    "name": "Natural Vegetation",
+    "acres": 116.3,
+    "percent": 1.1,
+    "expected_acres": 152.7,
+    "mean_confidence": 0.482
+   },
+   {
+    "name": "Fallow / Idle Cropland",
+    "acres": 115.2,
+    "percent": 1.09,
+    "expected_acres": 185.7,
+    "mean_confidence": 0.422
+   },
+   {
+    "name": "Dry Beans",
+    "acres": 110.1,
+    "percent": 1.04,
+    "expected_acres": 149.4,
+    "mean_confidence": 0.661
+   },
+   {
+    "name": "Wetlands",
+    "acres": 25.6,
+    "percent": 0.24,
+    "expected_acres": 46.0,
+    "mean_confidence": 0.303
+   },
+   {
+    "name": "Other",
+    "acres": 0.0,
+    "percent": 0.0,
+    "expected_acres": 171.8,
+    "mean_confidence": null
+   }
+  ],
+  "mean_confidence": 0.812,
+  "mean_entropy_bits": 0.937,
+  "epistemic_share": 0.0289,
+  "year": 2024,
+  "model": "prithvi-eo-2.0-600m-tl-crops18-seeds012",
+  "image_dates": [
+   "2024-04-09",
+   "2024-06-23",
+   "2024-09-06"
+  ],
+  "clear_percent": [
+   100.0,
+   99.4,
+   98.9
+  ],
+  "requested_acres": 10773.3,
+  "classes_in_model": [
+   "Natural Vegetation",
+   "Forest",
+   "Corn",
+   "Soybeans",
+   "Wetlands",
+   "Developed / Barren",
+   "Open Water",
+   "Winter Wheat",
+   "Alfalfa",
+   "Fallow / Idle Cropland",
+   "Cotton",
+   "Sorghum",
+   "Other",
+   "Potatoes",
+   "Sugar Beets",
+   "Barley",
+   "Dry Beans",
+   "Spring Wheat"
+  ],
+  "notes": [
+   "'Other' groups every crop the model does not name."
+  ],
+  "overlay_bounds": [
+   [
+    42.78965994809615,
+    -112.96468185144278
+   ],
+   [
+    42.87042888447002,
+    -112.85526704983702
+   ]
+  ]
+ },
+ "files": {
+  "crops.tif": "maps/american-falls-idaho/crops.tif",
+  "confidence.tif": "maps/american-falls-idaho/confidence.tif",
+  "crops.png": "maps/american-falls-idaho/crops.png",
+  "confidence.png": "maps/american-falls-idaho/confidence.png",
+  "image.png": "maps/american-falls-idaho/image.png"
+ }
+}

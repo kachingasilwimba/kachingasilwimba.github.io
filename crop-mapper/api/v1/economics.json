@@ -1,0 +1,273 @@
+{
+ "region": "Eastern and south-central Idaho, irrigated",
+ "scenario_years": [
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023
+ ],
+ "sources": {
+  "price, state_yield": "USDA NASS, 2024 Idaho Annual Statistical Bulletin (marketing-year average price and state yield). Sugar beet 2023 price = value / production from the same bulletin, which marks it as subject to revision. Dry bean yields converted from pounds to cwt.",
+  "budget_yield, total_cost, land_rent, irrigation_acre_inches": "University of Idaho Extension costs and returns estimates, 2019: EBB4-Po5 (potatoes, Bannock/Bingham/Power), EBB4-Su, EBB4-SWW, EBB4-SWS, EBB4-MB, EBB4-AH (eastern Idaho); EBB3-FC, EBB3-DB (south-central Idaho). total_cost covers operating and ownership costs including land rent.",
+  "min_gap potatoes": "Three-year interval: yields rose when going from a two- to a three-year interval (Western SARE project SW05-067). Older University of Idaho bulletins advise longer ones on infested ground.",
+  "min_gap others": "Assumption. Replace with the farm's own rules."
+ },
+ "fallow_cost": 210.0,
+ "crops": {
+  "Potatoes": {
+   "unit": "cwt",
+   "budget_yield": 380,
+   "total_cost": 2626.45,
+   "irrigation_acre_inches": 24,
+   "min_gap": 3,
+   "price": [
+    7.2,
+    7.0,
+    6.95,
+    7.23,
+    7.25,
+    7.98,
+    7.28,
+    8.46,
+    12.5,
+    9.63
+   ],
+   "state_yield": [
+    415,
+    405,
+    430,
+    435,
+    450,
+    425,
+    450,
+    420,
+    410,
+    435
+   ]
+  },
+  "Sugar Beets": {
+   "unit": "ton",
+   "budget_yield": 40,
+   "total_cost": 1759.59,
+   "irrigation_acre_inches": 35,
+   "min_gap": 3,
+   "price": [
+    45.0,
+    45.5,
+    43.2,
+    40.2,
+    46.0,
+    50.9,
+    53.5,
+    60.0,
+    67.0,
+    86.16
+   ],
+   "state_yield": [
+    37.3,
+    38.3,
+    41.4,
+    39.2,
+    40.5,
+    39.0,
+    40.5,
+    39.5,
+    38.1,
+    40.0
+   ]
+  },
+  "Winter Wheat": {
+   "unit": "bu",
+   "budget_yield": 125,
+   "total_cost": 690.13,
+   "irrigation_acre_inches": 19,
+   "min_gap": 1,
+   "price": [
+    6.03,
+    4.96,
+    3.95,
+    4.4,
+    5.07,
+    5.0,
+    5.07,
+    6.79,
+    7.97,
+    6.77
+   ],
+   "state_yield": [
+    80,
+    82,
+    94,
+    80,
+    90,
+    87,
+    101,
+    71,
+    90,
+    89
+   ]
+  },
+  "Spring Wheat": {
+   "unit": "bu",
+   "budget_yield": 115,
+   "total_cost": 715.29,
+   "irrigation_acre_inches": 20,
+   "min_gap": 1,
+   "price": [
+    6.49,
+    5.13,
+    4.35,
+    5.05,
+    5.27,
+    5.08,
+    5.18,
+    7.09,
+    8.2,
+    7.03
+   ],
+   "state_yield": [
+    76,
+    70,
+    87,
+    85,
+    95,
+    89,
+    91,
+    63,
+    81,
+    82
+   ]
+  },
+  "Barley": {
+   "unit": "bu",
+   "budget_yield": 125,
+   "total_cost": 705.36,
+   "irrigation_acre_inches": 20,
+   "min_gap": 1,
+   "price": [
+    5.11,
+    5.86,
+    5.19,
+    4.75,
+    5.03,
+    5.02,
+    4.92,
+    5.38,
+    7.61,
+    7.76
+   ],
+   "state_yield": [
+    94,
+    97,
+    107,
+    95,
+    101,
+    104,
+    110,
+    89,
+    111,
+    112
+   ]
+  },
+  "Corn": {
+   "unit": "bu",
+   "budget_yield": 200,
+   "total_cost": 1033.3,
+   "irrigation_acre_inches": 32,
+   "min_gap": 1,
+   "price": [
+    4.16,
+    4.71,
+    4.44,
+    4.21,
+    4.42,
+    4.47,
+    4.8,
+    6.05,
+    7.37,
+    6.75
+   ],
+   "state_yield": [
+    200,
+    207,
+    188,
+    203,
+    213,
+    205,
+    199,
+    210,
+    216,
+    203
+   ]
+  },
+  "Dry Beans": {
+   "unit": "cwt",
+   "budget_yield": 26,
+   "total_cost": 913.9,
+   "irrigation_acre_inches": 19,
+   "min_gap": 2,
+   "price": [
+    33.0,
+    32.1,
+    27.3,
+    27.8,
+    23.5,
+    29.7,
+    33.7,
+    30.8,
+    43.9,
+    41.1
+   ],
+   "state_yield": [
+    18.0,
+    18.0,
+    19.2,
+    16.1,
+    16.8,
+    23.4,
+    24.3,
+    26.0,
+    23.9,
+    24.7
+   ]
+  },
+  "Alfalfa": {
+   "unit": "ton",
+   "budget_yield": 6,
+   "total_cost": 796.63,
+   "irrigation_acre_inches": 28,
+   "min_gap": 1,
+   "continue_only": true,
+   "price": [
+    200,
+    170,
+    129,
+    136,
+    152,
+    158,
+    157,
+    213,
+    272,
+    204
+   ],
+   "state_yield": [
+    3.9,
+    4.2,
+    4.4,
+    4.0,
+    4.2,
+    4.4,
+    4.5,
+    4.1,
+    4.3,
+    4.5
+   ]
+  }
+ }
+}

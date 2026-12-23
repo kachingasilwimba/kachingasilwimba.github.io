@@ -1,0 +1,156 @@
+{
+ "id": "moses-lake-washington",
+ "status": "done",
+ "place": "Moses Lake, Washington",
+ "bbox": [
+  -119.36,
+  47.02,
+  -119.27,
+  47.08
+ ],
+ "result": {
+  "mapped_acres": 11135.5,
+  "classes": [
+   {
+    "name": "Open Water",
+    "acres": 4084.5,
+    "percent": 36.68,
+    "expected_acres": 3657.3,
+    "mean_confidence": 0.853
+   },
+   {
+    "name": "Natural Vegetation",
+    "acres": 3855.7,
+    "percent": 34.62,
+    "expected_acres": 3374.1,
+    "mean_confidence": 0.751
+   },
+   {
+    "name": "Alfalfa",
+    "acres": 778.6,
+    "percent": 6.99,
+    "expected_acres": 864.4,
+    "mean_confidence": 0.892
+   },
+   {
+    "name": "Other",
+    "acres": 680.8,
+    "percent": 6.11,
+    "expected_acres": 654.6,
+    "mean_confidence": 0.63
+   },
+   {
+    "name": "Corn",
+    "acres": 469.3,
+    "percent": 4.21,
+    "expected_acres": 528.8,
+    "mean_confidence": 0.85
+   },
+   {
+    "name": "Developed / Barren",
+    "acres": 342.7,
+    "percent": 3.08,
+    "expected_acres": 625.1,
+    "mean_confidence": 0.526
+   },
+   {
+    "name": "Potatoes",
+    "acres": 280.0,
+    "percent": 2.51,
+    "expected_acres": 273.0,
+    "mean_confidence": 0.653
+   },
+   {
+    "name": "Spring Wheat",
+    "acres": 270.0,
+    "percent": 2.42,
+    "expected_acres": 238.7,
+    "mean_confidence": 0.685
+   },
+   {
+    "name": "Dry Beans",
+    "acres": 215.9,
+    "percent": 1.94,
+    "expected_acres": 180.0,
+    "mean_confidence": 0.646
+   },
+   {
+    "name": "Wetlands",
+    "acres": 143.0,
+    "percent": 1.28,
+    "expected_acres": 468.5,
+    "mean_confidence": 0.417
+   },
+   {
+    "name": "Winter Wheat",
+    "acres": 12.9,
+    "percent": 0.12,
+    "expected_acres": 46.0,
+    "mean_confidence": 0.447
+   },
+   {
+    "name": "Fallow / Idle Cropland",
+    "acres": 2.2,
+    "percent": 0.02,
+    "expected_acres": 65.0,
+    "mean_confidence": 0.424
+   }
+  ],
+  "mean_confidence": 0.777,
+  "mean_entropy_bits": 1.042,
+  "epistemic_share": 0.0372,
+  "year": 2024,
+  "model": "prithvi-eo-2.0-600m-tl-crops18-seeds012",
+  "image_dates": [
+   "2024-03-19",
+   "2024-06-25",
+   "2024-08-31"
+  ],
+  "clear_percent": [
+   100.0,
+   99.9,
+   98.6
+  ],
+  "requested_acres": 11267.2,
+  "classes_in_model": [
+   "Natural Vegetation",
+   "Forest",
+   "Corn",
+   "Soybeans",
+   "Wetlands",
+   "Developed / Barren",
+   "Open Water",
+   "Winter Wheat",
+   "Alfalfa",
+   "Fallow / Idle Cropland",
+   "Cotton",
+   "Sorghum",
+   "Other",
+   "Potatoes",
+   "Sugar Beets",
+   "Barley",
+   "Dry Beans",
+   "Spring Wheat"
+  ],
+  "notes": [
+   "'Other' groups every crop the model does not name."
+  ],
+  "overlay_bounds": [
+   [
+    47.005202418284725,
+    -119.38115781707656
+   ],
+   [
+    47.09493261431552,
+    -119.24946479642463
+   ]
+  ]
+ },
+ "files": {
+  "crops.tif": "maps/moses-lake-washington/crops.tif",
+  "confidence.tif": "maps/moses-lake-washington/confidence.tif",
+  "crops.png": "maps/moses-lake-washington/crops.png",
+  "confidence.png": "maps/moses-lake-washington/confidence.png",
+  "image.png": "maps/moses-lake-washington/image.png"
+ }
+}

@@ -208,6 +208,13 @@ outreach:
     summary: Profiles how I combined model emulation and EOF analysis on HPC to make large CLM5 studies faster and cheaper.
 
 software:
+  - title: 'Crop Mapper: crop maps and field plans from a satellite foundation model'
+    year: 2026
+    venue: This site
+    url: /crop-mapper/
+    kind: Software
+    summary: Maps 18 crop and land classes from three satellite dates with a fine-tuned Prithvi-EO-2.0, reports confidence, and plans crops under water, rotation and contract limits. Includes an open read-only API.
+
   - title: Evidential Deep-Learning Emulator for Land Surface Models with Uncertainty Quantification and Seasonal Sensitivity Analysis
     year: 2025
     venue: Zenodo

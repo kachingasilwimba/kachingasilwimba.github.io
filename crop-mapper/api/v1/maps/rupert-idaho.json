@@ -1,0 +1,170 @@
+{
+ "id": "rupert-idaho",
+ "status": "done",
+ "place": "Rupert, Idaho",
+ "bbox": [
+  -113.72,
+  42.65,
+  -113.64,
+  42.71
+ ],
+ "result": {
+  "mapped_acres": 10798.8,
+  "classes": [
+   {
+    "name": "Alfalfa",
+    "acres": 3136.2,
+    "percent": 29.04,
+    "expected_acres": 2738.6,
+    "mean_confidence": 0.78
+   },
+   {
+    "name": "Barley",
+    "acres": 1991.8,
+    "percent": 18.44,
+    "expected_acres": 1791.3,
+    "mean_confidence": 0.769
+   },
+   {
+    "name": "Potatoes",
+    "acres": 1480.7,
+    "percent": 13.71,
+    "expected_acres": 1441.5,
+    "mean_confidence": 0.858
+   },
+   {
+    "name": "Sugar Beets",
+    "acres": 1092.4,
+    "percent": 10.12,
+    "expected_acres": 1039.2,
+    "mean_confidence": 0.835
+   },
+   {
+    "name": "Natural Vegetation",
+    "acres": 1063.7,
+    "percent": 9.85,
+    "expected_acres": 1038.3,
+    "mean_confidence": 0.748
+   },
+   {
+    "name": "Winter Wheat",
+    "acres": 807.5,
+    "percent": 7.48,
+    "expected_acres": 863.5,
+    "mean_confidence": 0.836
+   },
+   {
+    "name": "Developed / Barren",
+    "acres": 460.8,
+    "percent": 4.27,
+    "expected_acres": 571.9,
+    "mean_confidence": 0.405
+   },
+   {
+    "name": "Spring Wheat",
+    "acres": 407.4,
+    "percent": 3.77,
+    "expected_acres": 503.5,
+    "mean_confidence": 0.588
+   },
+   {
+    "name": "Dry Beans",
+    "acres": 135.7,
+    "percent": 1.26,
+    "expected_acres": 172.6,
+    "mean_confidence": 0.741
+   },
+   {
+    "name": "Corn",
+    "acres": 126.8,
+    "percent": 1.17,
+    "expected_acres": 172.9,
+    "mean_confidence": 0.855
+   },
+   {
+    "name": "Open Water",
+    "acres": 55.8,
+    "percent": 0.52,
+    "expected_acres": 60.4,
+    "mean_confidence": 0.863
+   },
+   {
+    "name": "Other",
+    "acres": 23.4,
+    "percent": 0.22,
+    "expected_acres": 273.9,
+    "mean_confidence": 0.435
+   },
+   {
+    "name": "Fallow / Idle Cropland",
+    "acres": 10.0,
+    "percent": 0.09,
+    "expected_acres": 80.0,
+    "mean_confidence": 0.268
+   },
+   {
+    "name": "Wetlands",
+    "acres": 6.7,
+    "percent": 0.06,
+    "expected_acres": 28.2,
+    "mean_confidence": 0.293
+   }
+  ],
+  "mean_confidence": 0.771,
+  "mean_entropy_bits": 1.096,
+  "epistemic_share": 0.0196,
+  "year": 2024,
+  "model": "prithvi-eo-2.0-600m-tl-crops18-seeds012",
+  "image_dates": [
+   "2024-04-12",
+   "2024-06-23",
+   "2024-09-06"
+  ],
+  "clear_percent": [
+   100.0,
+   100.0,
+   100.0
+  ],
+  "requested_acres": 10799.5,
+  "classes_in_model": [
+   "Natural Vegetation",
+   "Forest",
+   "Corn",
+   "Soybeans",
+   "Wetlands",
+   "Developed / Barren",
+   "Open Water",
+   "Winter Wheat",
+   "Alfalfa",
+   "Fallow / Idle Cropland",
+   "Cotton",
+   "Sorghum",
+   "Other",
+   "Potatoes",
+   "Sugar Beets",
+   "Barley",
+   "Dry Beans",
+   "Spring Wheat"
+  ],
+  "notes": [
+   "'Other' groups every crop the model does not name."
+  ],
+  "overlay_bounds": [
+   [
+    42.63916384360679,
+    -113.73551593065703
+   ],
+   [
+    42.72078900232067,
+    -113.62484348765351
+   ]
+  ]
+ },
+ "files": {
+  "crops.tif": "maps/rupert-idaho/crops.tif",
+  "confidence.tif": "maps/rupert-idaho/confidence.tif",
+  "crops.png": "maps/rupert-idaho/crops.png",
+  "confidence.png": "maps/rupert-idaho/confidence.png",
+  "image.png": "maps/rupert-idaho/image.png"
+ }
+}

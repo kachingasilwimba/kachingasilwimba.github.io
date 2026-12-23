@@ -1,0 +1,84 @@
+{
+ "maps": [
+  {
+   "id": "blackfoot-idaho",
+   "place": "Blackfoot, Idaho",
+   "year": 2024,
+   "bbox": [
+    -112.55,
+    43.05,
+    -112.47,
+    43.11
+   ],
+   "url": "maps/blackfoot-idaho.json"
+  },
+  {
+   "id": "american-falls-idaho",
+   "place": "American Falls, Idaho",
+   "year": 2024,
+   "bbox": [
+    -112.95,
+    42.8,
+    -112.87,
+    42.86
+   ],
+   "url": "maps/american-falls-idaho.json"
+  },
+  {
+   "id": "rexburg-idaho",
+   "place": "Rexburg, Idaho",
+   "year": 2024,
+   "bbox": [
+    -111.94,
+    43.77,
+    -111.86,
+    43.83
+   ],
+   "url": "maps/rexburg-idaho.json"
+  },
+  {
+   "id": "rupert-idaho",
+   "place": "Rupert, Idaho",
+   "year": 2024,
+   "bbox": [
+    -113.72,
+    42.65,
+    -113.64,
+    42.71
+   ],
+   "url": "maps/rupert-idaho.json"
+  },
+  {
+   "id": "moses-lake-washington",
+   "place": "Moses Lake, Washington",
+   "year": 2024,
+   "bbox": [
+    -119.36,
+    47.02,
+    -119.27,
+    47.08
+   ],
+   "url": "maps/moses-lake-washington.json"
+  },
+  {
+   "id": "grand-forks-north-dakota",
+   "place": "Grand Forks, North Dakota",
+   "year": 2024,
+   "bbox": [
+    -97.35,
+    47.9,
+    -97.26,
+    47.96
+   ],
+   "url": "maps/grand-forks-north-dakota.json"
+  }
+ ],
+ "plans": [
+  {
+   "id": "example",
+   "url": "plans/example.json"
+  }
+ ],
+ "model": "model.json",
+ "economics": "economics.json"
+}

@@ -1,0 +1,167 @@
+{
+ "name": "Prithvi-EO-2.0-600M-TL + UPerNet, 18 classes",
+ "parameters_millions": 718.5,
+ "input_bands": [
+  "BLUE",
+  "GREEN",
+  "RED",
+  "NIR_NARROW",
+  "SWIR_1",
+  "SWIR_2"
+ ],
+ "dates": 3,
+ "resolution_m": 30,
+ "training_data": "Fine-tuned from the 13-class model on 866 chips of potato country in ID, WA, OR, ND, MN, CO and WI, 2021-2023 (labels from the USDA CDL)",
+ "test": {
+  "what": "115 random cropland chips in 47 held-out 13 km blocks, 2024; three-seed ensemble; brackets are 95% intervals from resampling blocks",
+  "agreement": [
+   0.762,
+   0.742,
+   0.783
+  ],
+  "potato_iou": [
+   0.776,
+   0.729,
+   0.816
+  ],
+  "potato_recall": [
+   0.902,
+   0.873,
+   0.925
+  ],
+  "potato_precision": [
+   0.848,
+   0.805,
+   0.882
+  ],
+  "baseline_potato_iou": [
+   0.622,
+   0.561,
+   0.677
+  ],
+  "potato_iou_minus_baseline": [
+   0.155,
+   0.12,
+   0.191
+  ],
+  "iou": {
+   "Natural Vegetation": 0.622,
+   "Forest": 0.461,
+   "Corn": 0.728,
+   "Soybeans": 0.591,
+   "Wetlands": 0.377,
+   "Developed / Barren": 0.381,
+   "Open Water": 0.56,
+   "Winter Wheat": 0.748,
+   "Alfalfa": 0.592,
+   "Fallow / Idle Cropland": 0.602,
+   "Sorghum": 0.0,
+   "Other": 0.421,
+   "Potatoes": 0.776,
+   "Sugar Beets": 0.847,
+   "Barley": 0.626,
+   "Dry Beans": 0.453,
+   "Spring Wheat": 0.651
+  }
+ },
+ "limits": [
+  "Trained and tested in potato-growing areas only; elsewhere use the 13-class model.",
+  "Labels are the CDL, itself a classified product, not field surveys.",
+  "The baseline is gradient-boosted trees on each pixel's 18 band values, dates and position.",
+  "'Other' groups every crop the model does not name.",
+  "Fields narrower than about 60 m are mostly mixed pixels at 30 m."
+ ],
+ "version": "prithvi-eo-2.0-600m-tl-crops18-seeds012",
+ "classes": [
+  {
+   "id": 0,
+   "name": "Natural Vegetation",
+   "color": "#c9d8a0"
+  },
+  {
+   "id": 1,
+   "name": "Forest",
+   "color": "#2f6b3a"
+  },
+  {
+   "id": 2,
+   "name": "Corn",
+   "color": "#f2c230"
+  },
+  {
+   "id": 3,
+   "name": "Soybeans",
+   "color": "#3f8f3a"
+  },
+  {
+   "id": 4,
+   "name": "Wetlands",
+   "color": "#7fb6ad"
+  },
+  {
+   "id": 5,
+   "name": "Developed / Barren",
+   "color": "#9a9a9a"
+  },
+  {
+   "id": 6,
+   "name": "Open Water",
+   "color": "#3a76b8"
+  },
+  {
+   "id": 7,
+   "name": "Winter Wheat",
+   "color": "#b5763a"
+  },
+  {
+   "id": 8,
+   "name": "Alfalfa",
+   "color": "#e08bc0"
+  },
+  {
+   "id": 9,
+   "name": "Fallow / Idle Cropland",
+   "color": "#d9cbb0"
+  },
+  {
+   "id": 10,
+   "name": "Cotton",
+   "color": "#d8443c"
+  },
+  {
+   "id": 11,
+   "name": "Sorghum",
+   "color": "#e8752a"
+  },
+  {
+   "id": 12,
+   "name": "Other",
+   "color": "#7a5ba6"
+  },
+  {
+   "id": 13,
+   "name": "Potatoes",
+   "color": "#8c4a2f"
+  },
+  {
+   "id": 14,
+   "name": "Sugar Beets",
+   "color": "#b0246b"
+  },
+  {
+   "id": 15,
+   "name": "Barley",
+   "color": "#d6b26a"
+  },
+  {
+   "id": 16,
+   "name": "Dry Beans",
+   "color": "#4b5fa8"
+  },
+  {
+   "id": 17,
+   "name": "Spring Wheat",
+   "color": "#e3c58f"
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "id": "blackfoot-idaho",
+ "status": "done",
+ "place": "Blackfoot, Idaho",
+ "bbox": [
+  -112.55,
+  43.05,
+  -112.47,
+  43.11
+ ],
+ "result": {
+  "mapped_acres": 10727.7,
+  "classes": [
+   {
+    "name": "Wetlands",
+    "acres": 4579.3,
+    "percent": 42.69,
+    "expected_acres": 3980.4,
+    "mean_confidence": 0.84
+   },
+   {
+    "name": "Winter Wheat",
+    "acres": 2254.4,
+    "percent": 21.01,
+    "expected_acres": 2078.0,
+    "mean_confidence": 0.868
+   },
+   {
+    "name": "Potatoes",
+    "acres": 1685.5,
+    "percent": 15.71,
+    "expected_acres": 1575.4,
+    "mean_confidence": 0.896
+   },
+   {
+    "name": "Natural Vegetation",
+    "acres": 991.9,
+    "percent": 9.25,
+    "expected_acres": 1214.8,
+    "mean_confidence": 0.784
+   },
+   {
+    "name": "Alfalfa",
+    "acres": 427.2,
+    "percent": 3.98,
+    "expected_acres": 587.6,
+    "mean_confidence": 0.713
+   },
+   {
+    "name": "Developed / Barren",
+    "acres": 204.8,
+    "percent": 1.91,
+    "expected_acres": 289.6,
+    "mean_confidence": 0.429
+   },
+   {
+    "name": "Open Water",
+    "acres": 177.9,
+    "percent": 1.66,
+    "expected_acres": 244.0,
+    "mean_confidence": 0.731
+   },
+   {
+    "name": "Barley",
+    "acres": 160.6,
+    "percent": 1.5,
+    "expected_acres": 214.7,
+    "mean_confidence": 0.579
+   },
+   {
+    "name": "Sugar Beets",
+    "acres": 120.1,
+    "percent": 1.12,
+    "expected_acres": 116.2,
+    "mean_confidence": 0.836
+   },
+   {
+    "name": "Spring Wheat",
+    "acres": 103.9,
+    "percent": 0.97,
+    "expected_acres": 157.1,
+    "mean_confidence": 0.476
+   },
+   {
+    "name": "Fallow / Idle Cropland",
+    "acres": 22.0,
+    "percent": 0.21,
+    "expected_acres": 90.6,
+    "mean_confidence": 0.299
+   },
+   {
+    "name": "Other",
+    "acres": 0.0,
+    "percent": 0.0,
+    "expected_acres": 113.5,
+    "mean_confidence": null
+   }
+  ],
+  "mean_confidence": 0.826,
+  "mean_entropy_bits": 0.845,
+  "epistemic_share": 0.0318,
+  "year": 2024,
+  "model": "prithvi-eo-2.0-600m-tl-crops18-seeds012",
+  "image_dates": [
+   "2024-04-09",
+   "2024-06-23",
+   "2024-09-06"
+  ],
+  "clear_percent": [
+   99.2,
+   100.0,
+   100.0
+  ],
+  "requested_acres": 10730.1,
+  "classes_in_model": [
+   "Natural Vegetation",
+   "Forest",
+   "Corn",
+   "Soybeans",
+   "Wetlands",
+   "Developed / Barren",
+   "Open Water",
+   "Winter Wheat",
+   "Alfalfa",
+   "Fallow / Idle Cropland",
+   "Cotton",
+   "Sorghum",
+   "Other",
+   "Potatoes",
+   "Sugar Beets",
+   "Barley",
+   "Dry Beans",
+   "Spring Wheat"
+  ],
+  "notes": [
+   "'Other' groups every crop the model does not name."
+  ],
+  "overlay_bounds": [
+   [
+    43.04000121491448,
+    -112.56471957996172
+   ],
+   [
+    43.1201801823243,
+    -112.45566410446962
+   ]
+  ]
+ },
+ "files": {
+  "crops.tif": "maps/blackfoot-idaho/crops.tif",
+  "confidence.tif": "maps/blackfoot-idaho/confidence.tif",
+  "crops.png": "maps/blackfoot-idaho/crops.png",
+  "confidence.png": "maps/blackfoot-idaho/confidence.png",
+  "image.png": "maps/blackfoot-idaho/image.png"
+ }
+}

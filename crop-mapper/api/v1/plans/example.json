@@ -1,0 +1,372 @@
+{
+ "request": {
+  "fields": [
+   {
+    "name": "North pivot",
+    "acres": 130,
+    "history": [
+     "Potatoes",
+     "Barley"
+    ]
+   },
+   {
+    "name": "South pivot",
+    "acres": 125,
+    "history": [
+     "Winter Wheat",
+     "Potatoes"
+    ]
+   },
+   {
+    "name": "River field",
+    "acres": 130,
+    "history": [
+     "Barley",
+     "Winter Wheat"
+    ]
+   },
+   {
+    "name": "Hay ground",
+    "acres": 118,
+    "history": [
+     "Alfalfa",
+     "Alfalfa"
+    ]
+   },
+   {
+    "name": "Beet ground",
+    "acres": 140,
+    "history": [
+     "Winter Wheat",
+     "Sugar Beets"
+    ]
+   },
+   {
+    "name": "Corner",
+    "acres": 75,
+    "history": [
+     "Corn",
+     "Barley"
+    ]
+   },
+   {
+    "name": "East pivot",
+    "acres": 130,
+    "history": [
+     "Barley",
+     "Winter Wheat"
+    ]
+   },
+   {
+    "name": "Home field",
+    "acres": 60,
+    "history": [
+     "Potatoes",
+     "Winter Wheat"
+    ]
+   }
+  ],
+  "seasons": 3,
+  "water_acre_inches": 22000,
+  "risk_aversion": 0.5,
+  "limits": {
+   "Potatoes": {
+    "min_production": 80000,
+    "max_production": 130000
+   },
+   "Sugar Beets": {
+    "max_acres": 150
+   }
+  }
+ },
+ "response": {
+  "plan": [
+   {
+    "field": "North pivot",
+    "acres": 130.0,
+    "crops": [
+     "Barley",
+     "Sugar Beets",
+     "Potatoes"
+    ]
+   },
+   {
+    "field": "South pivot",
+    "acres": 125.0,
+    "crops": [
+     "Sugar Beets",
+     "Potatoes",
+     "Barley"
+    ]
+   },
+   {
+    "field": "River field",
+    "acres": 130.0,
+    "crops": [
+     "Potatoes",
+     "Barley",
+     "Barley"
+    ]
+   },
+   {
+    "field": "Hay ground",
+    "acres": 118.0,
+    "crops": [
+     "Alfalfa",
+     "Alfalfa",
+     "Potatoes"
+    ]
+   },
+   {
+    "field": "Beet ground",
+    "acres": 140.0,
+    "crops": [
+     "Barley",
+     "Potatoes",
+     "Sugar Beets"
+    ]
+   },
+   {
+    "field": "Corner",
+    "acres": 75.0,
+    "crops": [
+     "Barley",
+     "Potatoes",
+     "Barley"
+    ]
+   },
+   {
+    "field": "East pivot",
+    "acres": 130.0,
+    "crops": [
+     "Potatoes",
+     "Barley",
+     "Barley"
+    ]
+   },
+   {
+    "field": "Home field",
+    "acres": 60.0,
+    "crops": [
+     "Winter Wheat",
+     "Fallow",
+     "Potatoes"
+    ]
+   }
+  ],
+  "seasons": [
+   {
+    "acres": {
+     "Barley": 345.0,
+     "Potatoes": 260.0,
+     "Sugar Beets": 125.0,
+     "Alfalfa": 118.0,
+     "Winter Wheat": 60.0
+    },
+    "water_acre_inches": 21959.0,
+    "production": {
+     "Potatoes": {
+      "amount": 98800.0,
+      "unit": "cwt"
+     },
+     "Sugar Beets": {
+      "amount": 5000.0,
+      "unit": "ton"
+     },
+     "Winter Wheat": {
+      "amount": 7500.0,
+      "unit": "bu"
+     },
+     "Barley": {
+      "amount": 43125.0,
+      "unit": "bu"
+     },
+     "Alfalfa": {
+      "amount": 708.0,
+      "unit": "ton"
+     }
+    }
+   },
+   {
+    "acres": {
+     "Potatoes": 340.0,
+     "Barley": 260.0,
+     "Sugar Beets": 130.0,
+     "Alfalfa": 118.0,
+     "Fallow": 60.0
+    },
+    "water_acre_inches": 21214.0,
+    "production": {
+     "Potatoes": {
+      "amount": 129200.0,
+      "unit": "cwt"
+     },
+     "Sugar Beets": {
+      "amount": 5200.0,
+      "unit": "ton"
+     },
+     "Barley": {
+      "amount": 32500.0,
+      "unit": "bu"
+     },
+     "Alfalfa": {
+      "amount": 708.0,
+      "unit": "ton"
+     }
+    }
+   },
+   {
+    "acres": {
+     "Barley": 460.0,
+     "Potatoes": 308.0,
+     "Sugar Beets": 140.0
+    },
+    "water_acre_inches": 21492.0,
+    "production": {
+     "Potatoes": {
+      "amount": 117040.0,
+      "unit": "cwt"
+     },
+     "Sugar Beets": {
+      "amount": 5600.0,
+      "unit": "ton"
+     },
+     "Barley": {
+      "amount": 57500.0,
+      "unit": "bu"
+     }
+    }
+   }
+  ],
+  "mean_profit": 212019,
+  "bad_year_profit": -28721,
+  "worst_year_profit": -33888,
+  "profit_by_scenario": [
+   -19772,
+   -23555,
+   892,
+   -33888,
+   74319,
+   137159,
+   142182,
+   234461,
+   880660,
+   727734
+  ],
+  "optimality_gap": 0.0,
+  "scenario_years": [
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023
+  ],
+  "notes": [
+   "Scenarios are ten past years (2014-2023) at equal weight, not a price forecast; costs are 2019 budgets.",
+   "Yield swings are state averages, which move less than a single field's, so real risk is higher than shown.",
+   "Alfalfa is offered only where it is already growing: the cost of a new stand is not modelled.",
+   "Profit is after land rent and equipment ownership costs, so it can be negative where cash flow is positive."
+  ],
+  "risk_aversion": 0.5,
+  "frontier": [
+   {
+    "risk_aversion": 0.0,
+    "mean_profit": 216852,
+    "bad_year_profit": -36850
+   },
+   {
+    "risk_aversion": 0.25,
+    "mean_profit": 216253,
+    "bad_year_profit": -34229
+   },
+   {
+    "risk_aversion": 0.5,
+    "mean_profit": 212019,
+    "bad_year_profit": -28721
+   },
+   {
+    "risk_aversion": 0.75,
+    "mean_profit": 201415,
+    "bad_year_profit": -24202
+   },
+   {
+    "risk_aversion": 1.0,
+    "mean_profit": 201415,
+    "bad_year_profit": -24202
+   }
+  ],
+  "value_of_5_percent_more_water": 5632,
+  "fields": [
+   {
+    "name": "North pivot",
+    "acres": 130.0,
+    "history": [
+     "Potatoes",
+     "Barley"
+    ]
+   },
+   {
+    "name": "South pivot",
+    "acres": 125.0,
+    "history": [
+     "Winter Wheat",
+     "Potatoes"
+    ]
+   },
+   {
+    "name": "River field",
+    "acres": 130.0,
+    "history": [
+     "Barley",
+     "Winter Wheat"
+    ]
+   },
+   {
+    "name": "Hay ground",
+    "acres": 118.0,
+    "history": [
+     "Alfalfa",
+     "Alfalfa"
+    ]
+   },
+   {
+    "name": "Beet ground",
+    "acres": 140.0,
+    "history": [
+     "Winter Wheat",
+     "Sugar Beets"
+    ]
+   },
+   {
+    "name": "Corner",
+    "acres": 75.0,
+    "history": [
+     "Corn",
+     "Barley"
+    ]
+   },
+   {
+    "name": "East pivot",
+    "acres": 130.0,
+    "history": [
+     "Barley",
+     "Winter Wheat"
+    ]
+   },
+   {
+    "name": "Home field",
+    "acres": 60.0,
+    "history": [
+     "Potatoes",
+     "Winter Wheat"
+    ]
+   }
+  ],
+  "warnings": []
+ }
+}

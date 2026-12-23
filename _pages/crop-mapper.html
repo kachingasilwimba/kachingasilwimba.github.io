@@ -1,0 +1,83 @@
+---
+title: Crop Mapper
+permalink: /crop-mapper/
+description: Crop maps from three satellite dates with NASA and IBM's Prithvi-EO-2.0, a crop planner that weighs profit against bad years, and an open read-only API.
+---
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="{{ '/assets/portfolio/crop-mapper.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="page-shell" id="cm" data-api="{{ '/crop-mapper/api/v1/' | relative_url }}">
+  <header class="page-head">
+    <p class="kicker"><span class="signal" aria-hidden="true"></span> Software · Geospatial AI</p>
+    <h1>Crop Mapper</h1>
+    <p>Pick an area and a season, and it finds three clear satellite dates, maps what grew on every 30 m pixel and says how sure it is. These six areas were mapped for 2024 with NASA and IBM’s Prithvi-EO-2.0 foundation model, fine-tuned to tell potatoes, sugar beets, barley and 15 other classes apart. A planner then turns field histories into a crop plan.</p>
+    <nav class="page-jump" aria-label="On this page">
+      <a href="#maps">Maps</a><a href="#accuracy">Accuracy</a><a href="#planner">Planner</a><a href="#api">API</a>
+      <a href="https://github.com/kachingasilwimba/crop-mapping-foundation-models">Code (private for now)</a>
+    </nav>
+  </header>
+
+  <section class="collection-section" id="maps" aria-labelledby="maps-title">
+    <h2 id="maps-title">What grew where</h2>
+    <div class="cm-controls">
+      <label for="cm-place">Place<select id="cm-place"></select></label>
+      <label for="cm-layer">Layer<select id="cm-layer"><option value="crops">Crop type</option><option value="confidence">Confidence (red is unsure)</option><option value="image">Mid-season satellite image</option></select></label>
+    </div>
+    <p id="cm-status" class="cm-note" role="status"><noscript>The map needs JavaScript. The files are listed under API.</noscript></p>
+    <div class="cm-app">
+      <div id="cm-map" role="region" aria-label="Crop map"></div>
+      <div class="cm-side">
+        <table><thead><tr><th scope="col">Class</th><th scope="col">Acres</th><th scope="col">Confidence</th></tr></thead><tbody id="cm-rows"></tbody></table>
+        <p class="cm-note" id="cm-dates" style="margin-top:.8rem"></p>
+        <p class="resource-links"><a id="cm-tif" href="#api">GeoTIFF</a><a id="cm-json" href="#api">JSON</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="collection-section content-prose" id="accuracy" aria-labelledby="accuracy-title">
+    <h2 id="accuracy-title">How accurate is it?</h2>
+    <p>The model was tested on 2024, a year it never trained on, in 47 areas kept out of training: 115 random cropland chips across seven potato-growing states. The labels are USDA’s Cropland Data Layer, which is itself a classified map, so these scores measure agreement with it rather than with field surveys.</p>
+    <div class="cm-scroll" tabindex="0" role="region" aria-label="Test scores"><table>
+      <thead><tr><th scope="col">2024 test</th><th scope="col">This model</th><th scope="col">Pixel baseline</th></tr></thead>
+      <tbody>
+        <tr><td>Potatoes, overlap with the labels (IoU)</td><td>0.78 (0.73–0.82)</td><td>0.62 (0.56–0.68)</td></tr>
+        <tr><td>Potato pixels found</td><td>90%</td><td>77%</td></tr>
+        <tr><td>Mapped potatoes that are right</td><td>85%</td><td>76%</td></tr>
+        <tr><td>All pixels in the right class, 18 classes</td><td>76%</td><td>69%</td></tr>
+      </tbody>
+    </table></div>
+    <p>The baseline is gradient-boosted trees on each pixel’s values. The potato gain over it is 0.12 to 0.19 IoU (95% interval, resampling test areas). In the 59 Idaho chips, potato IoU is 0.84.</p>
+    <p>Weak spots: dry beans (0.45), wetlands (0.38), developed land (0.38) and the mixed “Other” class (0.42). Mapped potato area runs about 6% high. The model was trained in potato country and should not be used far outside it.</p>
+  </section>
+
+  <section class="collection-section" id="planner" aria-labelledby="planner-title">
+    <h2 id="planner-title">From map to crop plan</h2>
+    <p class="content-prose">The planner chooses a crop for every field over one to five seasons, within limits on water, contracts and rotation. It scores each plan against ten real years of Idaho prices and yields and can trade average profit for smaller losses in bad years. This example uses a made-up eight-field farm.</p>
+    <dl class="cm-figures" id="cm-money"></dl>
+    <div class="cm-scroll" tabindex="0" role="region" aria-label="Example crop plan"><table class="cm-plan" id="cm-plan"></table></div>
+    <p class="cm-note" style="margin-top:1rem">The past years are 2014 to 2023 at equal weight, not a forecast, and 2022 and 2023 had unusually high prices. Prices and yields are from USDA NASS; costs and irrigation are University of Idaho 2019 budgets. State-average yields move less than a single field’s, so real risk is higher.</p>
+  </section>
+
+  <section class="collection-section content-prose" id="api" aria-labelledby="api-title">
+    <h2 id="api-title">API</h2>
+    <p>The maps on this page are served as a read-only API: plain files, no key needed.</p>
+    <pre class="cm-code"><code>curl {{ site.url }}/crop-mapper/api/v1/index.json
+curl {{ site.url }}/crop-mapper/api/v1/maps/blackfoot-idaho.json
+curl -O {{ site.url }}/crop-mapper/api/v1/maps/blackfoot-idaho/crops.tif</code></pre>
+    <table>
+      <thead><tr><th scope="col">Path under /crop-mapper/api/v1/</th><th scope="col">What it returns</th></tr></thead>
+      <tbody>
+        <tr><td>index.json</td><td>Every map and plan available</td></tr>
+        <tr><td>maps/{place}.json</td><td>Acres and confidence per class, image dates, file paths</td></tr>
+        <tr><td>maps/{place}/crops.tif, confidence.tif</td><td>30 m GeoTIFFs in EPSG:5070</td></tr>
+        <tr><td>plans/example.json</td><td>The planner request and response shown above</td></tr>
+        <tr><td>economics.json</td><td>Prices, yields, costs and water use, with sources</td></tr>
+        <tr><td>model.json</td><td>Classes, test scores and limits</td></tr>
+      </tbody>
+    </table>
+    <p>To map a new area or plan your own fields, run the full service from the <a href="https://github.com/kachingasilwimba/crop-mapping-foundation-models">code repository</a> (private for now). It adds <code>POST /v1/maps</code> and <code>POST /v1/plans</code>, and returns the same fields. The fine-tuned model weights are not in the repository yet.</p>
+  </section>
+</div>
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script defer src="{{ '/assets/portfolio/crop-mapper.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

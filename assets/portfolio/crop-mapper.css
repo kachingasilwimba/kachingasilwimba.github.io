@@ -1,0 +1,24 @@
+.cm-app { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(17rem, 1fr); gap: 1.4rem; }
+.cm-controls { display: flex; flex-wrap: wrap; gap: .7rem 1.1rem; margin-bottom: 1rem; }
+.cm-controls label { display: grid; gap: .25rem; font-size: .88rem; font-weight: 800; }
+.cm-controls select { min-height: 42px; padding: .4rem .7rem; border: 1px solid var(--line); border-radius: 6px; background: var(--white); color: var(--ink); font: inherit; }
+.cm-controls select:focus-visible { outline: 3px solid #4b70f9; outline-offset: 2px; }
+#cm-map { height: clamp(20rem, 52vw, 33rem); border: 1px solid var(--line); border-radius: 7px; background: var(--night); }
+.cm-side table, .cm-plan { width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.cm-side th, .cm-side td { padding: .38rem .2rem; border-bottom: 1px solid var(--line); text-align: right; }
+.cm-side th:first-child, .cm-side td:first-child { text-align: left; }
+.cm-side th, .cm-plan th { color: var(--muted); font-size: .82rem; }
+.cm-swatch { display: inline-block; width: .8rem; height: .8rem; margin-right: .5rem; border-radius: 2px; vertical-align: -.06rem; }
+.cm-note { color: var(--muted); font-size: .9rem; }
+.cm-scroll { overflow-x: auto; }
+.cm-plan th, .cm-plan td { padding: .5rem .5rem .5rem 0; border-bottom: 1px solid var(--line); text-align: left; }
+.cm-crop { display: inline-block; padding: .1rem .6rem; border-left: 5px solid; border-radius: 4px; background: var(--white); white-space: nowrap; }
+.cm-figures { display: flex; flex-wrap: wrap; gap: .8rem 2.4rem; margin: 0 0 1.2rem; }
+.cm-figures div { display: flex; flex-direction: column-reverse; }
+.cm-figures dt { color: var(--muted); font-size: .9rem; }
+.cm-figures dd { margin: 0; font-size: 1.7rem; font-weight: 800; letter-spacing: -.03em; }
+.cm-code { overflow-x: auto; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 7px; background: #071321; color: #eef2fb; font: .86rem/1.6 var(--mono); }
+.leaflet-container { font: inherit; }
+@media (max-width: 860px) { .cm-app { grid-template-columns: 1fr; } }
+.cm-code code { color: inherit; background: none; }
+#cm .content-prose table { margin-bottom: 1.2rem; }

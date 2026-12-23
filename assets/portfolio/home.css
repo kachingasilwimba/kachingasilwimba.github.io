@@ -1609,3 +1609,8 @@ footer .wrap {
   aspect-ratio: 640 / 408;
   border: 1px solid #22394f;
 }
+
+/* Crop Mapper card in Selected work: two larger maps and a class key */
+.uq-maps.cm-pair { grid-template-columns: repeat(2, 1fr); margin-bottom: 12px; }
+.cm-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 18px; font-size: 12px; line-height: 1.5; color: #c9d7e5; }
+.cm-key i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; }

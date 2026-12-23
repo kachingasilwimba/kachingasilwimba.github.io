@@ -233,3 +233,17 @@
   .project-summary {position:static}
   .lesson-row {break-inside:avoid}
 }
+
+/* Crop Mapper banner above the lesson list */
+.tool-banner {display:grid; grid-template-columns:112px minmax(0,1fr) auto; align-items:center; gap:1.4rem; margin:0 0 2rem; padding:1.1rem 1.3rem; border:1px solid var(--line); border-radius:8px; background:var(--tint)}
+.tool-banner img {width:112px; height:112px; border-radius:6px}
+.tool-banner .lesson-index {margin:0 0 .3rem}
+.tool-banner h2 {margin:0 0 .3rem; font-size:1.5rem}
+.tool-banner p:last-child {margin:0; max-width:44rem; color:var(--muted); font-size:.98rem; line-height:1.55}
+.tool-banner .chart-lesson {margin:0; white-space:nowrap}
+@media (max-width:760px) {
+  .tool-banner {grid-template-columns:72px minmax(0,1fr); gap:.9rem 1rem; padding:1rem}
+  .tool-banner img {width:72px; height:72px; align-self:start}
+  .tool-banner .chart-lesson {grid-column:1/-1}
+}
+@media print {.tool-banner {display:none}}

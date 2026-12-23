@@ -11,6 +11,35 @@ redirect_from:
 
   <section class="wrap studies" id="work" aria-labelledby="studies">
     <div class="heading"><h2 id="studies">Selected work</h2><a class="link" href="{{ '/publications/' | relative_url }}">All publications <svg aria-hidden="true"><use href="#up"/></svg></a></div>
+    <article class="row" id="crop-mapper">
+      <div class="description">
+        <p class="tag"><i></i>GeoAI · Software and API</p>
+        <h3>Which crop is growing in which field, and what should be planted next?</h3>
+        <p>I fine-tuned NASA and IBM’s Prithvi-EO-2.0 to tell potatoes, sugar beets, barley and 15 other classes apart from three satellite dates, and built it into a service that maps an area and says how sure it is.</p>
+        <p>In a year and places it had not trained on, it matched USDA’s potato fields with an <strong>IoU of 0.78</strong>, against 0.62 for boosted trees on the same pixels.</p>
+        <p>A crop planner then chooses a crop for each field within water, rotation and contract limits, weighing average profit against bad years.</p>
+        <div class="links"><a class="link" href="{{ '/crop-mapper/' | relative_url }}">Explore the maps <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/crop-mapper/' | relative_url }}#planner">Crop planner <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/crop-mapper/' | relative_url }}#api">API <svg aria-hidden="true"><use href="#icon-next"/></svg></a></div>
+      </div>
+      <figure class="scoreboard uq">
+        <p class="scoreboard-title">American Falls, Idaho, 2024</p>
+        <div class="uq-maps cm-pair">
+          <div><img src="{{ '/assets/portfolio/crop-mapper-image.webp' | relative_url }}" alt="Satellite image of irrigated fields beside American Falls Reservoir in June" width="480" height="480" loading="lazy"><span>Satellite image, June</span></div>
+          <div><img src="{{ '/assets/portfolio/crop-mapper-crops.webp' | relative_url }}" alt="Crop map of the same fields, with potatoes, wheat and sugar beets the largest crops" width="480" height="480" loading="lazy"><span>Crop map</span></div>
+        </div>
+        <p class="cm-key"><span><i style="background:#8c4a2f"></i>Potatoes</span><span><i style="background:#b5763a"></i>Winter wheat</span><span><i style="background:#b0246b"></i>Sugar beets</span><span><i style="background:#e3c58f"></i>Spring wheat</span><span><i style="background:#d6b26a"></i>Barley</span><span><i style="background:#3a76b8"></i>Water</span></p>
+        <div class="table" tabindex="0" role="region" aria-label="Test scores of the crop model and a pixel baseline">
+        <table>
+          <thead><tr><th scope="col">2024 test</th><th scope="col">Prithvi</th><th scope="col">Boosted trees</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Potatoes <small>IoU ↑</small></th><td class="best">0.78</td><td>0.62</td></tr>
+            <tr><th scope="row">Potato pixels found <small>recall ↑</small></th><td class="best">90%</td><td>77%</td></tr>
+            <tr><th scope="row">Mapped potatoes that are right <small>precision ↑</small></th><td class="best">85%</td><td>76%</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <figcaption>The dark patch on the crop map was left blank because it was not clear on all three dates. Trained on 2021–2023 and tested on 115 cropland chips from 2024, in 47 areas kept out of training. Labels are USDA’s Cropland Data Layer, itself a classified map. The model is for potato-growing regions.</figcaption>
+      </figure>
+    </article>
     <article class="row" id="foundation-models">
       <div class="description">
         <p class="tag"><i></i>GeoAI · Foundation models</p>

@@ -1,13 +1,47 @@
-<div id="intro" class="wrap intro" role="region" aria-labelledby="home-title">
+<section class="intro" id="intro" aria-labelledby="home-title">
+  <div class="wrap composition">
     <div class="bio">
-      <div class="tag"><i></i><span class="roles"><span>Geospatial data scientist ·</span> <span>Machine learning engineer ·</span> <span>Data engineer</span></span></div>
+      <p class="eyebrow">Geospatial data scientist</p>
       <h1 id="home-title">Kachinga<br>Silwimba<span>.</span></h1>
-      <p>I build machine learning models for satellite, weather and climate data, from predicting power outages caused by extreme weather to mapping crops and emulating land-surface models, with uncertainty quantification built in.</p>
-      <div class="affiliation"><span>Ph.D. Computing</span></div>
+      <p class="mission">I apply AI and machine learning to Earth system problems. My postdoctoral research uses foundation models and satellite embeddings to forecast grid power output and predict outages.</p>
       <div class="actions">
-        <a class="primary" href="#work">Explore my work <svg aria-hidden="true"><use href="#down"/></svg></a>
-        <a href="{{ '/cv/' | relative_url }}">View résumé <svg aria-hidden="true"><use href="#up"/></svg></a>
+        <a class="btn primary" href="#research">Explore research <svg aria-hidden="true"><use href="#down"/></svg></a>
+        <a class="btn" href="{{ '/cv/' | relative_url }}">View résumé <svg aria-hidden="true"><use href="#ne"/></svg></a>
+      </div>
+      <div class="socials">
+        <a href="{{ site.author.scholar | escape }}"><svg aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a>
+        <a href="{{ site.author.github | escape }}"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+        <a href="{{ site.author.linkedin | escape }}"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
       </div>
     </div>
-    <div class="credit"><a href="https://images.nasa.gov/details/iss065e319769">NASA / Johnson Space Center <svg aria-hidden="true"><use href="#up"/></svg></a></div>
+
+    <figure class="globe static" aria-label="Interactive globe">
+      <div class="earth" id="earth">
+        <svg class="guides" viewBox="0 0 680 630" fill="none" aria-hidden="true">
+          <circle cx="340" cy="315" r="281" stroke-dasharray="1.6 5.3"/>
+          <circle cx="340" cy="315" r="265"/>
+          <path d="M340 21v28m0 532v28M43 315h30m534 0h30"/>
+          <path d="M90 108h12m-6-6v12m492 397h12m-6-6v12"/>
+          <ellipse cx="340" cy="315" rx="365" ry="113" transform="rotate(-29 340 315)"/>
+        </svg>
+        <div class="sphere" id="sphere">
+          <img src="{{ '/assets/portfolio/globe/americas.webp' | relative_url }}" fetchpriority="high" width="982" height="982" alt="Satellite view of North and South America">
+          <canvas id="globe-canvas" data-assets="{{ '/assets/portfolio/globe/' | relative_url }}" role="slider" aria-orientation="horizontal" aria-label="Rotate the globe" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="-95" aria-valuetext="95 degrees west" aria-describedby="orbit-help" tabindex="0" width="1050" height="1050"></canvas>
+        </div>
+        <svg class="orbits" viewBox="0 0 680 630" fill="none" aria-hidden="true">
+          <g transform="rotate(-29 340 315)">
+            <path d="M-25 315a365 113 0 0 0 730 0" stroke="currentColor"/>
+            <circle cx="66" cy="389.65" r="5.1" fill="var(--signal)"/>
+          </g>
+          <g class="pin">
+            <path id="callout" stroke="currentColor" d="M406.64 222.15L538 89h19"/>
+            <circle id="pin-ring" cx="406.64" cy="222.15" r="12" fill="#fff" stroke="#fff" fill-opacity=".25" stroke-opacity=".85"/>
+            <circle id="pin" cx="406.64" cy="222.15" r="7.5" fill="var(--signal)" stroke="#fff" stroke-width="2.6"/>
+          </g>
+        </svg>
+        <div class="locator pin"><b>Albany, NY</b><span>42.65° N, 73.75° W</span></div>
+      </div>
+      <figcaption><span id="orbit-help"><svg aria-hidden="true"><use href="#rotate"/></svg> Drag to rotate</span><button type="button" id="reset" hidden>Reset view</button></figcaption>
+    </figure>
   </div>
+</section>

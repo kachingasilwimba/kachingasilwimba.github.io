@@ -1,223 +1,122 @@
 ---
 layout: portfolio
+showcase: true
 permalink: /
 title: Kachinga Silwimba
-image: /assets/portfolio/social-card.jpg
-description: "Kachinga Silwimba, geospatial data scientist and machine learning engineer: Earth-observation foundation models, uncertainty quantification and power-outage prediction from satellite and weather data, on HPC."
+image: /assets/portfolio/home-share.jpg
+image_alt: Kachinga Silwimba, geospatial data scientist, beside a globe showing the Americas
+description: "Kachinga Silwimba applies AI and machine learning to Earth system problems, using foundation models and satellite embeddings to forecast grid power output and predict outages."
 redirect_from:
   - /wordpress/
   - /wordpress/index.html
+lessons:
+  - path: /geoai/storm-embeddings/embeddings-step-by-step/
+    title: How does a satellite image become an embedding?
+  - path: /geoai/storm-embeddings/prestorm-exposure/
+    title: Can satellite embeddings improve power outage forecasts?
+  - path: /geoai/foundation-models/crop-uncertainty/
+    title: How sure is Prithvi about a crop map?
 ---
 
-  <section class="wrap studies" id="work" aria-labelledby="studies">
-    <div class="heading"><h2 id="studies">Selected work</h2><a class="link" href="{{ '/publications/' | relative_url }}">All publications <svg aria-hidden="true"><use href="#up"/></svg></a></div>
-    <article class="row" id="foundation-models">
-      <div class="description">
-        <p class="tag"><i></i>GeoAI · Foundation models</p>
-        <h3>Is Prithvi better than other Earth-observation foundation models?</h3>
-        <p>I trained NASA and IBM’s Prithvi-EO-2.0 and the two open models closest to it in size, TerraMind-L and DOFA-L, with the same recipe on five tasks: mapping floods, landslides and crops, detecting hurricane damage, and filling in ground hidden by clouds.</p>
-        <p>Prithvi was strongest on crops, hurricane damage and cloud filling, where its pretraining on the same Landsat and Sentinel-2 imagery pays off. On floods and landslides the models were close, and none was reliably ahead of Prithvi.</p>
-        <p>I then extended the comparison. Prithvi’s lead on crops grows when every model gets its own tuned recipe. A newer model, OlmoEarth-L, separates hurricane-damaged forest better than Prithvi-600M-TL in two of three storms. Prithvi’s features hold the most about terrain.</p>
-        <div class="links"><a class="link" href="{{ '/geoai/foundation-models/getting-started/' | relative_url }}">Read the series <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/foundation-models/storm-embeddings-geospatial/' | relative_url }}">Hurricane damage test <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/foundation-models/recipe-tuning/' | relative_url }}">Tuned recipes <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/foundation-models/prithvi-600m-hurricanes-clouds/' | relative_url }}">OlmoEarth and Prithvi-600M <svg aria-hidden="true"><use href="#icon-next"/></svg></a></div>
-      </div>
-      <figure class="scoreboard">
-        <p class="scoreboard-title">Same recipe, three encoders of about 300 M parameters</p>
-        <div class="table" tabindex="0" role="region" aria-label="Scores of Prithvi-EO-2.0, TerraMind-L and DOFA-L on five tasks">
-        <table>
-          <thead><tr><th scope="col">Task</th><th scope="col">Prithvi</th><th scope="col">TerraMind-L</th><th scope="col">DOFA-L</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Floods <small>water IoU ↑</small></th><td class="best">0.823</td><td>0.820</td><td>0.810</td></tr>
-            <tr><th scope="row">Landslides <small>IoU ↑</small></th><td>0.408</td><td class="best">0.438</td><td>0.364</td></tr>
-            <tr><th scope="row">Crops <small>mIoU ↑</small></th><td class="best">0.508</td><td>0.502</td><td>0.491</td></tr>
-            <tr><th scope="row">Forest damage, Michael <small>AUC ↑</small></th><td class="best">0.94</td><td>0.85</td><td>0.72</td></tr>
-            <tr><th scope="row">Cloud filling <small>error ↓</small></th><td class="best">224</td><td>243</td><td>293</td></tr>
-          </tbody>
-        </table>
+{% include home-intro.html %}
+
+<section id="research" class="wrap block" aria-labelledby="studies">
+  <div class="section-head" id="work">
+    <h2 id="studies">Selected research</h2>
+    <a class="link" id="research-index" href="{{ '/research/' | relative_url }}">All research <svg aria-hidden="true"><use href="#ne"/></svg></a>
+  </div>
+  <div class="projects">
+    <a class="project" href="{{ '/research/' | relative_url }}#power-grid">
+      <div class="landscape"><img loading="lazy" width="1024" height="682" src="{{ '/assets/portfolio/grid.webp' | relative_url }}" alt="New York City and surrounding communities lit up at night"></div>
+      <h3>Power grid forecasting <svg aria-hidden="true"><use href="#ne"/></svg></h3>
+      <p>How much electricity will the grid deliver, and where might customers lose power? I study both questions using satellite, weather and infrastructure data.</p>
+    </a>
+    <a class="project" href="{{ '/geoai/foundation-models/date-location-stability/' | relative_url }}">
+      <div class="landscape"><img loading="lazy" width="720" height="480" src="{{ '/assets/portfolio/autumn.jpg' | relative_url }}" alt="Autumn foliage in the Adirondack Mountains of New York"></div>
+      <h3>Satellite embeddings <svg aria-hidden="true"><use href="#ne"/></svg></h3>
+      <p>An embedding is a model’s numerical description of a place. I compared Landsat and Sentinel-2 images to see how much that description changes with the sensor.</p>
+    </a>
+    <a class="project" href="{{ '/crop-mapper/' | relative_url }}">
+      <div class="landscape"><img loading="lazy" width="840" height="560" src="{{ '/assets/portfolio/snake-river-small.webp' | relative_url }}" alt="Irrigated fields around American Falls Reservoir, Idaho"></div>
+      <h3>Mapping crops from space <svg aria-hidden="true"><use href="#ne"/></svg></h3>
+      <p>I fine-tuned Prithvi to identify 18 crop and land cover classes. Explore its predictions for individual fields and see where the model is uncertain.</p>
+    </a>
+  </div>
+</section>
+
+<section class="wrap block papers" id="publications" aria-labelledby="papers-title">
+  <div class="section-head">
+    <h2 id="papers-title">Recent publications</h2>
+    <a class="link" href="{{ '/publications/' | relative_url }}">All publications <svg aria-hidden="true"><use href="#ne"/></svg></a>
+  </div>
+  {% assign articles = site.data.research.publications | where: 'kind', 'Journal article' %}
+  <ol class="pub-list">
+    {% for article in articles limit:3 %}
+      {% assign first_author = article.authors | split: ',' | first | split: ' ' | last %}
+      <li><a href="{{ article.url | escape }}">
+        <time datetime="{{ article.year }}">{{ article.year }}</time>
+        <div>
+          <h3>{{ article.title | escape }}</h3>
+          <p>{{ first_author | escape }}{% if article.authors contains ',' %} et al.{% endif %} <span>·</span> {{ article.venue | escape }}</p>
         </div>
-        <figcaption>Mapping tasks: all training data, mean of three seeds. Highlighted: best of the three. Forest damage is the storm-year change against the US Forest Service aerial survey; cloud filling is RMSE on partly hidden chips. Foundation models do not always add much: on floods a U-Net trained from scratch scores 0.828, and for hurricane damage plain NDVI loss is as strong as any encoder.</figcaption>
+        <svg aria-hidden="true"><use href="#ne"/></svg>
+      </a></li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="learning" id="geoai" aria-labelledby="learn">
+  <div class="wrap block">
+    <div class="lab-grid" id="lab">
+      <div class="lab-text">
+        <p class="eyebrow">GeoAI projects</p>
+        <h2 id="learn">One landscape,<br>two seasons.</h2>
+        <p>Compare the same fields in January and July. In my TerraTorch lab, select a patch to see how its vegetation index and Prithvi embedding change with the seasons.</p>
+        <a class="btn" href="{{ '/terratorch-learning-lab/#explorer' | relative_url }}">Open the learning lab <svg aria-hidden="true"><use href="#ne"/></svg></a>
+      </div>
+      <figure class="demo">
+        <div id="slide" class="compare">
+          <img src="{{ '/terratorch-learning-lab/assets/explorer-2018-201-true-color.webp' | relative_url }}" loading="lazy" width="224" height="224" alt="Deep green circular fields in July">
+          <img src="{{ '/terratorch-learning-lab/assets/explorer-2018-026-true-color.webp' | relative_url }}" loading="lazy" width="224" height="224" alt="The same fields in January, with less green vegetation">
+          <span>26 Jan 2018</span><span>20 Jul 2018</span>
+          <div class="handle"><i><svg aria-hidden="true"><use href="#slide-icon"/></svg></i></div>
+          <input id="compare" hidden type="range" min="0" max="100" value="40" aria-label="Amount of January imagery shown" aria-valuetext="40% January, 60% July">
+        </div>
+        <figcaption>Northern Mexico <span>·</span> NASA HLS <span>·</span> 30 m pixels</figcaption>
       </figure>
-    </article>
-    <article class="row" id="soil-moisture">
-      <div class="description">
-        <p class="tag"><i></i>GeoAI · Soil moisture</p>
-        <h3>Can satellite images tell how wet the soil is?</h3>
-        <p>I tested three frozen foundation models, Prithvi-EO-2.0-600M-TL, TerraMind-L and OlmoEarth-L, at 121 soil moisture stations in New York State, always on years or stations left out of training.</p>
-        <p>Where a station already has a record, images add to weather: with Prithvi the error in an unseen year falls from <strong>0.061 to 0.055 m³/m³</strong>. At new stations no model reliably beats soil maps and weather, because the average wetness of a place does not show in the images.</p>
-        <p>The best model depends on the image. Prithvi leads on HLS, the kind it was pretrained on; TerraMind-L overtakes it on original 10 m Sentinel-2 with all bands.</p>
-        <div class="links"><a class="link" href="{{ '/geoai/soil-moisture/getting-started/' | relative_url }}">Read the series <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/soil-moisture/model-comparison/' | relative_url }}">Model comparison <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/soil-moisture/ground-from-above/' | relative_url }}">Ground from above <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/soil-moisture/where-to-look/' | relative_url }}">Where to look <svg aria-hidden="true"><use href="#icon-next"/></svg></a></div>
+    </div>
+    <div class="lessons">
+      <div class="section-head">
+        <h3>Hands-on lessons</h3>
+        <a class="link" href="{{ '/geoai/' | relative_url }}">{% assign total = 0 %}{% for track in site.data.tutorials.tracks %}{% assign total = total | plus: track.items.size %}{% endfor %}Browse all {{ total }} lessons <svg aria-hidden="true"><use href="#ne"/></svg></a>
       </div>
-      <figure class="scoreboard uq">
-        <p class="scoreboard-title">The same ground, dry and wet</p>
-        <div class="uq-maps cm-pair">
-          <div><img src="{{ '/assets/portfolio/soil-moisture-ground-dry.webp' | relative_url }}" alt="Satellite image of a station among fields and houses on a dry day: lawns and fields are brown, the forest is green" width="480" height="480" loading="lazy"><span>Dry, 2 Sep 2022</span></div>
-          <div><img src="{{ '/assets/portfolio/soil-moisture-ground-wet.webp' | relative_url }}" alt="The same place on a wet day a year earlier: lawns and fields are green, the forest looks the same" width="480" height="480" loading="lazy"><span>Wet, 2 Sep 2021</span></div>
-        </div>
-        <div class="table" tabindex="0" role="region" aria-label="Soil moisture error of three models in an unseen year, by kind of image">
-        <table>
-          <thead><tr><th scope="col">Error ↓</th><th scope="col">Prithvi</th><th scope="col">TerraMind</th><th scope="col">OlmoEarth</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">HLS <small>30 m, six bands</small></th><td class="best">0.060</td><td>0.067</td><td>0.065</td></tr>
-            <tr><th scope="row">Sentinel-2 <small>10 m, all bands</small></th><td>0.061</td><td class="best">0.058</td><td>0.060</td></tr>
-          </tbody>
-        </table>
-        </div>
-        <figcaption>Images: Somers station (SOME), 0.96 km wide; ring: the station. Table: RMSE in m³/m³ in an unseen year, from images alone, mean of 119 stations, on the same 9,344 overpasses; Prithvi reads its six bands in both rows. Weather alone, measured at the station, scores 0.062. Soil moisture: New York State Mesonet. Contains modified Copernicus Sentinel data 2021–2022.</figcaption>
-      </figure>
-    </article>
-    <article class="row" id="uncertainty">
-      <div class="description">
-        <p class="tag"><i></i>GeoAI · Uncertainty quantification</p>
-        <h3>How sure is a foundation model about its crop and hurricane-damage maps?</h3>
-        <p>A map is only useful if it also says where it may be wrong. I combined three training runs of each model into an ensemble and split every pixel’s uncertainty into two parts: aleatoric, where the data are ambiguous (field edges, crops that look alike), and epistemic, what the model has not learned.</p>
-        <p>On crop maps, Prithvi is over-confident when labels are scarce and becomes the best-calibrated model with all of them: its calibration error falls from 0.073 to 0.015, and the epistemic share of its uncertainty from 23% to 7%. When labels are scarce its uncertainty finds wrong pixels better than TerraMind-L’s and DOFA-L’s, and rare crops such as cotton and sorghum carry the most epistemic uncertainty.</p>
-        <p>For hurricane damage, I turned each encoder’s change signal into a probability of forest damage with an ensemble of probes. For Hurricane Laura, probability and uncertainty both concentrate where the Forest Service found damage, and the probabilities are calibrated within the storm. On a storm the probes have not seen, they are 2–5 times off, and epistemic uncertainty gives no warning.</p>
-        <p>The same tests on floods, landslides and cloud filling show where else uncertainty can be trusted: it finds most wrong pixels, but it does not flag the landslides a model misses.</p>
-        <div class="links"><a class="link" href="{{ '/geoai/foundation-models/crop-uncertainty/' | relative_url }}">Crop uncertainty <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/foundation-models/storm-uncertainty/' | relative_url }}">Storm uncertainty <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/foundation-models/flood-uncertainty/' | relative_url }}">Floods, landslides and clouds <svg aria-hidden="true"><use href="#icon-next"/></svg></a></div>
-      </div>
-      <figure class="scoreboard uq">
-        <p class="scoreboard-title">Crop map and its uncertainty</p>
-        <div class="uq-maps">
-          <div><img src="{{ '/assets/portfolio/uq-crop-image.webp' | relative_url }}" alt="True-colour HLS image of farmland, woodland and a town" width="400" height="400" loading="lazy"><span>Satellite image</span></div>
-          <div><img src="{{ '/assets/portfolio/uq-crop-class.webp' | relative_url }}" alt="Predicted crop map with corn, winter wheat, fallow, forest and developed land" width="400" height="400" loading="lazy"><span>Crop map</span></div>
-          <div><img src="{{ '/assets/portfolio/uq-crop-aleatoric.webp' | relative_url }}" alt="Aleatoric uncertainty, bright along field edges and mixed land" width="400" height="400" loading="lazy"><span>Aleatoric</span></div>
-          <div><img src="{{ '/assets/portfolio/uq-crop-epistemic.webp' | relative_url }}" alt="Epistemic uncertainty, highest on a few fields and small patches" width="400" height="400" loading="lazy"><span>Epistemic</span></div>
-        </div>
-        <div class="table" tabindex="0" role="region" aria-label="Prithvi-EO-2.0 crop-map uncertainty with 5% and all of the labels">
-        <table>
-          <thead><tr><th scope="col">Prithvi, crop maps</th><th scope="col">5% of labels</th><th scope="col">All labels</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Accuracy <small>mIoU ↑</small></th><td>0.441</td><td class="best">0.524</td></tr>
-            <tr><th scope="row">Calibration error <small>ECE ↓</small></th><td>0.073</td><td class="best">0.015</td></tr>
-            <tr><th scope="row">Epistemic share <small>of total uncertainty</small></th><td>23%</td><td class="best">7%</td></tr>
-            <tr><th scope="row">Finds wrong pixels <small>AUROC ↑</small></th><td>0.761</td><td class="best">0.789</td></tr>
-          </tbody>
-        </table>
-        </div>
-        <p class="scoreboard-title uq-second">Hurricane Laura: forest damage and its uncertainty</p>
-        <div class="uq-maps uq-storm">
-          <div><img src="{{ '/assets/portfolio/uq-storm-survey.webp' | relative_url }}" alt="US Forest Service survey of Hurricane Laura, damaged forest patches in orange, concentrated in the southwest" width="640" height="408" loading="lazy"><span>Survey: damaged in orange</span></div>
-          <div><img src="{{ '/assets/portfolio/uq-storm-probability.webp' | relative_url }}" alt="Predicted damage probability, highest in the southwest where the survey found damage" width="640" height="408" loading="lazy"><span>Damage probability</span></div>
-          <div><img src="{{ '/assets/portfolio/uq-storm-aleatoric.webp' | relative_url }}" alt="Aleatoric uncertainty, highest in the damaged southwest and near the coast" width="640" height="408" loading="lazy"><span>Aleatoric</span></div>
-          <div><img src="{{ '/assets/portfolio/uq-storm-epistemic.webp' | relative_url }}" alt="Epistemic uncertainty, low almost everywhere, with scattered high patches in the southwest" width="640" height="408" loading="lazy"><span>Epistemic</span></div>
-        </div>
-        <figcaption>Crops: one test chip from the HLS multi-temporal crop dataset, three-seed ensemble of Prithvi-EO-2.0-300M trained on all labels; aleatoric from 0 to 2.5 bits, epistemic on its own scale (0 to 0.63 bits). Table: ensembles on all 771 test chips. Hurricane Laura (2020): surveyed 480 m forest patches; damage probability from ten probes on Prithvi-EO-2.0-300M-TL’s storm change, each patch predicted by probes that never saw its 20 km block. Brighter means higher in every map.</figcaption>
-      </figure>
-    </article>
-    <article class="row" id="hurricanes">
-      <div class="description">
-        <p class="tag"><i></i>Hurricanes &amp; infrastructure</p>
-        <h3>What can satellites tell us after a hurricane?</h3>
-        <p>I compared satellite images before and after three hurricanes, using a storm-free year to account for seasonal changes. The model had no damage labels and no fine-tuning.</p>
-        <p>For Hurricane Michael, the satellite change tracked the wind closely: <strong>Spearman ρ = 0.72</strong> across 36 Florida counties, with the biggest changes where winds were strongest.</p>
-        <p>The analysis also covers Ida and Laura, where the signal was weaker, and tests whether pre-storm images can help forecast outages for a storm the model has not seen.</p>
-        <div class="links"><a class="link" href="{{ '/geoai/storm-embeddings/michael-and-model-comparison/' | relative_url }}">Read the analysis <svg aria-hidden="true"><use href="#up"/></svg></a><a class="link" href="{{ '/geoai/storm-embeddings/prestorm-exposure/' | relative_url }}">See the forecast test <svg aria-hidden="true"><use href="#up"/></svg></a></div>
-      </div>
-      <figure id="chart" class="chart" data-source="{{ '/assets/portfolio/tutorials/data/explorers.json' | relative_url }}">
-        <div id="interactive-storms" hidden>
-        <div class="chooser" role="group" aria-label="Select a hurricane">
-          <button type="button" aria-pressed="true" data-storm="michael2018">Michael <span>2018</span></button>
-          <button type="button" aria-pressed="false" data-storm="laura2020">Laura <span>2020</span></button>
-          <button type="button" aria-pressed="false" data-storm="ida2021">Ida <span>2021</span></button>
-        </div>
-        <div id="stat" aria-live="polite"></div>
-        <div class="plot" id="plot"><svg id="scatter" role="img"></svg><div id="tip" hidden></div></div>
-        <p class="chart-key">Each dot represents one <span id="unit">county</span>. Above zero, the satellite model detected more change than in a storm-free year.</p>
-        <details id="raw"><summary>View data and method</summary>
-        <p>For each 480 m patch, I subtracted the change in Prithvi-EO 300M-TL embeddings in a comparison year from the change in the storm year. The figure shows regional averages for places with both measurements. Spearman’s ρ measures the strength and direction of a rank relationship. Values near zero indicate a weak relationship.</p>
-        <div class="table" tabindex="0" role="region" aria-label="Measurements by region"><table><thead><tr><th scope="col">Region</th><th scope="col">Gust (m/s)</th><th scope="col">Storm effect</th></tr></thead><tbody id="readings"></tbody></table></div>
-        <a class="link" href="{{ '/assets/portfolio/tutorials/data/explorers.json' | relative_url }}">Source data (JSON) <svg aria-hidden="true"><use href="#up"/></svg></a>
-        </details>
-        </div>
-        <p id="chart-fallback">Explore the findings in the full study. <a href="{{ '/geoai/storm-embeddings/michael-and-model-comparison/' | relative_url }}">Read the three-storm comparison</a></p>
-      </figure>
-    </article>
-    <article class="row" id="crop-mapper">
-      <div class="description">
-        <p class="tag"><i></i>GeoAI · Software and API</p>
-        <h3>Which crop is growing in which field, and what should be planted next?</h3>
-        <p>I fine-tuned NASA and IBM’s Prithvi-EO-2.0 to tell potatoes, sugar beets, barley and 15 other classes apart from three satellite dates, and built it into a service that maps an area and says how sure it is.</p>
-        <p>In a year and places it had not trained on, it matched USDA’s potato fields with an <strong>IoU of 0.78</strong>, against 0.62 for boosted trees on the same pixels.</p>
-        <p>A crop planner then chooses a crop for each field within water, rotation and contract limits, weighing average profit against bad years.</p>
-        <div class="links"><a class="link" href="{{ '/crop-mapper/' | relative_url }}">Explore the maps <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/crop-mapper/' | relative_url }}#planner">Crop planner <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/crop-mapper/' | relative_url }}#api">API <svg aria-hidden="true"><use href="#icon-next"/></svg></a></div>
-      </div>
-      <figure class="scoreboard uq">
-        <p class="scoreboard-title">American Falls, Idaho, 2024</p>
-        <div class="uq-maps cm-pair">
-          <div><img src="{{ '/assets/portfolio/crop-mapper-image.webp' | relative_url }}" alt="Satellite image of irrigated fields beside American Falls Reservoir in June" width="480" height="480" loading="lazy"><span>Satellite image, June</span></div>
-          <div><img src="{{ '/assets/portfolio/crop-mapper-crops.webp' | relative_url }}" alt="Crop map of the same fields, with potatoes, wheat and sugar beets the largest crops" width="480" height="480" loading="lazy"><span>Crop map</span></div>
-        </div>
-        <p class="cm-key"><span><i style="background:#8c4a2f"></i>Potatoes</span><span><i style="background:#b5763a"></i>Winter wheat</span><span><i style="background:#b0246b"></i>Sugar beets</span><span><i style="background:#e3c58f"></i>Spring wheat</span><span><i style="background:#d6b26a"></i>Barley</span><span><i style="background:#3a76b8"></i>Water</span></p>
-        <div class="table" tabindex="0" role="region" aria-label="Test scores of the crop model and a pixel baseline">
-        <table>
-          <thead><tr><th scope="col">2024 test</th><th scope="col">Prithvi</th><th scope="col">Boosted trees</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Potatoes <small>IoU ↑</small></th><td class="best">0.78</td><td>0.62</td></tr>
-            <tr><th scope="row">Potato pixels found <small>recall ↑</small></th><td class="best">90%</td><td>77%</td></tr>
-            <tr><th scope="row">Mapped potatoes that are right <small>precision ↑</small></th><td class="best">85%</td><td>76%</td></tr>
-          </tbody>
-        </table>
-        </div>
-        <figcaption>The dark patch on the crop map was left blank because it was not clear on all three dates. Trained on 2021–2023 and tested on 115 cropland chips from 2024, in 47 areas kept out of training. Labels are USDA’s Cropland Data Layer, itself a classified map. The model is for potato-growing regions.</figcaption>
-      </figure>
-    </article>
-    <article class="row" id="vegetation">
-      <div class="description">
-        <p class="tag"><i></i>Land surface modeling · JAMES, 2026</p>
-        <h3>Can an evidential neural network emulate a land model’s perturbed-parameter ensemble?</h3>
-        <p>I led the development of a model that estimates changes in leaf area and the uncertainty in those estimates. We trained it on 400 simulations of the Community Land Model (CLM5), varying 32 parameters.</p>
-        <p>On years and parameter settings it had never seen, the model achieved <strong>R² = 0.83</strong> against CLM5.</p>
-        <div class="links"><a class="link" href="{{ '/research/emulation/' | relative_url }}">Case study <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="https://doi.org/10.1029/2025MS005587">Paper <svg aria-hidden="true"><use href="#up"/></svg></a><a class="link" href="https://github.com/kachingasilwimba/clm5-lai-ppe-ednn">Code <svg aria-hidden="true"><use href="#up"/></svg></a><a class="link" href="https://doi.org/10.5281/zenodo.15170936">Data <svg aria-hidden="true"><use href="#up"/></svg></a><a href="https://doi.org/10.5281/zenodo.17418678" class="link">Reproduce figures <svg aria-hidden="true"><use href="#up"/></svg></a></div>
-      </div>
-      <figure class="paper"><a href="{{ '/assets/portfolio/land-surface-figure-2.webp' | relative_url }}" aria-label="Open the full-size validation figure"><img src="{{ '/assets/portfolio/land-surface-figure-2.webp' | relative_url }}" loading="lazy" width="1511" height="706" alt="Validation against CLM5. R-squared is 0.91 for new parameter settings, 0.83 for new years, and 0.83 when both are new."><span>Full size <svg aria-hidden="true"><use href="#up"/></svg></span></a>
-      <figcaption>Silwimba et al. (2026), Figure 2. Points on the dashed lines indicate exact agreement with CLM5.</figcaption></figure>
-    </article>
-    <div class="case-links" id="research">
-      <h3>Research in figures</h3>
-      {% for study in site.data.research_gallery %}
-        <a id="gallery-project-{{ study.id }}" href="{{ '/research/' | append: study.id | append: '/' | relative_url }}">
-          <span>{{ study.topic | escape }} <svg aria-hidden="true"><use href="#icon-next"/></svg></span>
-          <small>{{ study.figures.size }} figures · {{ study.area | escape }}</small>
+      {% for item in page.lessons %}
+        {% assign lesson = site.pages | where: 'url', item.path | first %}
+        <a class="lesson" href="{{ item.path | relative_url }}">
+          <span>{{ lesson.level }}</span>
+          <b>{{ item.title | escape }}</b>
+          <span>{{ lesson.minutes }} min</span>
+          <svg aria-hidden="true"><use href="#ne"/></svg>
         </a>
       {% endfor %}
     </div>
-  </section>
-  <section class="learning" id="lab" aria-labelledby="learn">
-    <div class="wrap">
-      <div class="row">
-        <div class="description">
-          <p class="tag"><i></i>TerraTorch Learning Lab</p>
-          <h2 id="learn">One landscape.<br>Two seasons.</h2>
-          <p>Drag the divider to compare January and July in northern Mexico. Then select a patch in the lab to see how its vegetation index changed and what the Prithvi model detected.</p>
-          <div class="actions"><a class="primary" href="{{ '/terratorch-learning-lab/#explorer' | relative_url }}">Open the patch explorer <svg aria-hidden="true"><use href="#icon-next"/></svg></a>
-            <a href="{{ '/terratorch-learning-lab/' | relative_url }}">Lab guide <svg aria-hidden="true"><use href="#icon-next"/></svg></a>
-          </div>
-        </div>
-        <figure class="demo">
-          <div class="slide" id="slide">
-            <img loading="lazy" src="{{ '/terratorch-learning-lab/assets/explorer-2018-201-true-color.webp' | relative_url }}" width="224" height="224" alt="Dark green circular fields in July">
-            <img loading="lazy" src="{{ '/terratorch-learning-lab/assets/explorer-2018-026-true-color.webp' | relative_url }}" width="224" height="224" alt="The same circular fields, much paler in January">
-            <span class="date">26 JAN 2018</span><span class="date">20 JUL 2018</span>
-            <span class="handle"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></span></span>
-            <input id="compare" hidden type="range" min="0" max="100" value="35" aria-label="How much of the January image is visible" aria-valuetext="35% January, 65% July">
-          </div>
-          <figcaption>NASA HLS · Northern Mexico · 30 m pixels</figcaption>
-        </figure>
-      </div>
-      <div class="heading"><h3>From GeoAI Projects</h3><a class="link" href="{{ '/geoai/' | relative_url }}">{% assign total = 0 %}{% for track in site.data.tutorials.tracks %}{% assign total = total | plus: track.items.size %}{% endfor %}All {{ total }} lessons <svg aria-hidden="true"><use href="#up"/></svg></a></div>
-      <div class="list">
-        <a href="{{ '/geoai/model-study/landslide-threshold/' | relative_url }}"><span>Beginner</span><b>Why do landslide maps miss small landslides?</b><span>3 min <svg aria-hidden="true"><use href="#up"/></svg></span></a>
-        <a href="{{ '/geoai/foundation-models/crop-uncertainty/' | relative_url }}"><span>Advanced</span><b>How sure is Prithvi about a crop map?</b><span>10 min <svg aria-hidden="true"><use href="#up"/></svg></span></a>
-        <a href="{{ '/geoai/storm-embeddings/prestorm-exposure/' | relative_url }}"><span>Advanced</span><b>Can a model trained on two storms predict outages in a third?</b><span>3 min <svg aria-hidden="true"><use href="#up"/></svg></span></a>
+  </div>
+</section>
+
+<section class="wrap block profile" id="about" aria-labelledby="contact-title">
+  <img src="{{ '/assets/portfolio/portrait.webp' | relative_url }}" width="640" height="800" alt="Kachinga Silwimba">
+  <div class="about-text">
+    <p class="eyebrow">About me</p>
+    <h2 id="contact-title">Kachinga Silwimba, <span class="degree">Ph.D.</span></h2>
+    <p>I’m a Postdoctoral Research Associate at the University at Albany, SUNY, in the Atmospheric Sciences Research Center. I study how geospatial foundation models can help forecast how much electricity the grid delivers and where customers may lose power.</p>
+    <p>In my <a class="under" href="https://www.albany.edu/news-center/news/2026-ualbany-researchers-partner-nasa-build-ai-tool-predicting-power-outages">NASA-funded work on outage prediction</a>, I combine satellite embeddings with weather and power infrastructure data to study which communities are most at risk.</p>
+    <p>I earned my Ph.D. in Computing at Boise State University, with an emphasis in Data Science.</p>
+    <div id="contact">
+      <p>I welcome research collaborations and opportunities as a research scientist or machine learning engineer.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:{{ site.author.email | escape }}"><svg aria-hidden="true"><use href="#mail"/></svg>Email me</a>
+        <a class="btn" href="{{ '/assets/Kachinga_Silwimba_Resume.pdf' | relative_url }}">Résumé (PDF) <svg aria-hidden="true"><use href="#ne"/></svg></a>
       </div>
     </div>
-  </section>
-  <section class="wrap profile" id="contact" aria-labelledby="contact-title">
-    <img src="{{ '/assets/portfolio/portrait.webp' | relative_url }}" loading="lazy" width="640" height="800" alt="Kachinga Silwimba">
-    <div id="about"><div class="tag"><i></i>About me</div>
-    <h2 id="contact-title">Kachinga Silwimba</h2>
-    <p>I am a Postdoctoral Research Associate at the Atmospheric Sciences Research Center, University at Albany, SUNY. I apply AI and machine learning to satellite, weather and power infrastructure data as part of <a href="https://www.albany.edu/news-center/news/2026-ualbany-researchers-partner-nasa-build-ai-tool-predicting-power-outages">NASA-funded research on power outage prediction</a>. I hold a Ph.D. in Computing with an emphasis in Data Science from Boise State University.</p>
-    <p>I am open to Research Scientist and Machine Learning Engineer roles, and to research collaborations. My strengths are geospatial AI and remote sensing, uncertainty quantification, extreme weather and power-grid risk, climate and agricultural applications, and machine learning at scale on high-performance computing systems.</p>
-    <div class="actions"><a class="primary" href="mailto:{{ site.author.email }}">Email me <svg aria-hidden="true"><use href="#up"/></svg></a><a href="{{ '/assets/Kachinga_Silwimba_Resume.pdf' | relative_url }}">Résumé (PDF) <svg aria-hidden="true"><use href="#down"/></svg></a></div>
-    </div>
-  </section>
-<script defer src="{{ '/assets/portfolio/home.js' | relative_url }}"></script>
+  </div>
+</section>

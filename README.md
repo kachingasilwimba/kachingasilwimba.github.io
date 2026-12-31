@@ -7,7 +7,9 @@ Kachinga Silwimba’s research portfolio and GeoAI Projects lessons run on Jekyl
 | Path | Purpose |
 | --- | --- |
 | `_layouts/portfolio.html` | Shared navigation, metadata and footer |
-| `_includes/home-intro.html`, `_pages/about.html` | Homepage introduction, projects, satellite comparison and profile |
+| `_includes/home-intro.html`, `_pages/about.html` | Homepage introduction, research highlights, publications, GeoAI lessons and profile |
+| `_includes/home-header.html`, `_includes/home-footer.html` | Navigation and credits for the homepage and research index |
+| `_pages/research.html`, `assets/portfolio/research-chart.js` | Full project summaries, model comparisons, interactive chart and links to the research gallery |
 | `_data/research.yml` | Publications and research writing, including citation details |
 | `_data/research_gallery.yml`, `_layouts/study.html` | Case studies, figure descriptions, credits and links |
 | `_data/activities.yml` | Talks, training, outreach, datasets and software |
@@ -21,10 +23,12 @@ Kachinga Silwimba’s research portfolio and GeoAI Projects lessons run on Jekyl
 - Add a paper to `publications` in `_data/research.yml`. Set `kind: Journal article` for journal articles. Use a consistent topic and list authors in publication order, separated by commas with “, and ” before the last author. The library builds its filters and citations from these fields.
 - Set the optional `study` field to the matching project ID to link a publication to a case study. For a new project, add its figures to `_data/research_gallery.yml` and a page under `_pages/` using `emulation.html` as a template. Keep project and figure IDs stable for shared links.
 - Add talks, training and datasets to the matching lists in `_data/activities.yml`. Keep the web résumé and PDF in sync.
-- The homepage and tutorial charts share `assets/portfolio/tutorials/data/explorers.json`. Some recorded outage ratios exceed one. Verify the denominators before interpreting ratios as percentages or removing the provisional notice. The homepage uses wind gust and storm effect only.
+- The interactive chart on `/research/` and the tutorial charts share `assets/portfolio/tutorials/data/explorers.json`. Some recorded outage ratios exceed one. Verify the denominators before interpreting ratios as percentages or removing the provisional notice. The research index plots wind gust and storm effect only.
 - The public tutorials link to private project repositories. Keep access labels up to date if their visibility changes.
 
-The homepage photograph shows Hurricane Ida on August 28, 2021, taken from the International Space Station. Credit to [NASA / Johnson Space Center, ISS065-E-319769](https://images.nasa.gov/details/iss065e319769).
+The homepage uses the first three journal articles in the publication list. Edit the featured lesson paths and titles in the front matter of `_pages/about.html`. The original project bookmarks are handled in `assets/portfolio/home.js`.
+
+The interactive globe in `assets/portfolio/globe.js` uses a local [NASA Blue Marble texture](https://github.com/vasturiano/three-globe/blob/master/example/img/earth-blue-marble.jpg) and [cloud opacity layer](https://github.com/turban/webgl-earth/blob/master/images/fair_clouds_4k.png). A static first frame loads before the interactive canvas. Credits for [city lights](https://science.nasa.gov/earth/earth-observatory/the-i-95-corridor-at-night-90129/), [the Adirondacks](https://science.nasa.gov/earth/earth-observatory/autumn-in-the-adirondacks-150482/) and the other imagery appear in the footer. Update `assets/portfolio/home-share.jpg` after major changes to the homepage introduction.
 
 ## Tutorial library
 

@@ -1,0 +1,22 @@
+<footer>
+  <div class="wrap">
+    <div class="footer-row">
+      <a class="wordmark" href="{{ '/' | relative_url }}"><img src="{{ '/assets/portfolio/mark.svg' | relative_url }}" width="34" height="34" alt="">{{ site.title }}</a>
+      <div class="links">
+        <a href="{{ site.author.scholar | escape }}">Google Scholar</a>
+        <a href="{{ site.author.github | escape }}">GitHub</a>
+        <a href="{{ site.author.orcid | escape }}">ORCID</a>
+        <a href="{{ site.author.linkedin | escape }}">LinkedIn</a>
+      </div>
+      <a href="#top" class="link">Back to top <svg aria-hidden="true"><use href="#down"/></svg></a>
+    </div>
+    {% if page.url == "/" %}
+    <details>
+      <summary>Image credits</summary>
+      <p>Globe rendered with <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/">NASA Blue Marble</a> and <a href="https://github.com/turban/webgl-earth">cloud textures</a>. The globe represents composite imagery.</p>
+      <p><a href="https://science.nasa.gov/earth/earth-observatory/the-i-95-corridor-at-night-90129/">City lights in the northeastern United States</a> photographed by the Expedition 50 crew, NASA Johnson Space Center (ISS050-E-29655). <a href="https://science.nasa.gov/earth/earth-observatory/autumn-in-the-adirondacks-150482/">Adirondack Mountains</a> by Joshua Stevens, NASA Earth Observatory, using USGS Landsat data. American Falls Reservoir imagery from Kachinga Silwimba’s portfolio.</p>
+      <p>Northern Mexico imagery from <a href="https://hls.gsfc.nasa.gov/">NASA Harmonized Landsat Sentinel-2</a> via the <a href="https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-tiny-TL/tree/335eadc2c45ad5abe7bd307223e1c48c5b60c41b/examples">Prithvi-EO examples</a>.</p>
+    </details>
+    {% endif %}
+  </div>
+</footer>

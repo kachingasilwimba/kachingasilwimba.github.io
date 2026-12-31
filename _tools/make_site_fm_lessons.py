@@ -9,8 +9,12 @@ Findings cells are kept. Lesson 0 is built from the README.
 
 Writes: _pages/tutorials/foundation-models/*.md, assets/portfolio/tutorials/foundation-models--*.webp and the
 foundation-models track in _data/tutorials.yml (the other tracks are left untouched).
+
+Another series with the same notebook format can be built by passing a settings file:
+    python _tools/make_site_fm_lessons.py ../soil-moisture-hls-prithvi . _tools/soil_moisture_lessons.py
+Formulas are written as MathML, which needs `pip install latex2mathml`.
 """
-import base64, io, json, math, re, sys
+import base64, io, json, math, re, runpy, sys
 from html.parser import HTMLParser
 from pathlib import Path
 from PIL import Image
@@ -21,10 +25,11 @@ REPO_URL, BRANCH = "https://github.com/kachingasilwimba/prithvi-vs-eo-foundation
 TITLE = "Prithvi-EO-2.0 vs other Earth-observation foundation models"
 BLURB = ("Training Prithvi-EO-2.0 against TerraMind, DOFA, Satlas and SSL4EO with one fixed recipe on flood, landslide "
          "and crop mapping, then comparing frozen Prithvi, TerraMind-L and DOFA-L embeddings for hurricane damage and "
-         "cloud filling, with geospatial checks against independent data, and how far each model's uncertainty can "
-         "be trusted.")
+         "cloud filling, with geospatial checks against independent data, how far each model's uncertainty can "
+         "be trusted, and extensions: OlmoEarth, a recipe tuned for each model, terrain, and what dates add.")
 P1, P2 = "Part 1 · Fine-tuned mapping", "Part 2 · Hurricanes with frozen encoders"
 P3 = "Part 3 · How sure are the models?"
+P4 = "Part 4 · Extensions: OlmoEarth, tuning, terrain and dates"
 TRAIN = "Training: 1 A100 GPU, minutes per run; notebook: CPU"
 FROZEN = "Embeddings: 1 GPU; notebook: CPU"
 UQ_SEEDS = "No new training; seed predictions: 1 GPU; notebook: CPU"
@@ -45,7 +50,7 @@ LESSONS = [
      "Compare Prithvi-300M with size-matched TerraMind-L and DOFA-L on landslides, from 5 % of the labels to all of "
      "them, with frozen and 6-band controls.",
      "TerraMind-L edges Prithvi-300M (landslide IoU 0.438 vs 0.408, not significant) by finding more landslide "
-     "pixels at lower precision; DOFA-L is reliably worse (0.364)."),
+     "pixels at lower precision; DOFA-L is reliably worse (0.364) with the shared recipe, but not once every model gets its own."),
     ("crop_foundation_model_comparison", "crop-mapping", P1, "Intermediate", TRAIN,
      "HLS multi-temporal crop chips: three dates, 13 classes, contiguous US",
      "Which encoder maps crop types best, and does Prithvi's lead come from the encoder or from using several dates?",
@@ -117,7 +122,61 @@ LESSONS = [
      "coverage, error detection and where the intervals fail.",
      "90 % intervals cover 90-92 % with no loss of fill quality, and the predicted error tracks the real one "
      "(Spearman 0.78-0.87), but intervals are too narrow at gusts above 40 m/s and over marsh."),
+    ("recipe_tuning_comparison", "recipe-tuning", P4, "Advanced", TRAIN,
+     "The landslide and crop comparisons' data; eight configurations per model and task, chosen on validation data only",
+     "Does the comparison survive when every model gets its own training recipe?",
+     "Tune Prithvi-300M, TerraMind-L, DOFA-L and Prithvi-600M-TL separately with the same budget, then repeat the "
+     "landslide and crop comparisons.",
+     "On landslides the one reliable difference disappears: the four tuned models lie between 0.404 and 0.429. On crops "
+     "Prithvi's lead is confirmed and grows (+0.019 over TerraMind-L, +0.033 over DOFA-L)."),
+    ("olmoearth_landslide_comparison", "olmoearth-landslides", P4, "Advanced", TRAIN,
+     "Landslide4Sense, with the subsets, seeds and decoder of the landslide comparison",
+     "Does OlmoEarth-v1-Large, a newer model of the same size, map landslides better?",
+     "Add OlmoEarth-L to the landslide comparison: scores by share of labels, kinds of error, landslide size and cost.",
+     "OlmoEarth-L is among the best (landslide IoU 0.434) but not reliably the best. It finds more landslides than "
+     "Prithvi-300M and needs twice the GPU memory of the other 300 M models."),
+    ("prithvi600_storm_cloud_comparison", "prithvi-600m-hurricanes-clouds", P4, "Advanced", FROZEN,
+     "The hurricane patches and cloud-test chips of Part 2",
+     "How does the largest Prithvi compare with OlmoEarth-L, TerraMind-L and DOFA-L on hurricanes and cloud filling?",
+     "Take Prithvi-600M-TL as the reference and compare how four frozen encoders respond to hurricane damage and fill "
+     "cloud gaps.",
+     "OlmoEarth-L separates damaged forest best, reliably for Laura and Michael (AUC 0.73 and 0.90, against 0.63 and "
+     "0.81 for Prithvi-600M-TL). On cloud filling the two are practically level."),
+    ("olmoearth_vs_prithvi300tl_storm_cloud", "olmoearth-hurricanes-clouds", P4, "Advanced", "No new training; CPU only",
+     "Finished runs of the hurricane and cloud comparisons",
+     "At nearly the same size, which encoder responds better to hurricanes: OlmoEarth-L or Prithvi-300M-TL?",
+     "Compare OlmoEarth-L with the Prithvi of the same size on three hurricanes and on cloud filling.",
+     "OlmoEarth-L leads for two of three storms once the storm-free year is subtracted; in the storm year alone the two "
+     "are level. It fills clouds 1-2 % better."),
+    ("storm_embeddings_prithvi600_olmoearth_terramind", "three-model-hurricane-embeddings", P4, "Advanced", FROZEN,
+     "HLS chips before and after Ida, Laura and Michael, with the Forest Service survey, gusts and land cover",
+     "Whose embeddings change where the hurricane did damage, and do the models organise landscapes in the same way?",
+     "Look inside the embeddings of Prithvi-600M-TL, OlmoEarth-L and TerraMind-L: damage, similarity, maps and what can "
+     "be read from them.",
+     "Prithvi-600M-TL and TerraMind-L arrange the same landscapes almost identically (CKA 0.90-0.95); OlmoEarth-L does it "
+     "differently (0.71-0.78). Most of OlmoEarth-L's raw change comes from its month input."),
+    ("elevation_slope_comparison", "elevation-and-slope", P4, "Advanced", FROZEN,
+     "3,854 HLS chips across the contiguous US, with Copernicus elevation; whole regions held out",
+     "How much of the terrain can be read from the features of ordinary optical images?",
+     "Probe four frozen encoders for elevation, relief and slope, without giving any of them height or location.",
+     "Prithvi-600M-TL knows most about terrain: relief R² 0.79 against 0.42 (TerraMind-L), 0.28 (OlmoEarth-L) and 0.21 "
+     "(DOFA-L). It learned this in pretraining, but it does not replace an elevation map."),
+    ("prithvi600_date_location_stability", "date-location-stability", P4, "Advanced", FROZEN, "HLS images of the three hurricane study areas; nothing new downloaded",
+     "What moves an embedding: the image, the date, the location or the satellite?",
+     "Switch the date and location inputs of Prithvi-600M-TL on and off, then measure how far its embedding of a place moves "
+     "between clear days and between satellites.", "The date input is switched off in the released model, and location has a small effect. Landsat and Sentinel-2 images of "
+     "one place on one day differ by a mostly fixed shift that can be removed (84-87 %)."),
+    ("prithvi600_several_dates", "several-dates", P4, "Advanced", FROZEN,
+     "Hurricane image pairs, and three clear dates per place in the Ida and Michael areas",
+     "Does Prithvi-600M-TL see more when it reads several dates at once?",
+     "Compare reading several dates in one input with reading each date alone and combining the embeddings afterwards.",
+     "No consistent gain for damage, and for finding a place again separate dates are better (69 % and 62 % against 58 % "
+     "and 53 %). Several dates do help, however they are read: one date alone finds about 30 %."),
 ]
+START, SKIP_IMAGES = None, {}      # settings files only: text of lesson 0; {notebook: image numbers left out of the public page}
+SKIP_NOTE = ""
+if len(sys.argv) > 3:
+    globals().update({k: v for k, v in runpy.run_path(sys.argv[3]).items() if k.isupper()})
 URL = {nb: f"/geoai/{TRACK}/{slug}/" for nb, slug, *_ in LESSONS}
 
 IMG_OUT = site / "assets" / "portfolio" / "tutorials"
@@ -175,9 +234,18 @@ def thumb_of(path):
     return "/" + str(t.relative_to(site))
 
 
+def mathml(s, display):
+    from latex2mathml.converter import convert
+    s = re.sub(r"\\underbrace\{(.+?)\}_\{(\\text\{\w+\})\}", r"\\underset{\2}{\1}", s)      # the brace is missing in many fonts
+    s = re.sub(r"\\[lr]Vert(?![a-zA-Z])", r"\\vert\\vert ", s).replace(r"^\top", "^T")
+    return convert(s.strip(), display=display)
+
+
 def tex(m):
     """The notebooks' few inline formulas ($\\bar p$, $\\frac13\\sum_s H(p_s)$) as plain HTML: the site loads no math library."""
     s = m.group(1)
+    if re.search(r"\\(?!(?:frac|bar|sum)(?![a-zA-Z]))[a-zA-Z]+", s):
+        return mathml(s, "inline")
     s = re.sub(r"\\frac\s*1\s*3", "⅓", s)
     s = re.sub(r"\\frac\s*\{?(\w+)\}?\s*\{?(\w+)\}?", r"\1/\2 ", s)
     s = re.sub(r"\\bar\s*\{?(\w)\}?", "\\1\u0304", s)
@@ -189,7 +257,9 @@ def tex(m):
 
 def fix_links(md):
     """Notebook names written as code become links to their lesson; relative repo links point at GitHub."""
+    md = re.sub(r"\$\$(.+?)\$\$", lambda m: f'\n\n<div class="equation">{mathml(m.group(1), "block")}</div>\n\n', md, flags=re.S)
     md = re.sub(r"(?<![\w$])\$([^$\n]+?)\$(?![\w$])", tex, md)
+    md = re.sub(r"\(`/network/[^`]*`\)", "(on the cluster)", md)            # no internal paths on the public site
     md = md.replace("| | formula | meaning |", "| Uncertainty | formula | meaning |")   # the layout would say "Comparison"
     md = re.sub(r"`(?:notebooks/)?(\w+)\.ipynb`", lambda m: f"[{m.group(1).replace('_', ' ')}]({URL[m.group(1)]})"
                 if m.group(1) in URL else m.group(0), md)
@@ -197,6 +267,8 @@ def fix_links(md):
         text, target = m.group(1), m.group(2)
         if re.match(r"^(https?:|/|#|mailto:)", target):
             return m.group(0)
+        if Path(target).stem in URL:
+            return f"[{text}]({URL[Path(target).stem]})"
         kind = "tree" if (repo / target.split("#")[0]).is_dir() else "blob"
         return f"[{text}]({REPO_URL}/{kind}/{BRANCH}/{target})"
     return re.sub(r"(?<!!)\[([^\]]+)\]\(([^)]+)\)", rel, md)
@@ -224,7 +296,7 @@ def reading_minutes(body):
 LESSON_SUMMARY = {slug: summary for _, slug, _, _, _, _, _, summary, _ in LESSONS}
 entries = []
 
-# ------------------------------------------------------------------ lessons 1-12: one per notebook
+# ------------------------------------------------------------------ lessons 1, 2, ...: one per notebook
 for number, (nb, slug, part, level, compute, data, question, summary, takeaway) in enumerate(LESSONS, start=1):
     cells = json.loads((repo / "notebooks" / f"{nb}.ipynb").read_text())["cells"]
     first = "".join(cells[0]["source"])
@@ -255,6 +327,9 @@ for number, (nb, slug, part, level, compute, data, question, summary, takeaway) 
             d = out.get("data", {})
             if "image/png" in d:
                 n_img += 1
+                if n_img in SKIP_IMAGES.get(nb, ()):
+                    parts += ["", SKIP_NOTE]
+                    continue
                 path = save_png(d["image/png"], f"{slug}-{n_img:02d}")
                 url = "/" + str(path.relative_to(site))
                 if not image:
@@ -285,30 +360,36 @@ for number, (nb, slug, part, level, compute, data, question, summary, takeaway) 
                         minutes=reading_minutes(body), gpu="GPU" in compute))
 
 # ------------------------------------------------------------------ lesson 0: getting started, from the README
-readme = (repo / "README.md").read_text()
-sections = {m.group(1): m.group(2).strip() for m in re.finditer(r"^## (.+?)\n(.*?)(?=^## |\Z)", readme, re.S | re.M)}
-lead = re.split(r"^## ", re.sub(r"^#\s+.+\n+", "", readme, count=1), flags=re.M)[0].strip()
-lesson_list = "\n".join(f"{i}. [{e['title']}]({e['url']}): {e['summary']}" for i, e in enumerate(entries, start=1))
-f1 = repo / "figures" / "F1_full_data_comparison.png"
-image0 = thumb0 = ""
-if f1.exists():
-    path = save_png(base64.b64encode(f1.read_bytes()), "getting-started")
-    image0, thumb0 = "/" + str(path.relative_to(site)), thumb_of(path)
-summary0 = ("How the comparison is set up: which foundation models, what is held fixed, how the statistics work and "
-            "where the code and results live.")
-LESSON_SUMMARY["getting-started"] = summary0
-body0 = "\n".join([
-    f"> {summary0}", "",
-    "| **Question** | Is Prithvi-EO-2.0's skill special to Prithvi, or would any Earth-observation foundation model do as well? |",
-    f"| **Repository** | [prithvi-vs-eo-foundation-models]({REPO_URL}) |",
-    "| **Level** | Beginner |", "",
-    "## What this project asks", "", fix_links(lead), "",
-    "## How the comparison is kept fair", "", fix_links(sections.get("Design", "")), "",
-    *(["![Flood mapping on Sen1Floods11: water IoU of every model]" f"({image0}){{: loading=\"lazy\"}}", ""] if image0 else []),
-    "## The lessons in this series", "", lesson_list, "",
-    "## Where things live", "", fix_links(sections.get("Layout", "")), "",
-    "## Reproducing the results", "", fix_links(sections.get("Reproduce", "")),
-])
+if START:
+    summary0, image0, thumb0 = START["summary"], entries[START["image_of"] - 1]["thumb"].replace("--thumb", ""), entries[START["image_of"] - 1]["thumb"]
+    LESSON_SUMMARY["getting-started"] = summary0
+    lesson_list = "\n".join(f"{i}. [{e['title']}]({e['url']}): {e['summary']}" for i, e in enumerate(entries, start=1))
+    body0 = START["body"].replace("@SUMMARY@", summary0).replace("@LESSONS@", lesson_list).replace("@REPO@", REPO_URL)
+else:
+    readme = (repo / "README.md").read_text()
+    sections = {m.group(1): m.group(2).strip() for m in re.finditer(r"^## (.+?)\n(.*?)(?=^## |\Z)", readme, re.S | re.M)}
+    lead = re.split(r"^## ", re.sub(r"^#\s+.+\n+", "", readme, count=1), flags=re.M)[0].strip()
+    lesson_list = "\n".join(f"{i}. [{e['title']}]({e['url']}): {e['summary']}" for i, e in enumerate(entries, start=1))
+    f1 = repo / "figures" / "F1_full_data_comparison.png"
+    image0 = thumb0 = ""
+    if f1.exists():
+        path = save_png(base64.b64encode(f1.read_bytes()), "getting-started")
+        image0, thumb0 = "/" + str(path.relative_to(site)), thumb_of(path)
+    summary0 = ("How the comparison is set up: which foundation models, what is held fixed, how the statistics work and "
+                "where the code and results live.")
+    LESSON_SUMMARY["getting-started"] = summary0
+    body0 = "\n".join([
+        f"> {summary0}", "",
+        "| **Question** | Is Prithvi-EO-2.0's skill special to Prithvi, or would any Earth-observation foundation model do as well? |",
+        f"| **Repository** | [prithvi-vs-eo-foundation-models]({REPO_URL}) |",
+        "| **Level** | Beginner |", "",
+        "## What this project asks", "", fix_links(lead), "",
+        "## How the comparison is kept fair", "", fix_links(sections.get("Design", "")), "",
+        *(["![Flood mapping on Sen1Floods11: water IoU of every model]" f"({image0}){{: loading=\"lazy\"}}", ""] if image0 else []),
+        "## The lessons in this series", "", lesson_list, "",
+        "## Where things live", "", fix_links(sections.get("Layout", "")), "",
+        "## Reproducing the results", "", fix_links(sections.get("Reproduce", "")),
+    ])
 write_page("getting-started", "Getting started", 0, f"{REPO_URL}/blob/{BRANCH}/README.md", image0,
            reading_minutes(body0), "Beginner", "", body0)
 entries.insert(0, dict(number=0, title="Getting started", url=f"/geoai/{TRACK}/getting-started/", summary=summary0,

@@ -7,7 +7,7 @@ track: foundation-models
 number: 0
 source: https://github.com/kachingasilwimba/prithvi-vs-eo-foundation-models/blob/main/README.md
 image: /assets/portfolio/tutorials/foundation-models--getting-started.webp
-minutes: 5
+minutes: 7
 level: "Beginner"
 compute: ""
 ---
@@ -22,6 +22,11 @@ compute: ""
 
 The repository started with flood mapping (below) and now covers five tasks: floods, landslides, crop types, hurricane
 damage from embeddings, and cloud reconstruction. The full write-up is `Prithvi_vs_EO_Foundation_Models_Report.pdf`.
+
+**Start here:** [`prithvi_eo_capabilities/`](https://github.com/kachingasilwimba/prithvi-vs-eo-foundation-models/tree/main/prithvi_eo_capabilities/) brings every study together in one notebook,
+`Prithvi_EO_capabilities.ipynb`: methods, analysis and interpretation of what Prithvi-EO-2.0 can and cannot do, with 21
+publication figures and 5 image plates (PNG 600 dpi and PDF, in `prithvi_eo_capabilities/figures/`). It runs from a plain clone in a
+few minutes, without a GPU or satellite data.
 
 ## How the comparison is kept fair
 
@@ -56,6 +61,14 @@ damage from embeddings, and cloud reconstruction. The full write-up is `Prithvi_
 10. [How sure is Prithvi about a landslide map? Aleatoric and epistemic uncertainty from seed ensembles](/geoai/foundation-models/landslide-uncertainty/): Read back every landslide run's probabilities as seed ensembles, for the four foundation models and two baselines, and test uncertainty per pixel and per landslide.
 11. [How sure can we be that a forest patch was damaged? Uncertainty of storm-damage probes on frozen embeddings](/geoai/foundation-models/storm-uncertainty/): Turn each encoder's change signal into a damage probability with bootstrap probe ensembles, within a storm and transferred to an unseen one.
 12. [How sure is a cloud fill? Aleatoric and epistemic uncertainty of cloud reconstruction from frozen encoders](/geoai/foundation-models/cloud-uncertainty/): Retrain the cloud head to predict a mean and a variance per pixel, ensemble three seeds and test interval coverage, error detection and where the intervals fail.
+13. [Does the comparison survive when every model gets its own training recipe?](/geoai/foundation-models/recipe-tuning/): Tune Prithvi-300M, TerraMind-L, DOFA-L and Prithvi-600M-TL separately with the same budget, then repeat the landslide and crop comparisons.
+14. [OlmoEarth-v1-Large on landslides, against Prithvi, TerraMind and DOFA](/geoai/foundation-models/olmoearth-landslides/): Add OlmoEarth-L to the landslide comparison: scores by share of labels, kinds of error, landslide size and cost.
+15. [Prithvi-EO-2.0-600M-TL against OlmoEarth, TerraMind and DOFA: three hurricanes and cloud filling](/geoai/foundation-models/prithvi-600m-hurricanes-clouds/): Take Prithvi-600M-TL as the reference and compare how four frozen encoders respond to hurricane damage and fill cloud gaps.
+16. [OlmoEarth-L against Prithvi-EO-2.0-300M-TL: three hurricanes and cloud filling](/geoai/foundation-models/olmoearth-hurricanes-clouds/): Compare OlmoEarth-L with the Prithvi of the same size on three hurricanes and on cloud filling.
+17. [Hurricane embeddings of Prithvi-EO-2.0-600M-TL, OlmoEarth-L and TerraMind-L](/geoai/foundation-models/three-model-hurricane-embeddings/): Look inside the embeddings of Prithvi-600M-TL, OlmoEarth-L and TerraMind-L: damage, similarity, maps and what can be read from them.
+18. [What do Earth-observation encoders know about elevation and slope?](/geoai/foundation-models/elevation-and-slope/): Probe four frozen encoders for elevation, relief and slope, without giving any of them height or location.
+19. [What moves a Prithvi-EO-2.0-600M-TL embedding: the image, the date, the location, or the satellite?](/geoai/foundation-models/date-location-stability/): Switch the date and location inputs of Prithvi-600M-TL on and off, then measure how far its embedding of a place moves between clear days and between satellites.
+20. [Does Prithvi-EO-2.0-600M-TL see more when it reads several dates at once?](/geoai/foundation-models/several-dates/): Compare reading several dates in one input with reading each date alone and combining the embeddings afterwards.
 
 ## Where things live
 
@@ -66,6 +79,15 @@ scripts/run_many.sbatch    several runs in one GPU job (TerraTorch 1.2.11 enviro
 scripts/build_notebook.py  builds notebooks/flood_foundation_model_comparison.ipynb (CPU)
 scripts/fm_tasks.py, train_task.py   landslide / crop models, recipes and one run: train_task.py <task> <model> <fraction> <seed>
 scripts/build_task_notebooks.py      builds the landslide and crop notebooks
+scripts/fm_tune.py, build_tuning_notebook.py   per-model recipe tuning (search space, stages, validation-only choice)
+scripts/build_olmoearth_notebook.py  builds notebooks/olmoearth_landslide_comparison.ipynb
+scripts/olmo_task.py, olmo_env.py    OlmoEarth-v1-Large on landslides (own environment)
+scripts/olmo_hls.py, olmo_hls.sbatch  OlmoEarth-v1-Large on six-band HLS chips (used by storm_embed.py, cloud_train.py, elevation_embed.py)
+scripts/compare_600.py, build_600_storm_cloud_notebook.py   hurricanes and cloud filling with Prithvi-600M-TL as the reference
+scripts/compare_600.py ... ref300tl, build_300_olmo_notebook.py   the same tests with Prithvi-300M-TL as the reference
+scripts/storm_geometry.py, storm_month_check.py, pub_storm_three.py (figures), build_three_model_storm_notebook.py   Prithvi-600M-TL, OlmoEarth-L and TerraMind-L: damage tests, similarity of the embeddings, month check
+scripts/elevation_prep.py, elevation_embed.py, elevation_probe.py, elevation_compare.py, build_elevation_notebook.py   elevation and slope
+scripts/write_interpretations.py     Methods and interpretation cells of the landslide, crop and tuning notebooks (asserted)
 scripts/storm_embed.py, storm_compare.py, build_storm_notebook.py       storm embeddings
 scripts/cloud_prep.py, cloud_train.py, build_cloud_notebook.py           cloud reconstruction
 scripts/*_geo_layers.py, geo_stats.py, build_*_geo_notebook.py          geospatial follow-up
@@ -83,7 +105,7 @@ results/, figures/         tables and figures written by the notebook
 ```
 
 Checkpoints, training logs and probability maps are kept on lab storage
-(`/network/rit/lab/basulab/Kachinga/nasa_project/prithvi_vs_eo_fm`), not in git.
+(on the cluster), not in git.
 
 ## Reproducing the results
 

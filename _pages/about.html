@@ -17,7 +17,8 @@ redirect_from:
         <h3>Is Prithvi better than other Earth-observation foundation models?</h3>
         <p>I trained NASA and IBM’s Prithvi-EO-2.0 and the two open models closest to it in size, TerraMind-L and DOFA-L, with the same recipe on five tasks: mapping floods, landslides and crops, detecting hurricane damage, and filling in ground hidden by clouds.</p>
         <p>Prithvi was strongest on crops, hurricane damage and cloud filling, where its pretraining on the same Landsat and Sentinel-2 imagery pays off. On floods and landslides the models were close, and none was reliably ahead of Prithvi.</p>
-        <div class="links"><a class="link" href="{{ '/geoai/foundation-models/getting-started/' | relative_url }}">Read the series <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/foundation-models/storm-embeddings-geospatial/' | relative_url }}">Hurricane damage test <svg aria-hidden="true"><use href="#icon-next"/></svg></a></div>
+        <p>I then extended the comparison. Prithvi’s lead on crops grows when every model gets its own tuned recipe. A newer model, OlmoEarth-L, separates hurricane-damaged forest better than Prithvi-600M-TL in two of three storms. Prithvi’s features hold the most about terrain.</p>
+        <div class="links"><a class="link" href="{{ '/geoai/foundation-models/getting-started/' | relative_url }}">Read the series <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/foundation-models/storm-embeddings-geospatial/' | relative_url }}">Hurricane damage test <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/foundation-models/recipe-tuning/' | relative_url }}">Tuned recipes <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/foundation-models/prithvi-600m-hurricanes-clouds/' | relative_url }}">OlmoEarth and Prithvi-600M <svg aria-hidden="true"><use href="#icon-next"/></svg></a></div>
       </div>
       <figure class="scoreboard">
         <p class="scoreboard-title">Same recipe, three encoders of about 300 M parameters</p>
@@ -34,6 +35,33 @@ redirect_from:
         </table>
         </div>
         <figcaption>Mapping tasks: all training data, mean of three seeds. Highlighted: best of the three. Forest damage is the storm-year change against the US Forest Service aerial survey; cloud filling is RMSE on partly hidden chips. Foundation models do not always add much: on floods a U-Net trained from scratch scores 0.828, and for hurricane damage plain NDVI loss is as strong as any encoder.</figcaption>
+      </figure>
+    </article>
+    <article class="row" id="soil-moisture">
+      <div class="description">
+        <p class="tag"><i></i>GeoAI · Soil moisture</p>
+        <h3>Can satellite images tell how wet the soil is?</h3>
+        <p>I tested three frozen foundation models, Prithvi-EO-2.0-600M-TL, TerraMind-L and OlmoEarth-L, at 121 soil moisture stations in New York State, always on years or stations left out of training.</p>
+        <p>Where a station already has a record, images add to weather: with Prithvi the error in an unseen year falls from <strong>0.061 to 0.055 m³/m³</strong>. At new stations no model reliably beats soil maps and weather, because the average wetness of a place does not show in the images.</p>
+        <p>The best model depends on the image. Prithvi leads on HLS, the kind it was pretrained on; TerraMind-L overtakes it on original 10 m Sentinel-2 with all bands.</p>
+        <div class="links"><a class="link" href="{{ '/geoai/soil-moisture/getting-started/' | relative_url }}">Read the series <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/soil-moisture/model-comparison/' | relative_url }}">Model comparison <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/soil-moisture/ground-from-above/' | relative_url }}">Ground from above <svg aria-hidden="true"><use href="#icon-next"/></svg></a></div>
+      </div>
+      <figure class="scoreboard uq">
+        <p class="scoreboard-title">The same ground, dry and wet</p>
+        <div class="uq-maps cm-pair">
+          <div><img src="{{ '/assets/portfolio/soil-moisture-ground-dry.webp' | relative_url }}" alt="Satellite image of a station among fields and houses on a dry day: lawns and fields are brown, the forest is green" width="480" height="480" loading="lazy"><span>Dry, 2 Sep 2022</span></div>
+          <div><img src="{{ '/assets/portfolio/soil-moisture-ground-wet.webp' | relative_url }}" alt="The same place on a wet day a year earlier: lawns and fields are green, the forest looks the same" width="480" height="480" loading="lazy"><span>Wet, 2 Sep 2021</span></div>
+        </div>
+        <div class="table" tabindex="0" role="region" aria-label="Soil moisture error of three models in an unseen year, by kind of image">
+        <table>
+          <thead><tr><th scope="col">Error ↓</th><th scope="col">Prithvi</th><th scope="col">TerraMind</th><th scope="col">OlmoEarth</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">HLS <small>30 m, six bands</small></th><td class="best">0.060</td><td>0.067</td><td>0.065</td></tr>
+            <tr><th scope="row">Sentinel-2 <small>10 m, all bands</small></th><td>0.061</td><td class="best">0.058</td><td>0.060</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <figcaption>Images: Somers station (SOME), 0.96 km wide; ring: the station. Table: RMSE in m³/m³ in an unseen year, from images alone, mean of 119 stations, on the same 9,398 overpasses; Prithvi reads its six bands in both rows. Weather alone, measured at the station, scores 0.062. Soil moisture: New York State Mesonet. Contains modified Copernicus Sentinel data 2021–2022.</figcaption>
       </figure>
     </article>
     <article class="row" id="uncertainty">

@@ -11,7 +11,11 @@ series:
   foundation-models:
     title: Prithvi vs other foundation models
     short: Model comparison
-    description: Train Prithvi-EO-2.0 against TerraMind, DOFA, Satlas and SSL4EO with the same recipe. See where Prithvi leads, where it ties, where a U-Net trained from scratch does just as well, and how far each model’s uncertainty can be trusted.
+    description: Train Prithvi-EO-2.0 against TerraMind, DOFA, Satlas and SSL4EO with the same recipe. See where Prithvi leads, where it ties, where a U-Net trained from scratch does just as well, how far each model’s uncertainty can be trusted, and what OlmoEarth, tuning and extra dates change.
+  soil-moisture:
+    title: Soil moisture from space
+    short: Soil moisture
+    description: Estimate how wet the soil is at 121 New York stations from frozen Prithvi, TerraMind and OlmoEarth features. See where satellite images add to weather data, and where they do not.
 charts:
   - id: threshold
     name: Landslide threshold

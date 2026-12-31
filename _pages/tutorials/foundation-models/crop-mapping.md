@@ -7,7 +7,7 @@ track: foundation-models
 number: 3
 source: https://github.com/kachingasilwimba/prithvi-vs-eo-foundation-models/blob/main/notebooks/crop_foundation_model_comparison.ipynb
 image: /assets/portfolio/tutorials/foundation-models--crop-mapping-01.webp
-minutes: 14
+minutes: 20
 level: "Intermediate"
 compute: "Training: 1 A100 GPU, minutes per run; notebook: CPU"
 ---
@@ -53,17 +53,56 @@ space-time attention adds, and a gap between it and TerraMind/DOFA measures the 
 added as a second reference (step 4b): trained here in TerraTorch 1.2.11 with the study's recipe and learning rate,
 blocks 8, 16, 24, 32 of 32 to the decoder, the same training subsets and seeds. Intervals: 95 % bootstrap over test chips (and seeds).
 
+<!-- methods -->
+## Methods
+
+**Design.** The comparison changes one thing, the pretrained encoder (with the input bands it was built for), and keeps
+the data, decoder, loss, training length, augmentation and scoring the same. A score difference can then be put down to
+the encoder and its inputs. The controls below split that further.
+
+**From image to map.** The encoder cuts the image into patches and turns each into a vector of numbers (a token). The
+tokens after four depths of the encoder are laid back out as four coarse feature maps. The UperNet decoder merges them and
+upsamples to a class score per pixel. Encoder and decoder are trained together ("fine-tuning"), except in the
+frozen-encoder test, where only the decoder and head learn.
+
+**Training and choices.** 50 epochs, cross-entropy with class weights (rare crops count more), AdamW. The best epoch and the learning rate are chosen on the validation set. The
+test set is used only for the scores reported here.
+
+**Fewer labels.** Models are also trained on 5, 10 and 25 % of the training chips. A small subset is repeated until an epoch
+is as long as with all data, so every run makes the same number of training steps and only the variety of labels changes.
+
+**Score.** IoU = TP / (TP + FP + FN): the overlap of predicted and reference pixels divided by their union. TP are pixels
+found, FP false alarms, FN misses. Counts are summed over all 771 test chips before dividing, so large targets weigh more
+than small ones. mIoU is the plain average of the IoU of the 13 classes.
+
+**Uncertainty.** Two things vary: the random seed (initial decoder weights, data order, training subset) and which test
+chips happen to be in the test set. The *two-level bootstrap* redraws both 2,000 times, with replacement: seeds separately for each model,
+test chips jointly for both models, because both are scored on the same ones. The 95 % interval is the middle 95 %
+of the redrawn differences. Where only one seed exists, only test chips are redrawn (*paired bootstrap*), and the interval is
+too narrow because it ignores seed variation.
+
+**How to read "reliable".** A difference is called reliable when its 95 % interval excludes zero. With three seeds the seed part of the interval is
+rough, and the intervals are not corrected for the number of comparisons: one isolated reliable result among
+many can be chance, a consistent pattern is stronger evidence. "Not reliable" means not shown, not "equal".
+
 ## Step 1 · Learning rate of each new model
 
-Each new model (and its frozen-encoder version) was trained once at each candidate learning rate on all training data
+Each new model (and the frozen-encoder version of all four models) was trained once at each candidate learning rate on all training data
 (seed 0). The rate with the higher validation score is used for all its other runs; the test set plays no part.
 
 | model | validation, lr 2e-04 | validation, lr 1e-03 | chosen |
 |---|---|---|---|
 | TerraMind-L | 0.4995 | 0.4446 | 2e-04 |
 | DOFA-L | 0.4869 | 0.4367 | 2e-04 |
+| Prithvi-300M frozen | 0.4801 | 0.4795 | 2e-04 |
 | TerraMind-L frozen | 0.4541 | 0.4476 | 2e-04 |
 | DOFA-L frozen | 0.4281 | 0.4304 | 1e-03 |
+| Prithvi-600M-TL frozen | 0.4963 | 0.4947 | 2e-04 |
+
+<!-- interpretation 1 -->
+**Interpretation.** Both fine-tuned models clearly prefer the lower rate, the same one Prithvi uses: at 1e-3 they lose about 0.05 validation mIoU.
+A likely reason is that large steps damage the pretrained weights. With a frozen encoder there are no such weights to damage, and the
+two rates score almost the same.
 
 ## Step 2 · Does the TerraTorch version change Prithvi's score?
 
@@ -75,12 +114,23 @@ test: is the version gap larger than the gaps between seeds of the study's own P
 |---|---|---|---|---|---|---|---|---|---|---|
 | 0 | 0.5105 | 0.5172 | 0.0067 | 0.005 | 0.0083 | 0.0 | 0.0044 | 0.0148 | 12 | True |
 
+<!-- interpretation 2 -->
+**Interpretation.** Prithvi scores +0.007 [+0.005, +0.008] higher in the newer software. The interval excludes zero, but it redraws only test chips for one pair of runs,
+and the gap is within the range between seeds (up to 0.015). It cannot be decided from one pair whether this is software or chance. If it is
+software, it helps TerraMind-L and DOFA-L, which were trained in the newer version, so Prithvi's lead below is if anything understated.
+
 ## Step 3 · All training data: which encoder maps best?
 
 Each dot is the mean of three seeds, the bar its 95 % interval (resampling seeds and test items); the open circles are
 the single seeds.
 
 ![All training data: which encoder maps best?](/assets/portfolio/tutorials/foundation-models--crop-mapping-01.webp){: loading="lazy"}
+
+<!-- interpretation 3 -->
+**Interpretation.** Prithvi-600M-TL scores highest (0.522), then Prithvi-300M (0.508), TerraMind-L (0.502) and DOFA-L (0.491). The whole
+field spans only 0.031 mIoU, so the choice of encoder is worth a few hundredths. The bars overlap because they include
+chip-to-chip variation shared by all models; the paired differences in Step 4 are the proper test. Seeds agree
+closely for most models, but Prithvi-600M-TL varies more (one seed at 0.505), so its lead with all data is less certain.
 
 ## Step 4 · Fewer labels, and is any difference reliable?
 
@@ -105,6 +155,14 @@ A filled marker means the interval excludes zero.
 | 9 | prithvi_eo_v2_600_tl | 0.10 | 0.0280 | 0.0211 | 0.0342 | 0.000 | 3 | Prithvi-600M-TL |
 | 10 | prithvi_eo_v2_600_tl | 0.25 | 0.0253 | 0.0190 | 0.0326 | 0.000 | 3 | Prithvi-600M-TL |
 | 11 | prithvi_eo_v2_600_tl | 1.00 | 0.0141 | -0.0004 | 0.0256 | 0.053 | 3 | Prithvi-600M-TL |
+
+<!-- interpretation 4 -->
+**Interpretation.** **Prithvi-300M is reliably ahead of both size-matched models at every share of labels, and the lead grows as labels get scarce**: over TerraMind-L from
+0.006 with all chips to 0.022 with 5 %, over DOFA-L from 0.017 to 0.043. This is what one expects if its
+pretrained features already suit this kind of image, since with few labels the model leans more on them. For scale, going from 5 to
+100 % of the labels gives Prithvi-300M +0.103: more labels matter far more than the choice between these encoders.
+The recipe does not explain it: with all chips and a recipe tuned for each model the lead grows (TerraMind-L -0.019 [-0.021, -0.017],
+see [recipe tuning comparison](/geoai/foundation-models/recipe-tuning/)). One caution: the images are HLS, the source Prithvi was pretrained on, so this is partly a home advantage.
 
 ## Step 4b · Against the largest Prithvi: Prithvi-EO-2.0-600M-TL as reference
 
@@ -137,6 +195,11 @@ Prithvi-600M-TL against Prithvi-300M both in 1.2.11 (the size effect without any
 | 0 | 600M-TL: 1.2.11 (here) minus 0.99.8 (study) | 0.5248 | 0.5323 | 0.0075 | 0.0057 | 0.0092 | 0.0 |
 | 1 | 1.2.11: 600M-TL minus 300M | 0.5172 | 0.5323 | 0.0151 | 0.0129 | 0.0172 | 0.0 |
 
+<!-- interpretation 4b -->
+**Interpretation.** The largest Prithvi is reliably better than Prithvi-300M with 5 to 25 % of the labels (by 0.025 to 0.028) and
+nominally better with all of them (by 0.014, not reliable). TerraMind-L and DOFA-L are reliably below it throughout. Two things change together
+here, the encoder's size and the acquisition dates and location it receives, so this test cannot say which of them helps.
+
 ## Step 5 · Encoder or time handling? The per-date Prithvi control
 
 Prithvi-300M was also run exactly like TerraMind and DOFA: each date encoded alone, the three feature maps stacked
@@ -151,19 +214,34 @@ adds; per-date Prithvi against TerraMind and DOFA compares the encoders with the
 | 1 | TerraMind-L - Prithvi per date | -0.0076 | -0.0093 | -0.0059 | 0.000 |
 | 2 | DOFA-L - Prithvi per date | -0.0180 | -0.0225 | -0.0134 | 0.000 |
 
+<!-- interpretation 5 -->
+**Interpretation.** Encoding the three dates together instead of one by one changes Prithvi's score by -0.001 [-0.005, +0.002]: no measurable gain. Prithvi's lead therefore does not
+come from its joint space-time attention. With the time handling made equal, TerraMind-L (-0.008) and DOFA-L (-0.018) are still reliably
+below Prithvi, so the difference lies in the encoder weights, that is in what they learned in pretraining. The result holds for three dates; longer
+series, where attention over time has more to use, were not tested.
+
 ## Step 6 · Frozen encoders: how good are the pretrained features before fine-tuning?
 
-Each encoder was frozen and only the UperNet decoder and head were trained (all training data, seed 0, learning rate
-chosen on validation from the same two candidates). Prithvi-300M's frozen runs come from the study's capability probes.
+Each encoder was frozen and only the UperNet decoder and head were trained (all training data, seeds 0-2, learning rate
+chosen on validation, seed 0, from the same two candidates). All frozen runs, both Prithvi models included, were made here in
+TerraTorch 1.2.11; Prithvi-300M's fine-tuned runs are the study's (0.99.8, see step 2 for the version effect).
+Two differences are tested with the two-level bootstrap: frozen minus fine-tuned, and frozen encoder minus frozen Prithvi-300M.
 The share of the fine-tuned score that the frozen encoder keeps says how much of the task the pretraining already solved.
 
 ![Frozen encoders: how good are the pretrained features before fine-tuning?](/assets/portfolio/tutorials/foundation-models--crop-mapping-05.webp){: loading="lazy"}
 
-|  | model | lr | frozen | fine-tuned | kept_% | frozen_minus_ft | lo | hi |
-|---|---|---|---|---|---|---|---|---|
-| 0 | prithvi_eo_v2_300 | 0.0002 | 0.4783 | 0.5105 | 93.7041 | -0.0321 | -0.0351 | -0.0295 |
-| 1 | terramind_v1_large | 0.0002 | 0.4525 | 0.5023 | 90.0823 | -0.0498 | -0.0523 | -0.0473 |
-| 2 | dofa_large | 0.0010 | 0.4319 | 0.4868 | 88.7271 | -0.0549 | -0.0582 | -0.0515 |
+|  | model | lr | frozen | fine-tuned | kept_% | frozen_minus_ft | lo | hi | n_seeds | frozen_minus_prithvi | lo_prithvi | hi_prithvi |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | prithvi_eo_v2_300 | 0.0002 | 0.4797 | 0.5080 | 94.4126 | -0.0284 | -0.0322 | -0.0242 | 3 | NaN | NaN | NaN |
+| 1 | terramind_v1_large | 0.0002 | 0.4555 | 0.5019 | 90.7640 | -0.0464 | -0.0497 | -0.0430 | 3 | -0.0241 | -0.0276 | -0.0209 |
+| 2 | dofa_large | 0.0010 | 0.4299 | 0.4915 | 87.4665 | -0.0616 | -0.0671 | -0.0560 | 3 | -0.0498 | -0.0533 | -0.0465 |
+| 3 | prithvi_eo_v2_600_tl | 0.0002 | 0.4973 | 0.5221 | 95.2589 | -0.0248 | -0.0357 | -0.0081 | 3 | 0.0177 | 0.0156 | 0.0202 |
+
+<!-- interpretation 6 -->
+**Interpretation.** **The ranking is already there before fine-tuning, and wider.** Frozen Prithvi-300M scores 0.480; frozen TerraMind-L is -0.024
+[-0.028, -0.021] and frozen DOFA-L -0.050 [-0.053, -0.046] from it, more than twice the
+fine-tuned gaps. Frozen Prithvi-600M-TL is best (+0.018, reliable). Fine-tuning helps every model reliably and helps the weaker starters most, so it closes part
+of the gap but not all. Prithvi's lead on crops therefore comes from what its pretraining taught it, which fits its being pretrained on HLS, the kind of image used here.
 
 ## Step 7 · Which crops does each encoder get right?
 
@@ -188,6 +266,12 @@ Prithvi-300M's IoU; the share of test pixels of each class is given in brackets.
 | Sorghum | 0.437 | 0.420 | 0.409 | 0.459 | 2.262 |
 | Other | 0.466 | 0.456 | 0.444 | 0.479 | 5.848 |
 
+<!-- interpretation 7 -->
+**Interpretation.** Among the size-matched models Prithvi-300M is best on 10 of 13 classes, so its lead is broad and not the work of one class; the exceptions are Wetlands, Open Water, Fallow / Idle Cropland.
+The classes differ far more than the models: Prithvi-300M reaches 0.67 on open water but 0.40 on alfalfa. Common summer crops do well (corn 0.65, soybeans 0.62);
+the weak classes are mostly rare or mixed (alfalfa, fallow land, sorghum, developed / barren). mIoU gives every class equal weight, so rare classes
+influence it more than their area suggests. The reference is itself a USDA satellite-based map with errors, which caps the score any model can reach.
+
 ## Step 8 · Cost
 
 Encoder size, training time per epoch and peak GPU memory (measured on one NVIDIA A100 80 GB during the
@@ -201,6 +285,11 @@ speed (seconds per test item, including reading and resizing).
 | DOFA-L | 337.15 | 397.72 | 53.41 | 16.97 | 15.24 | 44 |
 | Prithvi-600M-TL | 631.19 | 718.55 | 126.21 | 33.54 | 26.81 | 38 |
 
+<!-- interpretation 8 -->
+**Interpretation.** TerraMind-L and DOFA-L train faster than Prithvi-300M (59 and 53 against 78 s per epoch) at similar memory. The three dates are not the
+reason: the same gap appears with single-date landslide images, and Prithvi run date by date takes even longer (124 s). Joint attention over the
+dates is thus the cheaper way to run Prithvi here, at the same score (Step 5). Prithvi-600M-TL needs 126 s and 34 GB.
+
 ## Step 9 · What the maps look like
 
 Four test items picked by a fixed rule (not the best ones): items with a typical amount of the target, at the 20th,
@@ -209,6 +298,13 @@ before Prithvi-600M-TL was added, which is shown as a fourth map). Seed-0 models
 Prithvi from its TerraTorch 1.2.11 run (whose predictions are saved).
 
 ![What the maps look like](/assets/portfolio/tutorials/foundation-models--crop-mapping-07.webp){: loading="lazy"}
+
+<!-- interpretation 9 -->
+**Interpretation.** The four maps in each row look much alike, which fits the small score gaps: fields are placed correctly and most differences are single fields given
+another crop. All models draw smooth, solid fields where the reference is speckled (chips 210_277 and 148_491), so part of the counted error is probably
+label noise and not wrong mapping. Typical real errors: the pink alfalfa field near the top left of chip 228_323 is labelled something else by all four models, and in
+chip 148_491 wetlands, forest and natural vegetation are mixed up along their edges. The low mIoU per chip is partly an effect of the measure: a class with
+a handful of pixels in the chip counts as much as one that fills it.
 
 ## Findings
 
@@ -224,9 +320,11 @@ Prithvi from its TerraTorch 1.2.11 run (whose predictions are saved).
    with three dates, joint attention over time adds nothing measurable here.
 3. **Per class**, Prithvi-300M has the highest IoU on 10 of 13 classes; the exceptions are
    Wetlands (TerraMind-L), Open Water (TerraMind-L), Fallow / Idle Cropland (TerraMind-L).
-4. **Frozen encoders** keep 94 % (Prithvi-300M), 90 % (TerraMind-L) and
-   89 % (DOFA-L) of the fine-tuned score (seed 0): Prithvi's HLS-pretrained features fit this HLS
-   task best even before fine-tuning.
+4. **Frozen encoders** keep 94 % (Prithvi-300M), 91 % (TerraMind-L) and
+   87 % (DOFA-L) of the fine-tuned score (three seeds): Prithvi's HLS-pretrained features fit this HLS
+   task best even before fine-tuning (frozen TerraMind-L -0.024, frozen DOFA-L -0.050 against frozen Prithvi, both reliable).
+5. **The lead is not an effect of the recipe.** With a recipe tuned for each model (all chips, [recipe tuning comparison](/geoai/foundation-models/recipe-tuning/)) it grows:
+   TerraMind-L -0.019, DOFA-L -0.033 against Prithvi-300M, both reliable.
 
 **Caveats.** The data are HLS (Landsat + Sentinel-2 harmonised, 30 m), Prithvi's own pretraining source; TerraMind
 and DOFA receive it as if it were Sentinel-2, which may favour Prithvi. Prithvi's runs come from the study (TerraTorch
@@ -242,7 +340,8 @@ helps TerraMind-L and DOFA-L (trained in 1.2.11), not Prithvi, so the gaps above
    0.491 for DOFA-L.
 2. **Its lead over Prithvi-300M is clearest with few labels**: +0.025 at 5%, +0.028 at 10%, +0.025 at 25%
    (all reliable). With all chips the gap (+0.014 [-0.000, +0.026])
-   is not reliable, because one 600M-TL seed is low. These gaps compare 600M-TL in TerraTorch 1.2.11 with the study's
+   is not reliable, because one 600M-TL seed is low; with a recipe tuned for each model it is
+   (+0.020 [+0.018, +0.021], [recipe tuning comparison](/geoai/foundation-models/recipe-tuning/)). These gaps compare 600M-TL in TerraTorch 1.2.11 with the study's
    300M runs (0.99.8); the newer version is worth about +0.007 to either Prithvi (step 2 and point 4), well below the
    few-label gaps but about half of the all-data gap.
 3. **TerraMind-L and DOFA-L are reliably below 600M-TL at every label fraction** (by

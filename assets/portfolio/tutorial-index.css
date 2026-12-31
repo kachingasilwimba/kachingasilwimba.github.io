@@ -181,7 +181,7 @@
   .library-search {width:auto; flex:1; padding:0 9px}
   .library-search input {font-size:1rem}
   .library-search kbd {display:none}
-  .project-options {justify-content:space-between;gap:5px}
+  .project-options {justify-content:flex-start;gap:16px;max-width:100%;overflow-x:auto;scrollbar-width:none}
   .project-options button {padding:15px 0}
   .lesson-filters {gap:8px}
   .lesson-filters div {gap:5px}
@@ -247,3 +247,4 @@
   .tool-banner .chart-lesson {grid-column:1/-1}
 }
 @media print {.tool-banner {display:none}}
+@media (min-width:761px) and (max-width:1180px) { .project-options .total {display:none} }

@@ -362,7 +362,7 @@ tracks:
         gpu: true
   - id: foundation-models
     title: "Prithvi-EO-2.0 vs other Earth-observation foundation models"
-    blurb: "Training Prithvi-EO-2.0 against TerraMind, DOFA, Satlas and SSL4EO with one fixed recipe on flood, landslide and crop mapping, then comparing frozen Prithvi, TerraMind-L and DOFA-L embeddings for hurricane damage and cloud filling, with geospatial checks against independent data, and how far each model's uncertainty can be trusted."
+    blurb: "Training Prithvi-EO-2.0 against TerraMind, DOFA, Satlas and SSL4EO with one fixed recipe on flood, landslide and crop mapping, then comparing frozen Prithvi, TerraMind-L and DOFA-L embeddings for hurricane damage and cloud filling, with geospatial checks against independent data, how far each model's uncertainty can be trusted, and extensions: OlmoEarth, a recipe tuned for each model, terrain, and what dates add."
     repo: https://github.com/kachingasilwimba/prithvi-vs-eo-foundation-models
     repo_tutorials: https://github.com/kachingasilwimba/prithvi-vs-eo-foundation-models/tree/main/notebooks
     items:
@@ -376,7 +376,7 @@ tracks:
         part: "Start here"
         thumb: "/assets/portfolio/tutorials/foundation-models--getting-started--thumb.webp"
         takeaway: ""
-        minutes: 5
+        minutes: 7
         gpu: false
       - number: 1
         title: "Flood mapping with Earth-observation foundation models: Prithvi-EO-2.0 and four others"
@@ -399,8 +399,8 @@ tracks:
         compute: "Training: 1 A100 GPU, minutes per run; notebook: CPU"
         part: "Part 1 · Fine-tuned mapping"
         thumb: "/assets/portfolio/tutorials/foundation-models--landslide-mapping-01--thumb.webp"
-        takeaway: "TerraMind-L edges Prithvi-300M (landslide IoU 0.438 vs 0.408, not significant) by finding more landslide pixels at lower precision; DOFA-L is reliably worse (0.364)."
-        minutes: 13
+        takeaway: "TerraMind-L edges Prithvi-300M (landslide IoU 0.438 vs 0.408, not significant) by finding more landslide pixels at lower precision; DOFA-L is reliably worse (0.364) with the shared recipe, but not once every model gets its own."
+        minutes: 23
         gpu: true
       - number: 3
         title: "Crop-type mapping: Prithvi-EO-2.0 against size-matched TerraMind and DOFA"
@@ -412,7 +412,7 @@ tracks:
         part: "Part 1 · Fine-tuned mapping"
         thumb: "/assets/portfolio/tutorials/foundation-models--crop-mapping-01--thumb.webp"
         takeaway: "Prithvi-300M maps crops best (mIoU 0.508) and its lead grows as labels get scarce; the advantage comes from an encoder pretrained on HLS, not from attention across dates."
-        minutes: 14
+        minutes: 20
         gpu: true
       - number: 4
         title: "Hurricane damage seen by frozen embeddings: Prithvi-EO-2.0 against TerraMind and DOFA"
@@ -522,3 +522,165 @@ tracks:
         takeaway: "90 % intervals cover 90-92 % with no loss of fill quality, and the predicted error tracks the real one (Spearman 0.78-0.87), but intervals are too narrow at gusts above 40 m/s and over marsh."
         minutes: 9
         gpu: true
+      - number: 13
+        title: "Does the comparison survive when every model gets its own training recipe?"
+        url: /geoai/foundation-models/recipe-tuning/
+        summary: "Tune Prithvi-300M, TerraMind-L, DOFA-L and Prithvi-600M-TL separately with the same budget, then repeat the landslide and crop comparisons."
+        question: "Does the comparison survive when every model gets its own training recipe?"
+        level: "Advanced"
+        compute: "Training: 1 A100 GPU, minutes per run; notebook: CPU"
+        part: "Part 4 · Extensions: OlmoEarth, tuning, terrain and dates"
+        thumb: "/assets/portfolio/tutorials/foundation-models--recipe-tuning-01--thumb.webp"
+        takeaway: "On landslides the one reliable difference disappears: the four tuned models lie between 0.404 and 0.429. On crops Prithvi's lead is confirmed and grows (+0.019 over TerraMind-L, +0.033 over DOFA-L)."
+        minutes: 9
+        gpu: true
+      - number: 14
+        title: "OlmoEarth-v1-Large on landslides, against Prithvi, TerraMind and DOFA"
+        url: /geoai/foundation-models/olmoearth-landslides/
+        summary: "Add OlmoEarth-L to the landslide comparison: scores by share of labels, kinds of error, landslide size and cost."
+        question: "Does OlmoEarth-v1-Large, a newer model of the same size, map landslides better?"
+        level: "Advanced"
+        compute: "Training: 1 A100 GPU, minutes per run; notebook: CPU"
+        part: "Part 4 · Extensions: OlmoEarth, tuning, terrain and dates"
+        thumb: "/assets/portfolio/tutorials/foundation-models--olmoearth-landslides-01--thumb.webp"
+        takeaway: "OlmoEarth-L is among the best (landslide IoU 0.434) but not reliably the best. It finds more landslides than Prithvi-300M and needs twice the GPU memory of the other 300 M models."
+        minutes: 13
+        gpu: true
+      - number: 15
+        title: "Prithvi-EO-2.0-600M-TL against OlmoEarth, TerraMind and DOFA: three hurricanes and cloud filling"
+        url: /geoai/foundation-models/prithvi-600m-hurricanes-clouds/
+        summary: "Take Prithvi-600M-TL as the reference and compare how four frozen encoders respond to hurricane damage and fill cloud gaps."
+        question: "How does the largest Prithvi compare with OlmoEarth-L, TerraMind-L and DOFA-L on hurricanes and cloud filling?"
+        level: "Advanced"
+        compute: "Embeddings: 1 GPU; notebook: CPU"
+        part: "Part 4 · Extensions: OlmoEarth, tuning, terrain and dates"
+        thumb: "/assets/portfolio/tutorials/foundation-models--prithvi-600m-hurricanes-clouds-01--thumb.webp"
+        takeaway: "OlmoEarth-L separates damaged forest best, reliably for Laura and Michael (AUC 0.73 and 0.90, against 0.63 and 0.81 for Prithvi-600M-TL). On cloud filling the two are practically level."
+        minutes: 13
+        gpu: true
+      - number: 16
+        title: "OlmoEarth-L against Prithvi-EO-2.0-300M-TL: three hurricanes and cloud filling"
+        url: /geoai/foundation-models/olmoearth-hurricanes-clouds/
+        summary: "Compare OlmoEarth-L with the Prithvi of the same size on three hurricanes and on cloud filling."
+        question: "At nearly the same size, which encoder responds better to hurricanes: OlmoEarth-L or Prithvi-300M-TL?"
+        level: "Advanced"
+        compute: "No new training; CPU only"
+        part: "Part 4 · Extensions: OlmoEarth, tuning, terrain and dates"
+        thumb: "/assets/portfolio/tutorials/foundation-models--olmoearth-hurricanes-clouds-01--thumb.webp"
+        takeaway: "OlmoEarth-L leads for two of three storms once the storm-free year is subtracted; in the storm year alone the two are level. It fills clouds 1-2 % better."
+        minutes: 9
+        gpu: false
+      - number: 17
+        title: "Hurricane embeddings of Prithvi-EO-2.0-600M-TL, OlmoEarth-L and TerraMind-L"
+        url: /geoai/foundation-models/three-model-hurricane-embeddings/
+        summary: "Look inside the embeddings of Prithvi-600M-TL, OlmoEarth-L and TerraMind-L: damage, similarity, maps and what can be read from them."
+        question: "Whose embeddings change where the hurricane did damage, and do the models organise landscapes in the same way?"
+        level: "Advanced"
+        compute: "Embeddings: 1 GPU; notebook: CPU"
+        part: "Part 4 · Extensions: OlmoEarth, tuning, terrain and dates"
+        thumb: "/assets/portfolio/tutorials/foundation-models--three-model-hurricane-embeddings-01--thumb.webp"
+        takeaway: "Prithvi-600M-TL and TerraMind-L arrange the same landscapes almost identically (CKA 0.90-0.95); OlmoEarth-L does it differently (0.71-0.78). Most of OlmoEarth-L's raw change comes from its month input."
+        minutes: 23
+        gpu: true
+      - number: 18
+        title: "What do Earth-observation encoders know about elevation and slope?"
+        url: /geoai/foundation-models/elevation-and-slope/
+        summary: "Probe four frozen encoders for elevation, relief and slope, without giving any of them height or location."
+        question: "How much of the terrain can be read from the features of ordinary optical images?"
+        level: "Advanced"
+        compute: "Embeddings: 1 GPU; notebook: CPU"
+        part: "Part 4 · Extensions: OlmoEarth, tuning, terrain and dates"
+        thumb: "/assets/portfolio/tutorials/foundation-models--elevation-and-slope-01--thumb.webp"
+        takeaway: "Prithvi-600M-TL knows most about terrain: relief R² 0.79 against 0.42 (TerraMind-L), 0.28 (OlmoEarth-L) and 0.21 (DOFA-L). It learned this in pretraining, but it does not replace an elevation map."
+        minutes: 8
+        gpu: true
+      - number: 19
+        title: "What moves a Prithvi-EO-2.0-600M-TL embedding: the image, the date, the location, or the satellite?"
+        url: /geoai/foundation-models/date-location-stability/
+        summary: "Switch the date and location inputs of Prithvi-600M-TL on and off, then measure how far its embedding of a place moves between clear days and between satellites."
+        question: "What moves an embedding: the image, the date, the location or the satellite?"
+        level: "Advanced"
+        compute: "Embeddings: 1 GPU; notebook: CPU"
+        part: "Part 4 · Extensions: OlmoEarth, tuning, terrain and dates"
+        thumb: "/assets/portfolio/tutorials/foundation-models--date-location-stability-01--thumb.webp"
+        takeaway: "The date input is switched off in the released model, and location has a small effect. Landsat and Sentinel-2 images of one place on one day differ by a mostly fixed shift that can be removed (84-87 %)."
+        minutes: 16
+        gpu: true
+      - number: 20
+        title: "Does Prithvi-EO-2.0-600M-TL see more when it reads several dates at once?"
+        url: /geoai/foundation-models/several-dates/
+        summary: "Compare reading several dates in one input with reading each date alone and combining the embeddings afterwards."
+        question: "Does Prithvi-600M-TL see more when it reads several dates at once?"
+        level: "Advanced"
+        compute: "Embeddings: 1 GPU; notebook: CPU"
+        part: "Part 4 · Extensions: OlmoEarth, tuning, terrain and dates"
+        thumb: "/assets/portfolio/tutorials/foundation-models--several-dates-01--thumb.webp"
+        takeaway: "No consistent gain for damage, and for finding a place again separate dates are better (69 % and 62 % against 58 % and 53 %). Several dates do help, however they are read: one date alone finds about 30 %."
+        minutes: 14
+        gpu: true
+  - id: soil-moisture
+    title: "Soil moisture from satellite images with Earth-observation foundation models"
+    blurb: "Estimating soil moisture at 5 cm depth at New York State Mesonet stations from frozen Prithvi-EO-2.0, TerraMind and OlmoEarth embeddings, tested on years and stations the models never saw, against weather and soil maps."
+    repo: https://github.com/kachingasilwimba/soil-moisture-hls-prithvi
+    repo_tutorials: https://github.com/kachingasilwimba/soil-moisture-hls-prithvi/tree/main/notebooks
+    items:
+      - number: 0
+        title: "Getting started"
+        url: /geoai/soil-moisture/getting-started/
+        summary: "What the soil moisture project asks, how the tests are kept honest, and what has been found so far."
+        question: ""
+        level: "Beginner"
+        compute: ""
+        part: "Start here"
+        thumb: "/assets/portfolio/tutorials/soil-moisture--ground-from-above-01--thumb.webp"
+        takeaway: ""
+        minutes: 3
+        gpu: false
+      - number: 1
+        title: "Soil moisture from HLS images with Prithvi: pilot at ten stations"
+        url: /geoai/soil-moisture/pilot-ten-stations/
+        summary: "Predict soil moisture at ten stations from frozen Prithvi embeddings, weather and simple indices, in unseen years and at unseen stations."
+        question: "Can a pretrained image model estimate soil moisture, and does it add anything to weather data?"
+        level: "Intermediate"
+        compute: "Embeddings: 1 GPU; notebook: CPU"
+        part: "Part 1 · Pilot and baseline"
+        thumb: "/assets/portfolio/tutorials/soil-moisture--pilot-ten-stations-01--thumb.webp"
+        takeaway: "In an unseen year, images and weather together are best (RMSE 0.059 m³/m³, r 0.80). At an unseen station Prithvi misses how wet the place is."
+        minutes: 13
+        gpu: true
+      - number: 2
+        title: "Soil moisture at unseen stations: 121 stations, soil maps and terrain"
+        url: /geoai/soil-moisture/all-stations-soil-maps/
+        summary: "Set the bar that satellite images have to beat, with weather, soil maps and terrain at 121 stations."
+        question: "Do soil maps, terrain or more training stations fix the failure at new stations?"
+        level: "Intermediate"
+        compute: "Notebook: CPU"
+        part: "Part 1 · Pilot and baseline"
+        thumb: "/assets/portfolio/tutorials/soil-moisture--all-stations-soil-maps-01--thumb.webp"
+        takeaway: "Soil maps help reliably but little (RMSE 0.092 to 0.086 m³/m³), terrain adds nothing measurable, and more than about 40 training stations bring no further gain."
+        minutes: 9
+        gpu: false
+      - number: 3
+        title: "Which image model reads soil moisture best? Prithvi-600M-TL, TerraMind-L and OlmoEarth-L"
+        url: /geoai/soil-moisture/model-comparison/
+        summary: "Compare frozen Prithvi-600M-TL, TerraMind-L and OlmoEarth-L on the same images, then repeat the test with original Sentinel-2 images."
+        question: "Which image model reads soil moisture best, and does the answer depend on the kind of image?"
+        level: "Advanced"
+        compute: "Embeddings: 1 GPU; notebook: CPU"
+        part: "Part 2 · Comparing models and images"
+        thumb: "/assets/portfolio/tutorials/soil-moisture--model-comparison-01--thumb.webp"
+        takeaway: "On HLS, Prithvi is reliably best. On 10 m Sentinel-2 with all bands TerraMind-L overtakes it. At new stations no model reliably beats soil maps and weather."
+        minutes: 17
+        gpu: true
+      - number: 4
+        title: "What does the ground around the stations look like?"
+        url: /geoai/soil-moisture/ground-from-above/
+        summary: "Look at the stations from above: dry and wet days, the seasons, land cover, and how far from the station the moisture signal reaches."
+        question: "What does the ground around the stations look like, and can soil moisture be seen?"
+        level: "Beginner"
+        compute: "No training of the image models; notebook: CPU"
+        part: "Part 2 · Comparing models and images"
+        thumb: "/assets/portfolio/tutorials/soil-moisture--ground-from-above-01--thumb.webp"
+        takeaway: "Wetter soil goes with more leaf water and less shortwave infrared, but weakly (correlations up to 0.27). The signal is strongest within 200 m of the station and mostly gone beyond 500 m."
+        minutes: 8
+        gpu: false

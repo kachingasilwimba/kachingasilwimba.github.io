@@ -403,3 +403,6 @@ body:has(.image-reader[open]) {overflow:hidden}
   .lesson .code-sample :is(pre,code,div,span) {color:#111!important;background:white;white-space:pre-wrap;overflow-wrap:anywhere}
   .table-view {overflow:visible}
 }
+.tutorial-body math mi {text-transform:none;font-style:italic}
+.tutorial-body math [mathvariant=normal],.tutorial-body math [mathvariant=normal] mi {font-style:normal}
+.tutorial-body .equation {overflow-x:auto;margin:1.2em 0;padding:.2em 0;font-size:1.05em}

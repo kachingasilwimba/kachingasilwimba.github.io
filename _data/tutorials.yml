@@ -684,3 +684,15 @@ tracks:
         takeaway: "Wetter soil goes with more leaf water and less shortwave infrared, but weakly (correlations up to 0.27). The signal is strongest within 200 m of the station and mostly gone beyond 500 m."
         minutes: 8
         gpu: false
+      - number: 5
+        title: "Where should the model look?"
+        url: /geoai/soil-moisture/where-to-look/
+        summary: "Change what the models look at: windows from 160 m to 2.2 km, open ground only, and the departure from the usual look of the place."
+        question: "Do the estimates get better if the models look only at the ground close to the station?"
+        level: "Advanced"
+        compute: "Embeddings: 1 GPU; notebook: CPU"
+        part: "Part 2 · Comparing models and images"
+        thumb: "/assets/portfolio/tutorials/soil-moisture--where-to-look-01--thumb.webp"
+        takeaway: "No. Looking at 320 m instead of 960 m makes Prithvi and TerraMind-L worse. Comparing an image with the usual look of the station gives a small, reliable gain. TerraMind-L owes its Sentinel-2 result mostly to the extra bands."
+        minutes: 9
+        gpu: true

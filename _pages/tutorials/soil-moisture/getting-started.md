@@ -34,7 +34,8 @@ Satellites that take ordinary images see plants and bare ground, not the water i
 1. **Where a station already has a record, images add to weather.** The error in an unseen year falls from 0.061 to 0.055 m³/m³ with Prithvi-600M-TL.
 2. **Which model is best depends on the image.** Prithvi leads on HLS, the kind it was pretrained on; TerraMind-L leads on original 10 m Sentinel-2 with all bands.
 3. **New places stay unsolved.** No image model reliably beats soil maps and weather there, because the average wetness of a new place cannot be read from the images.
-4. **The signal is local and weak.** It is strongest within 200 m of the station.
+4. **The visible signal is local and weak.** Single colours follow moisture best within 200 m of the station.
+5. **Yet the models need the wide view.** Averaging their features over 320 m instead of 960 m does not help any model, and makes two of three worse.
 
 ## The lessons in this series
 
@@ -42,6 +43,7 @@ Satellites that take ordinary images see plants and bare ground, not the water i
 2. [Soil moisture at unseen stations: 121 stations, soil maps and terrain](/geoai/soil-moisture/all-stations-soil-maps/): Set the bar that satellite images have to beat, with weather, soil maps and terrain at 121 stations.
 3. [Which image model reads soil moisture best? Prithvi-600M-TL, TerraMind-L and OlmoEarth-L](/geoai/soil-moisture/model-comparison/): Compare frozen Prithvi-600M-TL, TerraMind-L and OlmoEarth-L on the same images, then repeat the test with original Sentinel-2 images.
 4. [What does the ground around the stations look like?](/geoai/soil-moisture/ground-from-above/): Look at the stations from above: dry and wet days, the seasons, land cover, and how far from the station the moisture signal reaches.
+5. [Where should the model look?](/geoai/soil-moisture/where-to-look/): Change what the models look at: windows from 160 m to 2.2 km, open ground only, and the departure from the usual look of the place.
 
 ## Data and credits
 

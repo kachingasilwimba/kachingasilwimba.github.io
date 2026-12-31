@@ -29,12 +29,19 @@ LESSONS = [
      "On HLS, Prithvi is reliably best. On 10 m Sentinel-2 with all bands TerraMind-L overtakes it. At new stations no model "
      "reliably beats soil maps and weather."),
     ("soil_moisture_ground_images", "ground-from-above", _P2, "Beginner", _CPU,
-     "9,398 Sentinel-2 images at 10 m around 119 stations, with ESA WorldCover land cover",
+     "9,398 Sentinel-2 images at 10 m; the 119 stations with at least 30 images are analysed; ESA WorldCover land cover",
      "What does the ground around the stations look like, and can soil moisture be seen?",
      "Look at the stations from above: dry and wet days, the seasons, land cover, and how far from the station the "
      "moisture signal reaches.",
      "Wetter soil goes with more leaf water and less shortwave infrared, but weakly (correlations up to 0.27). The signal is "
      "strongest within 200 m of the station and mostly gone beyond 500 m."),
+    ("soil_moisture_where_to_look", "where-to-look", _P2, "Advanced", _EMB,
+     "9,344 Sentinel-2 images at 10 m around 119 stations, with ESA WorldCover land cover",
+     "Do the estimates get better if the models look only at the ground close to the station?",
+     "Change what the models look at: windows from 160 m to 2.2 km, open ground only, and the departure from the usual look "
+     "of the place.",
+     "No. Looking at 320 m instead of 960 m makes Prithvi and TerraMind-L worse. Comparing an image with the usual look of "
+     "the station gives a small, reliable gain. TerraMind-L owes its Sentinel-2 result mostly to the extra bands."),
 ]
 # These figures plot single dated readings of named Mesonet stations. The data must be requested from the Mesonet, so they stay out of the public pages.
 SKIP_IMAGES = {"soil_moisture_pilot": (2, 4, 5)}
@@ -65,7 +72,8 @@ Satellites that take ordinary images see plants and bare ground, not the water i
 1. **Where a station already has a record, images add to weather.** The error in an unseen year falls from 0.061 to 0.055 m³/m³ with Prithvi-600M-TL.
 2. **Which model is best depends on the image.** Prithvi leads on HLS, the kind it was pretrained on; TerraMind-L leads on original 10 m Sentinel-2 with all bands.
 3. **New places stay unsolved.** No image model reliably beats soil maps and weather there, because the average wetness of a new place cannot be read from the images.
-4. **The signal is local and weak.** It is strongest within 200 m of the station.
+4. **The visible signal is local and weak.** Single colours follow moisture best within 200 m of the station.
+5. **Yet the models need the wide view.** Averaging their features over 320 m instead of 960 m does not help any model, and makes two of three worse.
 
 ## The lessons in this series
 

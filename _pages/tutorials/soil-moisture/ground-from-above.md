@@ -15,7 +15,7 @@ compute: "No training of the image models; notebook: CPU"
 > Look at the stations from above: dry and wet days, the seasons, land cover, and how far from the station the moisture signal reaches.
 
 | **Question** | What does the ground around the stations look like, and can soil moisture be seen? |
-| **Data** | 9,398 Sentinel-2 images at 10 m around 119 stations, with ESA WorldCover land cover |
+| **Data** | 9,398 Sentinel-2 images at 10 m; the 119 stations with at least 30 images are analysed; ESA WorldCover land cover |
 | **Notebook** | [`notebooks/soil_moisture_ground_images.ipynb`](https://github.com/kachingasilwimba/soil-moisture-hls-prithvi/blob/main/notebooks/soil_moisture_ground_images.ipynb) |
 | **Compute** | No training of the image models; notebook: CPU |
 | **Level** | Beginner |

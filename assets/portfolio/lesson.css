@@ -1,25 +1,10 @@
 /* Reading theme shared by the tutorial library and individual lessons. */
-@font-face {
-  font-family:"Source Serif 4";
-  src:url("source-serif-4.woff2") format("woff2");
-  font-weight:200 900;
-  font-display:swap;
-}
 :root {
   --serif:"Source Serif 4", Georgia, serif;
   --plot-a:#126a82; --plot-b:#b04b12; --plot-c:#6c53a2;
-  color-scheme: light;
-  --paper: #fefefd;
-  --white: #fff;
-  --ink: #102338;
-  --muted: #516579;
-  --text: #24394c;
-  --blue: #155f79;
-  --line: #d9e1e7;
-  --tint: #f2f6f9;
-  --tint-strong: #e7eff6;
+  --text: #233e4c;
   --tag: #91520d;
-  --mark: #d08e3c;
+  --mark: #d6572b;
   --positive: #0e7061;
   --wash: #edf8f5;
   --reader-base: 1.115rem;
@@ -33,7 +18,7 @@
   --plot-a:#6fd5eb; --plot-b:#ffb674; --plot-c:#cbb9ff;
   --paper:#0b1b2b; --white:#0f2237; --ink:#f2f7ff; --text:#d4deec; --muted:#afc1d5;
   --blue:#93caff; --line:#2d445b; --tint:#122941; --tint-strong:#203b54;
-  --tag:#ffbd75; --mark:#ffb367; --positive:#69e2c6; --wash:#0d322f;
+  --accent:#ffb367; --signal:#ff9966; --tag:#ffbd75; --mark:#ffb367; --positive:#69e2c6; --wash:#0d322f;
 }
 /* Shared lesson elements and no-script fallbacks */
 .read-progress { position: fixed; z-index: 10; inset: 0 0 auto; height: 3px; pointer-events: none; }
@@ -98,12 +83,12 @@
 }
 .lesson-heading:only-child {grid-column:1/-1;max-width:820px}
 .lesson-index,.rail-heading,.step-label {
-  font:780 .73rem/1.42 var(--font); color:var(--blue); letter-spacing:.135em; text-transform:uppercase;
+  font:800 .73rem/1.42 var(--font); color:var(--ink); letter-spacing:.135em; text-transform:uppercase;
 }
 .lesson-index {margin:0 0 17px;gap:13px;flex-wrap:wrap}
 .lesson-index span {width:29px;height:2px;background:var(--mark)}
 .lesson-index b {color:var(--muted);font-weight:500}
-.lesson-header h1,.lesson .tutorial-body h2 {font-family:var(--serif);font-weight:570;letter-spacing:-.032em;overflow-wrap:anywhere}
+.lesson-header h1,.lesson .tutorial-body h2 {font-family:var(--serif);font-weight:505;letter-spacing:-.035em;overflow-wrap:anywhere}
 .lesson-header h1 {margin:0 0 1.15rem;font-size:clamp(2.8rem,4.45vw,4rem);line-height:1.045;text-wrap:balance}
 .lesson-header h1[data-long] {font-size:clamp(2.5rem,3.95vw,3.55rem)}
 .standfirst {margin:0;color:var(--text);font-size:calc(var(--reader-base) * 1.045);line-height:1.64;font-weight:480;letter-spacing:-.01em;max-width:55ch}
@@ -396,7 +381,7 @@ body:has(.image-reader[open]) {overflow:hidden}
   .lesson-header {width:100%;padding:0 0 1rem;gap:4%;grid-template-columns:1fr 37%;break-inside:avoid}
   .lesson-header h1,.lesson-header h1[data-long] {font-size:24pt}
   .lesson-grid {display:block;width:100%;padding:1rem 0}
-  .masthead,.footer,.read-progress,.reading-meta a,.panel-caption svg,.section-link {display:none}
+  .read-progress,.reading-meta a,.panel-caption svg,.section-link {display:none}
   .reader-bar,.lesson-rail,.lesson .tutorial-pager,.lesson-finish,.lesson-figure .zoom-link,.block-bar button {display:none}
   .tutorial-body h2,.tutorial-body h3,.lesson-header h1 {break-after:avoid}
   .lesson-figure,.code-sample {break-inside:avoid}

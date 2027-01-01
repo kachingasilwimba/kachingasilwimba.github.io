@@ -8,15 +8,17 @@ Kachinga Silwimba’s research portfolio and GeoAI Projects lessons run on Jekyl
 | --- | --- |
 | `_layouts/portfolio.html` | Shared navigation, metadata and footer |
 | `_includes/home-intro.html`, `_pages/about.html` | Homepage introduction, research highlights, publications, GeoAI lessons and profile |
-| `_includes/home-header.html`, `_includes/home-footer.html` | Navigation and credits for the homepage and research index |
+| `_includes/home-header.html`, `_includes/home-footer.html` | Site-wide navigation, footer links and homepage credits |
 | `_pages/research.html`, `assets/portfolio/research-chart.js` | Full project summaries, model comparisons, interactive chart and links to the research gallery |
+| `_data/model_comparison.yml`, `_pages/model-comparison.html` | Interactive model comparison, measurements, experiment notes and sources |
+| `_data/image_comparisons.yml`, `_includes/image-comparison.html` | Aligned windows into original study figures for lessons and the dashboard |
 | `_data/research.yml` | Publications and research writing, including citation details |
 | `_data/research_gallery.yml`, `_layouts/study.html` | Case studies, figure descriptions, credits and links |
 | `_data/activities.yml` | Talks, training, outreach, datasets and software |
 | `_pages/cv.html`, `assets/Kachinga_Silwimba_Resume.pdf` | Web and downloadable résumés |
 | `_data/tutorials.yml`, `_pages/tutorials/`, `_layouts/tutorial.html` | Tutorial index, lesson content and template |
 | `assets/portfolio/` | Fonts, images, styles, JavaScript and chart data |
-| `terratorch-learning-lab/` | Standalone TerraTorch and Prithvi-EO learning lab |
+| `terratorch-learning-lab/` | TerraTorch and Prithvi-EO learning lab with the shared portfolio layout |
 
 ## Updating content
 
@@ -30,6 +32,12 @@ Kachinga Silwimba’s research portfolio and GeoAI Projects lessons run on Jekyl
 The homepage uses the first three journal articles in the publication list. Edit the featured lesson paths and titles in the front matter of `_pages/about.html`. The original project bookmarks are handled in `assets/portfolio/home.js`.
 
 The interactive globe in `assets/portfolio/globe.js` uses a local [NASA Blue Marble texture](https://github.com/vasturiano/three-globe/blob/master/example/img/earth-blue-marble.jpg) and [cloud opacity layer](https://github.com/turban/webgl-earth/blob/master/images/fair_clouds_4k.png). A static first frame loads before the interactive canvas. Credits for [city lights](https://science.nasa.gov/earth/earth-observatory/the-i-95-corridor-at-night-90129/), [the Adirondacks](https://science.nasa.gov/earth/earth-observatory/autumn-in-the-adirondacks-150482/) and the other imagery appear in the footer. Update `assets/portfolio/home-share.jpg` after major changes to the homepage introduction.
+
+## Model comparisons
+
+- Each task in `_data/model_comparison.yml` contains an ordered list of measures. Keep the task and measure IDs stable for shared links. Each measure names the study lesson, direction, units, decimal precision, score per model, finding and any experimental caveat. Only compare scores from compatible evaluations. The chart, accessible table and CSV download use these same values.
+- To add a lesson image comparison, supply its lesson URLs, source figure filename, native width and square crop positions in `_data/image_comparisons.yml`. Use aligned views of the same location. The first two views open by default. Check the boundaries and captions against the original figure, including any colour key.
+- `assets/portfolio/model-comparison.js` selects a scene for each task. The linked examples use the same data and image controls as the lessons. Without JavaScript, the dashboard shows the scores and lesson links and the lesson panels appear side by side.
 
 ## Tutorial library
 

@@ -2,7 +2,7 @@
 layout: portfolio
 ---
 {% assign project = site.data.research_gallery | where: 'id', page.study | first %}
-<article class="page-shell case-study">
+<article class="page-shell wrap case-study">
   <header class="page-head">
     <p class="kicker"><a href="{{ '/research/' | relative_url }}#research">← Research in figures</a> · {{ project.topic | escape }}</p>
     <h1>{{ page.title | escape }}</h1>

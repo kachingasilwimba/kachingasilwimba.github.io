@@ -1,0 +1,308 @@
+# Coordinates are in pixels of the published WebP. Each pair shows the same
+# geographic extent. Some colour bars narrow a panel, so views can override
+# the default square size and vertical offset. The first two views open first.
+crop:
+  lessons:
+    - /geoai/foundation-models/crop-mapping/
+  name: Crop mapping, chip 228_323
+  src: foundation-models--crop-mapping-07.webp
+  width: 1534
+  'y': 55
+  side: 222
+  views:
+    - { label: USDA labels, x: 287 }
+    - { label: Prithvi-300M, x: 540 }
+    - { label: TerraMind-L, x: 794 }
+    - { label: DOFA-L, x: 1047 }
+    - { label: Prithvi-600M-TL, x: 1301 }
+    - { label: HLS imagery, x: 33 }
+  caption: Follow the field boundaries in the USDA Cropland Data Layer. Which small patches disappear in the model predictions?
+
+flood:
+  lessons:
+    - /geoai/foundation-models/flood-mapping/
+  name: Flood mapping, Bolivia 290290
+  src: foundation-models--flood-mapping-06.webp
+  width: 1289
+  'y': 585
+  side: 220
+  views:
+    - { label: Prithvi-300M, x: 535 }
+    - { label: DOFA-B, x: 1035 }
+    - { label: TerraMind-B, x: 785 }
+    - { label: Prithvi-600M-TL, x: 785, 'y': 860 }
+    - { label: Reference, x: 285 }
+    - { label: True colour, x: 34 }
+  caption: The training data excluded this flood in Bolivia. Orange marks correctly mapped water, red marks misses and blue marks false alarms. Grey areas lack labels.
+
+landslide:
+  lessons:
+    - /geoai/foundation-models/landslide-mapping/
+    - /geoai/foundation-models/olmoearth-landslides/
+  name: Landslide4Sense, tile 435
+  split: 41
+  src: foundation-models--olmoearth-landslides-06.webp
+  width: 1684
+  'y': 545
+  side: 212
+  views:
+    - { label: Prithvi-300M, x: 757 }
+    - { label: TerraMind-L, x: 992 }
+    - { label: DOFA-L, x: 1226 }
+    - { label: OlmoEarth-L, x: 522 }
+    - { label: Prithvi-600M-TL, x: 1460 }
+    - { label: Reference, x: 287 }
+    - { label: Sentinel-2, x: 52 }
+  caption: Look for false alarms in red along the diagonal strip in tile 435. Black marks correctly mapped landslides and blue marks missed areas.
+
+cloud:
+  lessons:
+    - /geoai/foundation-models/cloud-reconstruction/
+  name: Cloud reconstruction, 10 September 2020
+  src: foundation-models--cloud-reconstruction-01.webp
+  width: 1693
+  'y': 288
+  side: 220
+  views:
+    - { label: Original, x: 526 }
+    - { label: Prithvi-300M-TL, x: 760 }
+    - { label: TerraMind-L, x: 994 }
+    - { label: DOFA-L, x: 1228 }
+    - { label: Prithvi-600M-TL, x: 1461 }
+    - { label: Masked input, x: 293 }
+    - { label: Before Laura, x: 60 }
+  caption: Compare the clear image from 10 September 2020 with each reconstruction. The masked input shows which patches the models had to fill.
+
+uncertainty:
+  lessons:
+    - /geoai/foundation-models/crop-uncertainty/
+  name: Crop uncertainty, chip 092_338
+  src: foundation-models--crop-uncertainty-01.webp
+  width: 1695
+  'y': 354
+  side: 274
+  views:
+    - { label: Prediction, x: 687 }
+    - { label: Aleatoric, x: 1023, 'y': 363, side: 256 }
+    - { label: Epistemic, x: 1360, 'y': 363, side: 256 }
+    - { label: USDA labels, x: 350 }
+    - { label: True colour, x: 14 }
+  caption: Bright lines follow field edges. Aleatoric uncertainty reflects ambiguity within predictions. Epistemic uncertainty measures disagreement across training runs.
+
+flood_uncertainty:
+  lessons:
+    - /geoai/foundation-models/flood-uncertainty/
+  name: Flood uncertainty, Bolivia 314919
+  src: foundation-models--flood-uncertainty-01.webp
+  width: 1684
+  'y': 397
+  side: 250
+  views:
+    - { label: Probability, x: 696 }
+    - { label: Aleatoric, x: 1025 }
+    - { label: Epistemic, x: 1355 }
+    - { label: Reference, x: 366, 'y': 388, side: 268 }
+    - { label: True colour, x: 36, 'y': 388, side: 268 }
+  caption: In this Bolivian scene, dark blue indicates a high probability of water. Follow the bright yellow bands of uncertainty along the water’s edge.
+
+landslide_uncertainty:
+  lessons:
+    - /geoai/foundation-models/landslide-uncertainty/
+  name: Landslide uncertainty, tile 727
+  src: foundation-models--landslide-uncertainty-01.webp
+  width: 1684
+  'y': 348
+  side: 246
+  views:
+    - { label: Probability, x: 708 }
+    - { label: Aleatoric, x: 1033 }
+    - { label: Epistemic, x: 1359 }
+    - { label: Detections, x: 382 }
+    - { label: Sentinel-2, x: 56 }
+  caption: Darker areas have higher landslide probabilities. The bright patches on the uncertainty maps show where the model struggles to distinguish a scar from bare ground.
+
+cloud_uncertainty:
+  lessons:
+    - /geoai/foundation-models/cloud-uncertainty/
+  name: Cloud reconstruction uncertainty, Hurricane Laura
+  src: foundation-models--cloud-uncertainty-01.webp
+  width: 2000
+  'y': 314
+  side: 212
+  views:
+    - { label: Reconstruction, x: 878 }
+    - { label: Aleatoric, x: 1438 }
+    - { label: Epistemic, x: 1718 }
+    - { label: Absolute error, x: 1158 }
+    - { label: Original, x: 597 }
+    - { label: Masked input, x: 317 }
+  caption: The uncertainty maps cover only the hidden patches. Switch to absolute error to see where Prithvi’s reconstruction differs most from the original.
+
+everyday:
+  lessons:
+    - /geoai/foundation-models/everyday-cloud-filling/
+  name: New York, June 2018
+  src: foundation-models--everyday-cloud-filling-03.webp
+  width: 1438
+  'y': 475
+  side: 260
+  views:
+    - { label: Masked input, x: 334 }
+    - { label: Prithvi, x: 887 }
+    - { label: Original, x: 1164 }
+    - { label: U-Net, x: 610 }
+    - { label: Earlier image, x: 57 }
+  caption: Grey patches hide part of this June 2018 scene in New York. Check each reconstruction against the original field boundaries.
+
+combined:
+  lessons:
+    - /geoai/foundation-models/combined-cloud-filling/
+  name: New York, May 2024
+  src: foundation-models--combined-cloud-filling-02.webp
+  width: 1438
+  'y': 198
+  side: 260
+  views:
+    - { label: Original, x: 1164 }
+    - { label: Combined fill, x: 887 }
+    - { label: Prithvi, x: 610 }
+    - { label: U-Net, x: 334 }
+    - { label: Masked input, x: 57 }
+  caption: In this May 2024 scene, U-Net refines Prithvi’s estimate. Compare the combined result with each model on its own.
+
+crop_confidence:
+  lessons:
+    - /geoai/model-study/crop-confidence/
+    - /geoai/model-study/crop-field-edges/
+    - /geoai/model-study/crop-step-by-step/
+  name: Prithvi crop classification
+  src: model-study--multicrop-explained-600m-tl-figures-C5-prediction-for-one-chip.webp
+  width: 2000
+  'y': 58
+  side: 456
+  views:
+    - { label: Prediction, x: 539 }
+    - { label: Confidence, x: 1029 }
+    - { label: USDA labels, x: 49 }
+    - { label: Disagreement, x: 1520 }
+  caption: Darker lines mark lower confidence along field boundaries. Switch to the disagreement map to see where predictions differ from USDA labels.
+
+crop_dates:
+  lessons:
+    - /geoai/model-study/crop-dates/
+    - /geoai/model-study/crop-mapping-band-order/
+    - /geoai/model-study/crop-regions/
+  name: US cropland, 2022
+  src: model-study--multicrop-explained-600m-tl-figures-C1-the-data.webp
+  width: 2000
+  'y': 51
+  side: 392
+  views:
+    - { label: 17 April, x: 42 }
+    - { label: 21 July, x: 889 }
+    - { label: 21 June, x: 465 }
+    - { label: USDA labels, x: 1312 }
+  caption: Follow a field through the 2022 growing season. Fields that look alike in spring can be easier to distinguish in summer.
+
+landslide_probability:
+  lessons:
+    - /geoai/model-study/landslide-confidence/
+    - /geoai/model-study/landslide-step-by-step/
+    - /geoai/model-study/landslide-terrain/
+    - /geoai/model-study/landslide-small-vs-baselines/
+  name: Prithvi landslide detection
+  split: 82
+  src: model-study--landslide-explained-600m-tl-figures-L4-probability-to-map.webp
+  width: 2000
+  'y': 58
+  side: 448
+  views:
+    - { label: Probability, x: 531 }
+    - { label: Map at 0.5, x: 1014 }
+    - { label: Hits and errors, x: 1497 }
+    - { label: Sentinel-2, x: 48 }
+  caption: The orange area includes every pixel with a landslide probability of at least 50%. Check the error map for missed pixels in yellow.
+
+landslide_bands:
+  lessons:
+    - /geoai/model-study/landslide-finetuning/
+  name: Landslide4Sense, Sentinel-2 imagery
+  split: 72
+  src: model-study--landslide-explained-600m-tl-figures-L1-the-data.webp
+  width: 2000
+  'y': 78
+  side: 608
+  views:
+    - { label: False colour, x: 717 }
+    - { label: Reference, x: 1370 }
+    - { label: Natural colour, x: 64 }
+  caption: In false colour, vegetation appears green and bare ground appears pink. The orange reference mask marks the mapped landslide.
+
+reconstruction:
+  lessons:
+    - /geoai/storm-embeddings/reconstruction-under-clouds/
+  name: Prithvi reconstruction, 23 August 2021
+  src: storm-embeddings--figures-ida2021-explained-e2-fig1-warmup-clear.webp
+  width: 1222
+  'y': 458
+  side: 364
+  views:
+    - { label: Masked input, x: 17 }
+    - { label: Reconstruction, x: 429 }
+    - { label: Original, x: 840 }
+  caption: Prithvi saw only half the patches in this image. Compare the reconstruction with the original to check which fine lines survived.
+
+ida:
+  lessons:
+    - /geoai/storm-embeddings/getting-started/
+    - /geoai/storm-embeddings/hls-download-and-composites/
+    - /geoai/storm-embeddings/embeddings-and-storm-effect/
+    - /geoai/storm-embeddings/ida-detection/
+    - /geoai/storm-embeddings/within-county-detail/
+    - /geoai/storm-embeddings/publication-figures/
+  name: Hurricane Ida, satellite tile T15RYP
+  src: storm-embeddings--figures-ida2021-prithvi-eo-v2-300-tl-fig3-tile-T15RYP.webp
+  width: 2000
+  'y': 46
+  side: 348
+  views:
+    - { label: Before Ida, x: 18 }
+    - { label: After Ida, x: 385 }
+    - { label: Earlier in 2019, x: 751 }
+    - { label: Later in 2019, x: 1118 }
+    - { label: Patch change, x: 1485 }
+  caption: Compare the 2021 images before and after Hurricane Ida, then check the same seasonal interval in 2019.
+
+relief:
+  name: Terrain relief, mean slope 7.2°
+  src: foundation-models--elevation-and-slope-05.webp
+  width: 1491
+  'y': 542
+  side: 182
+  views:
+    - { label: Ground truth, x: 232 }
+    - { label: Prithvi-600M-TL, x: 429 }
+    - { label: OlmoEarth-L, x: 626 }
+    - { label: TerraMind-L, x: 822 }
+    - { label: DOFA-L, x: 1019 }
+    - { label: Reflectance, x: 1215 }
+    - { label: HLS imagery, x: 36 }
+  caption: Relief is the difference from the scene’s mean elevation. Brown marks higher ground and teal marks lower ground.
+
+slope:
+  lessons:
+    - /geoai/foundation-models/elevation-and-slope/
+  name: Terrain slope, mean slope 7.2°
+  src: foundation-models--elevation-and-slope-06.webp
+  width: 1482
+  'y': 542
+  side: 182
+  views:
+    - { label: Ground truth, x: 232 }
+    - { label: Prithvi-600M-TL, x: 429 }
+    - { label: OlmoEarth-L, x: 626 }
+    - { label: TerraMind-L, x: 822 }
+    - { label: DOFA-L, x: 1019 }
+    - { label: Reflectance, x: 1215 }
+    - { label: HLS imagery, x: 36 }
+  caption: Darker patches mark steeper slopes. Compare model predictions with slopes derived from Copernicus elevation data. Each square spans 480 m.

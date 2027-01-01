@@ -47,7 +47,16 @@ layout: portfolio
         {% if page.explorer %}<a href="#interactive">Interactive chart <svg aria-hidden="true"><use href="#down"/></svg></a>{% endif %}
       </div>
     </div>
-    {% if story.panels %}
+    {% assign comparison_key = nil %}
+    {% for entry in site.data.image_comparisons %}
+      {% if entry[1].lessons contains page.url %}
+        {% assign comparison_key = entry[0] %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+    {% if comparison_key %}
+      {% include image-comparison.html key=comparison_key %}
+    {% elsif story.panels %}
       <div class="study-panels" role="group" aria-label="Images from the study">
       {% for key in story.panels %}
         {% assign panel = site.data.lesson_panels[key] %}

@@ -5,92 +5,104 @@ permalink: /publications/
 description: Kachinga Silwimba’s journal articles, preprints, datasets, software, and writing on machine learning, Earth science, and scientific computing.
 ---
 
-<div class="page-shell">
+<div class="page-shell wrap archive">
   <header class="page-head">
-    <p class="kicker"><span class="signal" aria-hidden="true"></span> Research · Publications</p>
-    <h1>Research and publications</h1>
-    <p>I build and test machine learning for Earth-system and satellite data: emulators of land models, geospatial foundation models, and uncertainty estimates that can be checked against observations.</p>
+    <p class="kicker"><span class="signal" aria-hidden="true"></span> Research archive</p>
+    <h1>Publications</h1>
+    <p>I build and test land model emulators and geospatial foundation models, and check their uncertainty estimates against observations.</p>
     {% assign pubs = site.data.research.publications %}
     {% assign journals = pubs | where: "kind", "Journal article" %}
     {% assign n_first = 0 %}{% for a in journals %}{% assign lead = a.authors | slice: 0, 17 %}{% if lead == "Kachinga Silwimba" %}{% assign n_first = n_first | plus: 1 %}{% endif %}{% endfor %}
     {% assign preprints = pubs | where: "kind", "Preprint" %}
-    <p class="publication-stats">{{ journals.size }} journal articles ({{ n_first }} first-author) · {{ preprints.size }} preprints · {{ site.data.research.writing.size }} SIAM News articles</p>
+    <ul class="publication-stats" aria-label="Selected publication counts">
+      <li><strong>{{ journals.size }}</strong>Journal articles<small>{{ n_first }} first-author</small></li>
+      <li><strong>{{ preprints.size }}</strong>Preprints</li>
+      <li><strong>{{ site.data.research.writing.size }}</strong>SIAM News articles</li>
+    </ul>
     {% include portfolio-subnav.html %}
-    <nav class="page-jump on-this-page" aria-label="On this page">
-      <a href="#current-work">Current work</a>
-      <a href="#journal-articles">Journal articles</a>
-      <a href="#other-research">Preprints and academic work</a>
-      <a href="#research-writing">Research writing</a>
-      <a href="#earlier-work">Earlier work</a>
-      <a href="{{ site.author.scholar | escape }}">Google Scholar <svg aria-hidden="true"><use href="#up"/></svg></a>
-    </nav>
   </header>
 
-  <form id="publication-filters" role="search" hidden>
-    <label>Find a publication
-      <input type="search" name="query" placeholder="Title, author, venue or year">
-    </label>
-    <label>Topic
-      <select name="topic">
-        <option value="">All topics</option>
-        {% assign topics = site.data.research.current | concat: site.data.research.publications | concat: site.data.research.writing | map: "topic" | uniq | sort %}
-        {% for topic in topics %}<option>{{ topic | escape }}</option>{% endfor %}
-      </select>
-    </label>
-    <button type="reset">Reset</button>
-    <output aria-live="polite"></output>
-  </form>
-  <section class="collection-section" id="current-work" aria-labelledby="current-title">
-    <h2 id="current-title">Current work</h2>
-    <p class="section-note">Technical reports from my NASA-funded postdoctoral research, published as step-by-step lessons with code, figures and statistics. Not peer reviewed.</p>
-    <ol class="publication-list">
-      {% for entry in site.data.research.current %}
-        {% include portfolio-research-entry.html item=entry %}
-      {% endfor %}
-    </ol>
-  </section>
+  <div class="publication-browser">
+    <details class="publication-tools" open>
+      <summary>Search and browse publications <svg aria-hidden="true"><use href="#down"/></svg></summary>
+      <form id="publication-filters" role="search" hidden>
+        <label>Find a publication
+          <input type="search" name="query" placeholder="Title, author, venue or year">
+        </label>
+        <label>Topic
+          <select name="topic">
+            <option value="">All topics</option>
+            {% assign topics = site.data.research.current | concat: site.data.research.publications | concat: site.data.research.writing | map: "topic" | uniq | sort %}
+            {% for topic in topics %}<option>{{ topic | escape }}</option>{% endfor %}
+          </select>
+        </label>
+        <button type="reset">Reset</button>
+        <output aria-live="polite"></output>
+      </form>
+      <nav class="page-jump on-this-page" aria-label="On this page">
+        <a href="#current-work">Current work</a>
+        <a href="#journal-articles">Journal articles</a>
+        <a href="#other-research">Preprints and academic work</a>
+        <a href="#research-writing">Research writing</a>
+        <a href="#earlier-work">Earlier work</a>
+        <a href="{{ site.author.scholar | escape }}">Google Scholar <svg aria-hidden="true"><use href="#up"/></svg></a>
+      </nav>
+    </details>
 
-  <section class="collection-section" id="journal-articles" aria-labelledby="journal-title">
-    <h2 id="journal-title">Journal articles</h2>
-    <ol class="publication-list">
-      {% assign journal_articles = site.data.research.publications | where: "kind", "Journal article" %}
-      {% for entry in journal_articles %}{% assign lead = entry.authors | slice: 0, 17 %}
-        {% if lead == "Kachinga Silwimba" and entry.earlier_work != true %}{% include portfolio-research-entry.html item=entry %}{% endif %}
-      {% endfor %}
-      {% for entry in journal_articles %}{% assign lead = entry.authors | slice: 0, 17 %}
-        {% if lead != "Kachinga Silwimba" and entry.earlier_work != true %}{% include portfolio-research-entry.html item=entry %}{% endif %}
-      {% endfor %}
-    </ol>
-  </section>
+    <div class="publication-results">
+      <section class="collection-section" id="current-work" aria-labelledby="current-title">
+        <h2 id="current-title">Current work</h2>
+        <p class="section-note">Technical reports from my NASA-funded postdoctoral research, published as step-by-step lessons with code, figures and statistics. Not peer reviewed.</p>
+        <ol class="publication-list">
+          {% for entry in site.data.research.current %}
+            {% include portfolio-research-entry.html item=entry %}
+          {% endfor %}
+        </ol>
+      </section>
 
-  <section class="collection-section" id="other-research" aria-labelledby="preprints-title">
-    <h2 id="preprints-title">Preprints and academic work</h2>
-    <ol class="publication-list">
-      {% for entry in site.data.research.publications %}
-        {% unless entry.kind == "Journal article" or entry.earlier_work %}
-          {% include portfolio-research-entry.html item=entry %}
-        {% endunless %}
-      {% endfor %}
-    </ol>
-  </section>
+      <section class="collection-section" id="journal-articles" aria-labelledby="journal-title">
+        <h2 id="journal-title">Journal articles</h2>
+        <ol class="publication-list">
+          {% assign journal_articles = site.data.research.publications | where: "kind", "Journal article" %}
+          {% for entry in journal_articles %}{% assign lead = entry.authors | slice: 0, 17 %}
+            {% if lead == "Kachinga Silwimba" and entry.earlier_work != true %}{% include portfolio-research-entry.html item=entry %}{% endif %}
+          {% endfor %}
+          {% for entry in journal_articles %}{% assign lead = entry.authors | slice: 0, 17 %}
+            {% if lead != "Kachinga Silwimba" and entry.earlier_work != true %}{% include portfolio-research-entry.html item=entry %}{% endif %}
+          {% endfor %}
+        </ol>
+      </section>
 
-  <section class="collection-section" id="research-writing" aria-labelledby="writing-title">
-    <h2 id="writing-title">Research writing</h2>
-    <ol class="publication-list">
-      {% for entry in site.data.research.writing %}
-        {% include portfolio-research-entry.html item=entry %}
-      {% endfor %}
-    </ol>
-  </section>
+      <section class="collection-section" id="other-research" aria-labelledby="preprints-title">
+        <h2 id="preprints-title">Preprints and academic work</h2>
+        <ol class="publication-list">
+          {% for entry in site.data.research.publications %}
+            {% unless entry.kind == "Journal article" or entry.earlier_work %}
+              {% include portfolio-research-entry.html item=entry %}
+            {% endunless %}
+          {% endfor %}
+        </ol>
+      </section>
 
-  <section class="collection-section" id="earlier-work" aria-labelledby="earlier-title">
-    <h2 id="earlier-title">Earlier work</h2>
-    <ol class="publication-list">
-      {% for entry in site.data.research.publications %}
-        {% if entry.earlier_work %}{% include portfolio-research-entry.html item=entry %}{% endif %}
-      {% endfor %}
-    </ol>
-  </section>
+      <section class="collection-section" id="research-writing" aria-labelledby="writing-title">
+        <h2 id="writing-title">Research writing</h2>
+        <ol class="publication-list">
+          {% for entry in site.data.research.writing %}
+            {% include portfolio-research-entry.html item=entry %}
+          {% endfor %}
+        </ol>
+      </section>
+
+      <section class="collection-section" id="earlier-work" aria-labelledby="earlier-title">
+        <h2 id="earlier-title">Earlier work</h2>
+        <ol class="publication-list">
+          {% for entry in site.data.research.publications %}
+            {% if entry.earlier_work %}{% include portfolio-research-entry.html item=entry %}{% endif %}
+          {% endfor %}
+        </ol>
+      </section>
+    </div>
+  </div>
 
   <section class="collection-section" id="archive" aria-labelledby="archive-title">
     <h2 id="archive-title">More resources</h2>
@@ -102,4 +114,4 @@ description: Kachinga Silwimba’s journal articles, preprints, datasets, softwa
     </ul>
   </section>
 </div>
-<script defer src="{{ '/assets/portfolio/publications.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/portfolio/publications.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

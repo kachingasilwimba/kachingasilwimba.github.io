@@ -1,0 +1,46 @@
+{%- comment -%}
+  Every layer is a square window into the same published figure. Keep the first
+  two visible side by side until the range input and selectors are ready.
+{%- endcomment -%}
+{%- assign comparison = site.data.image_comparisons[include.key] -%}
+{%- assign comparison_src = comparison.src | prepend: '/assets/portfolio/tutorials/' | relative_url -%}
+<figure class="image-comparison" aria-label="{{ comparison.name | escape }}">
+  <div class="ic-labels">
+    <span>{{ comparison.views[0].label | escape }}</span>
+    <span>{{ comparison.views[1].label | escape }}</span>
+  </div>
+  <div class="ic-tools" hidden>
+    {% for side in (0..1) %}
+      {% if forloop.last %}
+        <button type="button" aria-label="Swap left and right images" title="Swap images">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18l-4-4m4 12H3l4 4"/></svg>
+        </button>
+      {% endif %}
+      <span class="ic-select">
+        <select aria-label="{% if forloop.first %}Left{% else %}Right{% endif %} image">
+          {% for view in comparison.views %}
+            <option value="{{ forloop.index0 }}"{% if forloop.index0 == side %} selected{% endif %}>{{ view.label | escape }}</option>
+          {% endfor %}
+        </select>
+      </span>
+    {% endfor %}
+  </div>
+  <div class="ic-stage">
+    {% for view in comparison.views %}
+      <div class="ic-layer" style="--ic-width:{{ comparison.width }};--ic-x:{{ view.x }};--ic-y:{{ view.y | default: comparison.y }};--ic-size:{{ view.side | default: comparison.side }}"{% if forloop.index > 2 %} hidden{% endif %}>
+        <img src="{{ comparison_src }}" alt="{{ comparison.name | escape }} · {{ view.label | escape }}" draggable="false"{% if include.compact %} loading="lazy"{% endif %}>
+      </div>
+    {% endfor %}
+    <input class="ic-range" type="range" min="0" max="100" value="{{ comparison.split | default: 50 }}" aria-label="Image divider for {{ comparison.name | escape }}" hidden>
+    <span class="ic-divider" aria-hidden="true">
+      <span><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></span>
+    </span>
+  </div>
+  <figcaption>
+    {% unless include.compact %}<span class="ic-caption">{{ comparison.caption | escape }}</span>{% endunless %}
+    <span class="ic-info">
+      <span class="ic-help">Drag or use the arrow keys</span>
+      <a href="{{ comparison_src }}" target="_blank" rel="noopener" aria-label="Full figure for {{ comparison.name | escape }} (opens in a new tab)">Full figure <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+    </span>
+  </figcaption>
+</figure>

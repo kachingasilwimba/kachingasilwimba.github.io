@@ -1,0 +1,172 @@
+/* Paired windows into a single study figure. Without JS both stay in view. */
+.image-comparison {
+  --ic-rule: var(--line, var(--rule));
+  container-type: inline-size;
+  --ic-surface: var(--white, #fff);
+  --ic-accent: var(--mark, #d6572b);
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  color: var(--ink);
+  font: 600 .85rem/1.5 var(--font, var(--sans));
+}
+.lesson-header .image-comparison { max-width: 430px; justify-self: center; }
+.image-comparison [hidden], .ic-ready .ic-labels, .ic-divider, .ic-help { display: none; }
+.ic-labels, .ic-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ic-labels { margin-bottom: 8px; text-align: center; }
+.ic-layer, .ic-stage {
+  overflow: hidden;
+  position: relative;
+  background: var(--ic-rule);
+}
+.ic-layer { aspect-ratio: 1; }
+.ic-stage { border-radius: 6px; isolation: isolate; }
+.ic-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(16,41,57,.16);
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+}
+.ic-layer img {
+  position: absolute;
+  max-width: none;
+  width: calc(100% * var(--ic-width) / var(--ic-size));
+  height: auto;
+  top: calc(-100% * var(--ic-y) / var(--ic-size));
+  left: calc(-100% * var(--ic-x) / var(--ic-size));
+  pointer-events: none;
+  user-select: none;
+}
+.ic-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr);
+  align-items: center;
+  margin-bottom: 10px;
+}
+.ic-tools select, .ic-tools button {
+  min-width: 0;
+  width: 100%;
+  height: 42px;
+  font: inherit;
+  font-weight: 750;
+  color: inherit;
+  cursor: pointer;
+  background: var(--ic-surface);
+  border: 1px solid var(--ic-rule);
+  border-radius: 5px;
+}
+.ic-select { position: relative; }
+.ic-select::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-75%) rotate(45deg);
+  pointer-events: none;
+}
+.ic-tools select {
+  appearance: none;
+  padding: 0 26px 0 11px;
+  text-overflow: ellipsis;
+}
+.ic-tools button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+}
+.ic-tools select:hover { border-color: currentColor; }
+.ic-tools button:hover { color: var(--blue, var(--ink)); background: var(--ic-surface); }
+.image-comparison svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ic-ready .ic-stage { display: block; aspect-ratio: 1; }
+.ic-ready .ic-layer { position: absolute; inset: 0; }
+.ic-left { clip-path: inset(0 calc(100% - var(--ic-split)) 0 0); z-index: 1; }
+.ic-ready .ic-divider {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.ic-divider::before, .ic-divider span {
+  content: "";
+  position: absolute;
+  background: #fff;
+  box-shadow: 0 0 0 1px #10293955, 0 2px 12px #10293970;
+}
+.ic-divider::before { left: var(--ic-split); width: 2px; height: 100%; transform: translateX(-50%); }
+.ic-divider span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  left: clamp(22px, var(--ic-split), 100% - 22px);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  color: #102939;
+}
+/* The native range spans the scene so a click anywhere moves the divider. */
+.image-comparison .ic-range {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  opacity: 0;
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+.ic-range::-webkit-slider-thumb { appearance: none; width: 1px; height: 100%; }
+.ic-range::-moz-range-thumb { width: 1px; height: 100%; border: none; }
+.ic-tools :focus-visible, .ic-range:focus-visible + .ic-divider span {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.ic-range:focus-visible + .ic-divider span { outline-color: #102939; box-shadow: 0 0 0 7px #fff; }
+.ic-range:active + .ic-divider span { color: #fff; background: #102939; }
+.ic-caption { display: block; margin-top: 10px; font-weight: 500; }
+.ic-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: .8rem;
+  color: var(--muted);
+}
+.ic-info a { margin-left: auto; color: var(--ink); font-weight: 750; text-underline-offset: .2em; }
+.image-comparison .ic-info a svg { width: 14px; height: 14px; color: var(--ic-accent); vertical-align: middle; }
+@container (max-width: 340px) {
+  .ic-tools { grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); }
+  .ic-tools select { padding-inline: 6px 17px; font-size: .75rem; letter-spacing: -.025em; }
+  .ic-select::after { right: 8px; width: 5px; height: 5px; }
+}
+.ic-ready .ic-help { display: inline; }
+@media print {
+  .ic-ready .ic-labels, .ic-ready .ic-stage { display: grid; aspect-ratio: auto; }
+  .ic-ready .ic-layer { position: relative; clip-path: none; }
+  .ic-left { order: -1; }
+  .ic-tools, .ic-ready .ic-divider, .ic-info { display: none; }
+}

@@ -137,7 +137,7 @@ Training time for one run with all chips (100 epochs on one A100-80GB, seed 0) a
 ## Step 8 · What the maps look like
 
 The two chips (one test, one Bolivia) on which the models disagree most, mapped by each model trained on all chips
-(seed 0). Blue: water found; orange: false alarm; red: water missed; grey: no label (cloud or no data).
+(seed 0). Orange marks correctly mapped water, beige marks correctly mapped land, blue marks false alarms and red marks missed water. Grey areas have no label because of cloud cover or missing data.
 
 ![What the maps look like](/assets/portfolio/tutorials/foundation-models--flood-mapping-06.webp){: loading="lazy"}
 

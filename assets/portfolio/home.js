@@ -1,27 +1,4 @@
 (() => {
-  const menuButton = document.querySelector(".menu-toggle");
-  const menu = document.querySelector("#menu");
-  menuButton.hidden = false;
-  function setMenu(open) {
-    menuButton.setAttribute("aria-expanded", String(open));
-    menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-    menuButton.querySelector("use").setAttribute("href", open ? "#close-icon" : "#menu-icon");
-    menu.classList.toggle("open", open);
-  }
-  menuButton.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
-  document.addEventListener("click", (e) => {
-    if (!menuButton.contains(e.target)) setMenu(false);
-  });
-  document.addEventListener("focusin", (e) => {
-    if (!menu.contains(e.target) && !menuButton.contains(e.target)) setMenu(false);
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && menu.classList.contains("open")) {
-      setMenu(false);
-      menuButton.focus();
-    }
-  });
-  window.matchMedia("(max-width:900px)").addEventListener("change", () => setMenu(false));
   const divider = document.querySelector(".compare input");
   if (divider) {
     divider.hidden = false;

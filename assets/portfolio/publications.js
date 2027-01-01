@@ -1,6 +1,12 @@
 (() => {
   "use strict";
   const form = document.querySelector("#publication-filters");
+  const tools = form.closest("details");
+  const wide = window.matchMedia("(min-width: 961px)");
+  tools.open = wide.matches;
+  wide.addEventListener("change", () => {
+    if (wide.matches) tools.open = true;
+  });
   const entries = [...document.querySelectorAll(".publication-item[data-topic]")];
   const lists = document.querySelectorAll(".publication-list");
   const normalize = text => text.toLowerCase().replace(/\s+/g, " ").trim();
@@ -32,7 +38,8 @@
     const year = item.querySelector(".publication-year").textContent;
     const link = item.querySelector("h3 a");
     const {venue, kind} = item.dataset;
-    const citation = authors + " (" + year + "). " + link.textContent + ". " + venue + ". " + link.href;
+    const title = link.textContent;
+    const citation = authors + " (" + year + "). " + title + (/[.?!]$/.test(title) ? " " : ". ") + venue + ". " + link.href;
     const button = item.querySelector("[data-copy-citation]");
     const status = item.querySelector('[role="status"]');
     button.hidden = false;
@@ -49,11 +56,11 @@
     });
 
     const names = authors.replace(/, and /g, ", ").split(", ");
-    const shortTitle = link.textContent.split(/\s+/).slice(0, 4).join("");
+    const shortTitle = title.split(/\s+/).slice(0, 4).join("");
     const key = names[0].split(" ").pop() + year + (shortTitle + kind).replace(/[^a-z0-9]/gi, "");
     const journal = kind === "Journal article";
     const fields = {
-      title: "{" + link.textContent + "}",
+      title: "{" + title + "}",
       author: names.join(" and "),
       year,
       [journal ? "journal" : "howpublished"]: venue,

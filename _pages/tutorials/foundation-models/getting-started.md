@@ -20,7 +20,7 @@ compute: ""
 
 ## How to read a model comparison
 
-Suppose you have enough computing time to train one model. Should you choose the same one for mapping floodwater and identifying crops? Start by checking how the models perform on each task and how much their scores vary.
+Suppose you have enough computing time to train one model. Should you choose the same one for mapping floodwater and identifying crops? Start by checking how the models perform on each task and how much their scores vary. [Compare the results by task](/research/model-comparison/) to explore accuracy, uncertainty and GPU use.
 
 Prithvi-300M, TerraMind-L and DOFA-L have roughly 300 million encoder parameters each. In three mapping experiments we fine-tuned them on the same training examples. For the other two tasks we kept the encoders frozen and tested how well their features captured change or helped reconstruct missing pixels.
 

@@ -1,0 +1,134 @@
+---
+title: Foundation model comparison
+layout: portfolio
+permalink: /research/model-comparison/
+comparison: true
+description: Compare Prithvi, TerraMind, DOFA and OlmoEarth on six Earth observation tasks. Explore model scores, uncertainty, training costs and satellite imagery from each study.
+image: /assets/portfolio/tutorials/foundation-models--five-tasks-01.webp
+---
+{% assign tasks = site.data.model_comparison %}
+<div class="wrap benchmark" data-comparison-dashboard>
+  <header class="bench-intro">
+    <a class="bench-back" href="{{ '/research/#foundation-models' | relative_url }}">Research</a>
+    <h1>Foundation model comparison</h1>
+    <p>Explore how Prithvi, TerraMind, DOFA and OlmoEarth perform across six Earth observation tasks.</p>
+  </header>
+  <div id="bench-app" hidden>
+    <div class="bench-tasks" role="group" aria-label="Research task">
+      {% for task in tasks %}
+      <button type="button" data-task="{{ task.id }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          {% case task.id %}
+          {% when 'crops' %}<path d="M12 22v-7C4 15 3 9 3 6c6 0 9 3 9 9v-4c0-6 5-8 9-8 0 5-2 9-9 9"/>
+          {% when 'floods' %}<path d="M2 9q2.5 3 5 0t5 0 5 0 5 0M2 14q2.5 3 5 0t5 0 5 0 5 0M2 19q2.5 3 5 0t5 0 5 0 5 0M6 2v2m6-2v2m6-2v2"/>
+          {% when 'landslides' %}<path d="M2 20 9 4l5 10h3l5 6H2Zm13-16 2 3m1 2 2 3m-4-1 5 2v-5"/>
+          {% when 'clouds' %}<path d="M7 18a5 5 0 0 1 0-10 6.5 6.5 0 0 1 12 3 3.6 3.6 0 0 1-.7 7H7Z"/>
+          {% when 'moisture' %}<path d="M19 14a7 7 0 0 1-14 0q0-4 7-12 7 8 7 12ZM9 14a3 3 0 0 0 3 3"/>
+          {% when 'terrain' %}<path d="m2 19 9-15 5 8 2-3 5 10H2Zm5-8 3 1 2-2 3 1m1 1-2 3"/>
+          {% endcase %}
+        </svg>
+        {{ task.title }}
+      </button>
+      {% endfor %}
+    </div>
+    <label class="bench-mobile">Task
+      <select id="bench-task">{% for task in tasks %}<option value="{{ task.id }}">{{ task.title }}</option>{% endfor %}</select>
+    </label>
+    <div class="bench-columns">
+      <section class="bench-results" aria-label="Model results">
+        <div class="bench-categories" role="group" aria-label="Measure type">
+          <button data-category="performance" type="button">Performance</button>
+          <button data-category="uncertainty" type="button">Uncertainty</button>
+          <button data-category="compute" type="button">Compute</button>
+        </div>
+        <div class="bench-controls">
+          <select id="bench-metric" aria-label="Measure"></select>
+          <div class="bench-view" role="group" aria-label="Chart values">
+            <button type="button" data-mode="score">Scores</button>
+            <button type="button" data-mode="gap" title="Distance from the leading score">Gaps</button>
+          </div>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <p id="bench-meaning"></p>
+          <div class="bench-legend"><span id="bench-direction"></span><span id="bench-unit"></span></div>
+          <table class="bench-chart">
+            <caption class="bench-sr"></caption>
+            <tbody></tbody>
+          </table>
+          <div class="bench-finding">
+            <h2>What the results show</h2>
+            <p id="bench-finding"></p>
+          </div>
+        </div>
+        <a class="bench-lesson" id="bench-lesson" href="{{ tasks.first.metrics.first.lesson | relative_url }}">Read the lesson <svg aria-hidden="true"><use href="#icon-next"/></svg></a>
+      </section>
+      <section class="bench-scenes" aria-label="Study examples">
+        {% assign pairs = 'crop,uncertainty,flood,flood_uncertainty,landslide,landslide_uncertainty,cloud,cloud_uncertainty,slope,relief' | split: ',' %}
+        {% for key in pairs %}
+        {% assign scene = site.data.image_comparisons[key] %}
+        <div data-scene="{{ key }}" hidden>
+          <h2>Compare images</h2>
+          {% include image-comparison.html key=key compact=true %}
+          <p>{{ scene.caption | escape }}{% if key == 'flood' %} The example includes the smaller DOFA-B and TerraMind-B variants. The chart reports the large variants.{% endif %}</p>
+        </div>
+        {% endfor %}
+        <div data-scene="moisture" hidden>
+          <h2>Soil moisture in New York</h2>
+          {% assign map_path = '/assets/portfolio/tutorials/soil-moisture--model-comparison-' %}
+          <figure>
+            <a href="{{ map_path | append: '06.webp' | relative_url }}" target="_blank" rel="noopener">
+              <img src="{{ map_path | append: '06.webp' | relative_url }}" loading="lazy" alt="Station-level errors across New York for Prithvi, TerraMind and OlmoEarth">
+              Error at unseen stations ↗
+            </a>
+            <figcaption>Darker dots mark larger errors. All three models struggled at many of the same stations.</figcaption>
+          </figure>
+          <figure>
+            <a href="{{ map_path | append: '07.webp' | relative_url }}" target="_blank" rel="noopener">
+              <img src="{{ map_path | append: '07.webp' | relative_url }}" loading="lazy" alt="Maps of the differences in error and the best performing model at each of 121 stations">
+              Estimates from satellite images alone ↗
+            </a>
+            <figcaption>Prithvi had the lowest error at 73 stations, OlmoEarth at 28 and TerraMind at 20.</figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+    <section class="bench-methods">
+      <div>
+        <h2 id="bench-dataset"></h2>
+        <p id="bench-description"></p>
+        <p id="bench-note"></p>
+        <p>Each chart includes only the models measured in that experiment. The images show individual examples. Scores summarize the full evaluation for the selected measure.</p>
+        <a href="{{ '/geoai/foundation-models/getting-started/' | relative_url }}">How the models were compared <svg aria-hidden="true"><use href="#icon-next"/></svg></a>
+      </div>
+      <div class="bench-export">
+        <button type="button" id="bench-download">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg> Download task CSV
+        </button>
+        <button type="button" id="bench-copy">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 7a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>
+          <span role="status">Copy comparison link</span>
+        </button>
+        <input type="text" readonly aria-label="Comparison link" hidden>
+      </div>
+    </section>
+  </div>
+  <script type="application/json" id="bench-data">{{ tasks | jsonify }}</script>
+  <noscript>
+    <p>Enable JavaScript for interactive charts and images, or browse the measurements below.</p>
+    {% for task in tasks %}
+    <section class="bench-static">
+      <h2>{{ task.title }} · {{ task.dataset }}</h2>
+      <p>{{ task.description }}</p>
+      {% for metric in task.metrics %}
+      <details>
+        <summary>{{ metric.label }} · {{ metric.direction }} is better</summary>
+        <p>{{ metric.meaning }}</p>
+        <ul>{% for score in metric.scores %}<li>{{ score[0] }} — {{ score[1] }} {{ metric.unit }}</li>{% endfor %}</ul>
+        <p>{{ metric.finding }} {{ metric.note }}</p>
+        <a href="{{ metric.lesson | relative_url }}">Read the lesson</a>
+      </details>
+      {% endfor %}
+    </section>
+    {% endfor %}
+  </noscript>
+</div>

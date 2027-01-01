@@ -5,20 +5,13 @@
   font-display: swap;
   src: url(manrope-latin.woff2) format("woff2");
 }
-@font-face {
-  font-family: Source;
-  font-style: normal;
-  font-weight: 200 900;
-  font-display: swap;
-  src: url(source-serif-4.woff2) format("woff2");
-}
 :root {
   --paper: #faf9f5;
   --ink: #102939;
   --muted: #425463;
   --signal: #d6572b;
   --rule: #d7dcd8;
-  --serif: Source, Georgia, serif;
+  --serif: "Source Serif 4", Georgia, serif;
   --sans: Manrope, Arial, sans-serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --side: clamp(30px, 7.55vw, 148px);
@@ -78,37 +71,10 @@ img {
   max-width: 100%;
   height: auto;
 }
-.symbols {
-  display: none;
-}
 :focus-visible {
   outline: 3px solid #cd5029;
   outline-offset: 4px;
 }
-.wrap {
-  width: min(1250px, 100% - var(--side) * 2);
-  margin-inline: auto;
-}
-.skip {
-  position: fixed;
-  top: -6rem;
-  left: 20px;
-  background: var(--ink);
-  color: white;
-  padding: 12px 24px;
-  z-index: 10;
-}
-.skip:focus {
-  top: 10px;
-}
-.mast {
-  position: relative;
-  border-bottom: 1px solid var(--rule);
-  z-index: 5;
-}
-.bar,
-.wordmark,
-nav,
 .btn,
 .link,
 .actions,
@@ -118,34 +84,10 @@ nav,
   display: flex;
   align-items: center;
 }
-.bar {
-  height: 86px;
-  justify-content: space-between;
-}
-.wordmark {
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.038em;
-  gap: 11px;
-}
-.wordmark img {
-  width: 38px;
-}
-nav {
-  gap: clamp(22px, 3vw, 48px);
-  font-size: 14.5px;
-  font-weight: 650;
-  letter-spacing: -0.012em;
-}
-nav a,
 .link,
 .socials a {
   transition: color 0.2s;
 }
-.menu-toggle {
-  display: none;
-}
-nav a:hover,
 .link:hover,
 .socials a:hover,
 .under:hover {
@@ -171,13 +113,6 @@ nav a:hover,
   background: var(--ink);
   border-color: var(--ink);
   color: #fff;
-}
-.contact-btn {
-  min-height: 43px;
-  gap: 16px;
-  padding-inline: 19px;
-  font-size: 14px;
-  border-color: var(--ink);
 }
 .primary {
   background: var(--ink);
@@ -838,21 +773,10 @@ details a {
 #contact .btn {
   gap: 12px;
 }
-footer {
-  padding: 38px 0 35px;
-  border-top: 1px solid var(--rule);
-}
-.footer-row,
 .links {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 22px;
-}
-.footer-row .link svg {
-  transform: rotate(180deg);
-}
-.links {
   font-size: 14px;
   font-weight: 650;
   gap: 30px;
@@ -915,17 +839,6 @@ details p {
     padding-inline: 14px;
     gap: 11px;
   }
-  .bar {
-    height: 78px;
-  }
-  .wordmark {
-    font-size: 18px;
-    gap: 7px;
-  }
-  nav {
-    font-size: 14px;
-    gap: 22px;
-  }
   .locator span {
     display: none;
   }
@@ -949,60 +862,8 @@ details p {
   }
 }
 @media (max-width: 900px) {
-  .bar {
-    height: 72px;
-  }
-  .menu-toggle {
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-    margin-right: -9px;
-  }
-  .menu-toggle svg {
-    width: 23px;
-    height: 23px;
-  }
-  nav {
-    display: none;
-    position: absolute;
-    inset: 100% 0 auto 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    background: var(--paper);
-    border-block: 1px solid var(--rule);
-    box-shadow: 0 13px 20px #112f4014;
-    padding: 6px var(--side) 24px;
-  }
-  nav.open,
-  .menu-toggle[hidden] + nav {
-    display: flex;
-  }
-  .menu-toggle[hidden] + nav {
-    position: static;
-    border: 0;
-    padding: 0;
-    box-shadow: none;
-    width: 100%;
-  }
-  .bar:has(.menu-toggle[hidden]) {
-    height: auto;
-    flex-wrap: wrap;
-    padding-block: 16px;
-  }
-  nav a:not(.btn) {
-    padding-block: 15px;
-    border-bottom: 1px solid var(--rule);
-  }
-  nav .btn {
-    margin-top: 21px;
-  }
   .lab-grid {
     grid-template-columns: 46% 48%;
-  }
-  .footer-row {
-    flex-wrap: wrap;
   }
   .links {
     order: 3;
@@ -1062,16 +923,6 @@ details p {
 @media (max-width: 760px) {
   :root {
     --side: 6.1vw;
-  }
-  .bar {
-    height: 68px;
-  }
-  .wordmark {
-    font-size: 18px;
-    gap: 8px;
-  }
-  .wordmark img {
-    width: 34px;
   }
   .composition {
     display: flex;
@@ -1277,22 +1128,6 @@ details p {
     font-size: clamp(26px, 8.2vw, 43px);
     margin: 15px 0 19px;
   }
-  footer {
-    padding: 29px 0;
-  }
-  .footer-row .wordmark {
-    font-size: 16px;
-  }
-  .footer-row .wordmark img {
-    width: 30px;
-  }
-  .footer-row .link {
-    font-size: 13px;
-    gap: 6px;
-  }
-  .footer-row {
-    gap: 18px 8px;
-  }
   .links {
     gap: 12px 20px;
     flex-wrap: wrap;
@@ -1392,9 +1227,6 @@ main:focus {
   }
   .lesson {
     row-gap: 6px;
-  }
-  .menu-toggle:not([hidden]) {
-    display: grid;
   }
 }
 @media print {

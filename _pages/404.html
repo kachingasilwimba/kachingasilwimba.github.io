@@ -4,15 +4,18 @@ permalink: /404.html
 sitemap: false
 ---
 
-<div class="page-shell">
-  <header class="page-head">
-    <p class="kicker"><span class="signal" aria-hidden="true"></span> Error 404</p>
-    <h1>Page not found.</h1>
-    <p>The page you’re looking for has moved or no longer exists. Try one of these instead.</p>
-  </header>
-  <div class="actions">
-    <a class="button primary" href="{{ '/' | relative_url }}">Home</a>
-    <a class="button secondary" href="{{ '/publications/' | relative_url }}">Research</a>
-    <a class="button secondary" href="{{ '/cv/' | relative_url }}">Résumé</a>
+<div class="page-shell wrap profile-page">
+  <div>
+    <header class="page-head">
+      <p class="kicker"><span class="signal" aria-hidden="true"></span> Error 404</p>
+      <h1>Page not found.</h1>
+      <p>The page you’re looking for has moved or no longer exists. Try one of these instead.</p>
+    </header>
+    <div class="actions">
+      <a class="button primary" href="{{ '/' | relative_url }}">Home</a>
+      <a class="button secondary" href="{{ '/research/' | relative_url }}">Research</a>
+      <a class="button secondary" href="{{ '/cv/' | relative_url }}">Résumé</a>
+    </div>
   </div>
+  <img src="{{ '/assets/portfolio/globe/americas.webp' | relative_url }}" width="982" height="982" alt="">
 </div>

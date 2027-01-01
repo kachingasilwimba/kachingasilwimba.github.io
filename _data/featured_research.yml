@@ -25,8 +25,8 @@
   height: 560
 
 - title: Comparing foundation models
-  path: /geoai/foundation-models/getting-started/
-  summary: I compared Prithvi, TerraMind and DOFA on five tasks. See how their rankings change between mapping crops, detecting floods and filling gaps in imagery.
+  path: /research/model-comparison/
+  summary: Compare Prithvi, TerraMind, DOFA and OlmoEarth across six tasks. Explore accuracy, uncertainty and GPU use alongside maps from the experiments.
   image: /terratorch-learning-lab/assets/earth.webp
   alt: A Landsat view of the Florida Keys and the surrounding shallow water
   width: 1440

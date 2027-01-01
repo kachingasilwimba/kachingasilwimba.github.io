@@ -1,20 +1,36 @@
 (() => {
   "use strict";
-  const $ = (id) => document.getElementById(id);
-  const menu = $("menu");
-  menu.hidden = false;
-  function navOpen(state) {
-    menu.setAttribute("aria-expanded", String(state));
+  const menuButton = document.querySelector(".menu-toggle");
+  const menu = document.querySelector("#menu");
+  if (!menuButton || !menu) return;
+  menuButton.hidden = false;
+  function setMenu(open) {
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    menuButton.querySelector("use").setAttribute("href", open ? "#close-icon" : "#menu-icon");
+    menu.classList.toggle("open", open);
   }
-  menu.addEventListener("click", () =>
-    navOpen(menu.getAttribute("aria-expanded") !== "true"),
-  );
-
+  menuButton.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+  let float;
+  document.addEventListener("click", (e) => {
+    if (!menuButton.contains(e.target) && !float?.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener("focusin", (e) => {
+    if (menu.classList.contains("open") && !menu.contains(e.target) && !menuButton.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.classList.contains("open")) {
+      setMenu(false);
+      menuButton.focus();
+    }
+  });
+  window.matchMedia("(max-width:900px)").addEventListener("change", () => setMenu(false));
+  if (!document.querySelector(".reader-width, .page-shell, [data-comparison-dashboard]")) return;
   // On phones the header scrolls away with the page. Once it is out of view, show a floating
   // menu button that brings the reader back to the header and opens the menu.
-  const header = document.querySelector(".masthead");
+  const header = document.querySelector(".mast");
   const phone = window.matchMedia("(max-width: 800px)");
-  const float = document.createElement("button");
+  float = document.createElement("button");
   float.type = "button";
   float.id = "menu-float";
   float.hidden = true;
@@ -25,8 +41,8 @@
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
     const open = () => {
-      navOpen(true);
-      menu.focus({ preventScroll: true });
+      setMenu(true);
+      menuButton.focus({ preventScroll: true });
     };
     if (still || window.scrollY < 2) return open();
     let done = false;
@@ -44,16 +60,4 @@
     phone.addEventListener?.("change", update);
   }
 
-  document.addEventListener("click", (e) => {
-    if (!menu.contains(e.target) && !float.contains(e.target)) navOpen(false);
-  });
-  document.addEventListener("focusin", (e) => {
-    if (!e.target.closest(".masthead")) navOpen(false);
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
-      navOpen(false);
-      menu.focus();
-    }
-  });
 })();

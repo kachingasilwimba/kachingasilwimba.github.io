@@ -1,45 +1,19 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <link rel="canonical" href="https://kachingasilwimba.com/terratorch-learning-lab/">
-  <meta property="og:url" content="https://kachingasilwimba.com/terratorch-learning-lab/">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:title" content="TerraTorch Learning Lab · Kachinga Silwimba">
-  <meta property="og:image" content="https://kachingasilwimba.com/terratorch-learning-lab/assets/earth.webp">
-  <meta property="og:description" content="Explore satellite imagery and compare Prithvi-EO features across two dates.">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore real satellite imagery and run the Prithvi-EO foundation model with TerraTorch.">
-  <meta name="theme-color" content="#0f1d3a">
-  <title>TerraTorch Learning Lab · Prithvi-EO</title>
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script defer src="lab.js"></script>
-</head>
-<body>
-  <a href="#main" class="skip-link">Skip to content</a>
-  <nav class="back" aria-label="Portfolio"><div class="shell"><a href="../#lab">← Kachinga Silwimba</a><a href="../tutorials/">All tutorials →</a></div></nav>
-  <header class="site-header" id="top">
-    <div class="shell header-inner">
-      <a href="#top" class="wordmark"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>TerraTorch <span class="wordmark-secondary">Learning Lab</span></span></a>
-      <nav aria-label="Main">
-        <a href="#lessons">Lessons</a>
-        <a href="#explorer">Explorer</a>
-        <a href="#setup" class="nav-run">Run locally</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main">
-    <section class="hero shell" aria-labelledby="hero-title">
+---
+title: TerraTorch Learning Lab
+permalink: /terratorch-learning-lab/
+description: Explore real satellite imagery and compare Prithvi-EO features across two dates. Run the foundation model with TerraTorch.
+image: /terratorch-learning-lab/assets/earth.webp
+---
+<div class="lab" id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="accent-line"></span> TerraTorch × Prithvi-EO</p>
-        <h1 id="hero-title">From satellite<br>pixels to model<br><em>tokens.</em></h1>
+        <p class="eyebrow"><span class="accent-line"></span> TerraTorch Learning Lab</p>
+        <h1 id="hero-title">From satellite pixels to model tokens<span>.</span></h1>
         <p class="hero-intro">Explore six-band satellite imagery, see how it becomes a grid of patches, then run the Prithvi-EO foundation model with TerraTorch.</p>
         <div class="hero-actions">
           <a class="button primary" href="#explorer">Open the explorer</a>
-          <a class="button secondary" href="#setup">Set up the Python lab</a>
+          <a class="button secondary" href="#lessons">Lessons</a>
+          <a class="button secondary" href="#setup">Run locally</a>
         </div>
       </div>
       <figure class="hero-figure">
@@ -51,14 +25,14 @@
         <figcaption><span>Florida Keys, 22 Feb 2024</span><a href="https://science.nasa.gov/earth/earth-observatory/landsat-plumbs-the-shallow-depths/">NASA Earth Observatory / Wanmei Liang · USGS Landsat</a></figcaption>
       </figure>
     </section>
-    <div class="shell fact-strip" aria-label="Model specifications">
+    <div class="wrap fact-strip" aria-label="Model specifications">
       <div><strong>6</strong><span>Spectral bands</span></div>
       <div><strong>16 × 16</strong><span>Pixels per patch</span></div>
       <div><strong>192</strong><span>Features per token</span></div>
       <div><strong>5M</strong><span>Tiny-TL encoder parameters</span></div>
     </div>
 
-    <section class="section shell" id="lessons" aria-labelledby="lesson-title">
+    <section class="section wrap" id="lessons" aria-labelledby="lesson-title">
       <div class="section-heading">
         <p class="eyebrow"><span class="accent-line"></span> The learning path</p>
         <h2 id="lesson-title">Read the image.<br>Then read the model.</h2>
@@ -80,7 +54,7 @@
     </section>
 
     <section class="explorer-section" id="explorer" aria-labelledby="explorer-title">
-      <div class="shell section">
+      <div class="wrap section">
         <div class="section-heading explorer-heading">
           <p class="eyebrow"><span class="accent-line"></span> Interactive lab</p>
           <h2 id="explorer-title">The patch explorer</h2>
@@ -129,7 +103,7 @@
       </div>
     </section>
 
-    <section class="section shell setup-section" id="setup" aria-labelledby="setup-title">
+    <section class="section wrap setup-section" id="setup" aria-labelledby="setup-title">
       <div class="section-heading">
         <p class="eyebrow"><span class="accent-line"></span> Python lab</p>
         <h2 id="setup-title">Run Prithvi-EO<br>on your machine.</h2>
@@ -166,17 +140,10 @@ python -m terratorch_lab encode --input lab-output/hls-sample.npz --output-dir l
         <p id="copy-status" class="sr-only" role="status"></p>
       </div>
     </section>
-  </main>
-  <footer>
-    <div class="shell footer-inner">
-      <a href="#top" class="wordmark"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>TerraTorch <span class="wordmark-secondary">Learning Lab</span></span></a>
-      <nav aria-label="Resources">
+    <nav class="wrap lab-resources" aria-label="Lab resources">
         <a href="https://terratorch-learning-lab.duskynoodle32.chatgpt.site/#explorer">Architecture explorer</a>
         <a href="https://github.com/torchgeo/terratorch">TerraTorch</a>
         <a href="https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-tiny-TL">Model card</a>
         <a href="https://hls.gsfc.nasa.gov/">NASA HLS</a>
       </nav>
-    </div>
-  </footer>
-</body>
-</html>
+</div>

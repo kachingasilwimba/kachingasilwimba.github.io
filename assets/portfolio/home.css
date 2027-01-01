@@ -241,7 +241,7 @@ nav a:hover,
   border-radius: 50%;
   background: var(--signal);
 }
-@media (max-width: 1199px) {
+@media (max-width: 899px) {
   .roles {
     flex-direction: column;
     border-left: 2px solid var(--signal);

@@ -4,7 +4,7 @@ current:
     venue: GeoAI Projects
     authors: Kachinga Silwimba
     url: /geoai/foundation-models/getting-started/
-    summary: Trained Prithvi-EO-2.0 and the size-matched TerraMind-L and DOFA-L with one fixed recipe on flood, landslide and crop mapping, hurricane forest damage and cloud filling, with checks against independent data. Extended with OlmoEarth-L, Prithvi-600M-TL, a recipe tuned for each model, terrain, and tests of dates and location. Twenty-one lessons with code, figures and statistics.
+    summary: Trained Prithvi-EO-2.0 and the size-matched TerraMind-L and DOFA-L with one fixed recipe on flood, landslide and crop mapping, hurricane forest damage and cloud filling, with checks against independent data. Extended with OlmoEarth-L, Prithvi-600M-TL, a recipe tuned for each model, terrain, tests of dates and location, and everyday cloud filling against an ordinary network. Twenty-three lessons with code, figures and statistics.
     topic: Geospatial AI
     kind: Technical report
   - title: How far can a foundation model's uncertainty be trusted?
@@ -20,7 +20,7 @@ current:
     venue: GeoAI Projects
     authors: Kachinga Silwimba
     url: /geoai/soil-moisture/getting-started/
-    summary: Estimated 5 cm soil moisture at 121 New York State Mesonet stations from frozen Prithvi-EO-2.0, TerraMind-L and OlmoEarth-L features, on years and stations left out of training, against weather and soil maps.
+    summary: Estimated 5 cm soil moisture at 121 New York State Mesonet stations from frozen Prithvi-EO-2.0, TerraMind-L and OlmoEarth-L features, on years and stations left out of training, against weather and soil maps. Then fine-tuned Prithvi and TerraMind-L and tested several dates at once.
     topic: Geospatial AI
     kind: Technical report
   - title: Prithvi-EO-2.0 storm embeddings for hurricane damage and power outages

@@ -362,7 +362,7 @@ tracks:
         gpu: true
   - id: foundation-models
     title: "Prithvi-EO-2.0 vs other Earth-observation foundation models"
-    blurb: "Training Prithvi-EO-2.0 against TerraMind, DOFA, Satlas and SSL4EO with one fixed recipe on flood, landslide and crop mapping, then comparing frozen Prithvi, TerraMind-L and DOFA-L embeddings for hurricane damage and cloud filling, with geospatial checks against independent data, how far each model's uncertainty can be trusted, and extensions: OlmoEarth, a recipe tuned for each model, terrain, and what dates add."
+    blurb: "Training Prithvi-EO-2.0 against TerraMind, DOFA, Satlas and SSL4EO with one fixed recipe on flood, landslide and crop mapping, then comparing frozen Prithvi, TerraMind-L and DOFA-L embeddings for hurricane damage and cloud filling, with geospatial checks against independent data, how far each model's uncertainty can be trusted, and extensions: OlmoEarth, a recipe tuned for each model, terrain, what dates add, and filling everyday clouds."
     repo: https://github.com/kachingasilwimba/prithvi-vs-eo-foundation-models
     repo_tutorials: https://github.com/kachingasilwimba/prithvi-vs-eo-foundation-models/tree/main/notebooks
     items:
@@ -618,9 +618,33 @@ tracks:
         takeaway: "No consistent gain for damage, and for finding a place again separate dates are better (69 % and 62 % against 58 % and 53 %). Several dates do help, however they are read: one date alone finds about 30 %."
         minutes: 14
         gpu: true
+      - number: 21
+        title: "Filling everyday clouds: do Prithvi, TerraMind and OlmoEarth help?"
+        url: /geoai/foundation-models/everyday-cloud-filling/
+        summary: "Hide clear images with real cloud shapes, then compare a plain network, the same network with frozen Prithvi, TerraMind or OlmoEarth features, and Prithvi's own decoder."
+        question: "Do foundation models fill everyday clouds better than a plain network that sees the same images?"
+        level: "Advanced"
+        compute: "Training: GPU; notebook: CPU"
+        part: "Part 5 · Filling everyday clouds"
+        thumb: "/assets/portfolio/tutorials/foundation-models--everyday-cloud-filling-01--thumb.webp"
+        takeaway: "Prithvi's own decoder fills partly cloudy images best (error 131-138 against 157-160), but fails when everything is hidden. Frozen features add almost nothing to a network that sees the pixels."
+        minutes: 10
+        gpu: true
+      - number: 22
+        title: "Combining Prithvi's fill with a trained network"
+        url: /geoai/foundation-models/combined-cloud-filling/
+        summary: "Give the plain network Prithvi's filled image as a first guess and let it learn when to trust it."
+        question: "Can one method be best under both partial and full cloud cover?"
+        level: "Advanced"
+        compute: "Training: GPU; notebook: CPU"
+        part: "Part 5 · Filling everyday clouds"
+        thumb: "/assets/portfolio/tutorials/foundation-models--combined-cloud-filling-01--thumb.webp"
+        takeaway: "Yes, for reflectance: the combination has the lowest error for every cloud size (126, 133 and 168). Prithvi's decoder alone stays better for greenness under partial cloud, and soil moisture estimates do not improve."
+        minutes: 7
+        gpu: true
   - id: soil-moisture
     title: "Soil moisture from satellite images with Earth-observation foundation models"
-    blurb: "Estimating soil moisture at 5 cm depth at New York State Mesonet stations from frozen Prithvi-EO-2.0, TerraMind and OlmoEarth embeddings, tested on years and stations the models never saw, against weather and soil maps."
+    blurb: "Estimating soil moisture at 5 cm depth at New York State Mesonet stations with Prithvi-EO-2.0, TerraMind and OlmoEarth, frozen and fine-tuned, tested on years and stations the models never saw, against weather and soil maps."
     repo: https://github.com/kachingasilwimba/soil-moisture-hls-prithvi
     repo_tutorials: https://github.com/kachingasilwimba/soil-moisture-hls-prithvi/tree/main/notebooks
     items:
@@ -694,5 +718,17 @@ tracks:
         part: "Part 2 · Comparing models and images"
         thumb: "/assets/portfolio/tutorials/soil-moisture--where-to-look-01--thumb.webp"
         takeaway: "No. Looking at 320 m instead of 960 m makes Prithvi and TerraMind-L worse. Comparing an image with the usual look of the station gives a small, reliable gain. TerraMind-L owes its Sentinel-2 result mostly to the extra bands."
+        minutes: 9
+        gpu: true
+      - number: 6
+        title: "Does Prithvi get better with several dates, or with fine-tuning?"
+        url: /geoai/soil-moisture/fine-tuning/
+        summary: "Give Prithvi-600M-TL one or three dates, frozen and lightly fine-tuned, and compare it with fine-tuned TerraMind-L and a small network trained from scratch."
+        question: "Does Prithvi read soil moisture better with several dates, or after light training on the task?"
+        level: "Advanced"
+        compute: "Training: GPU; notebook: CPU"
+        part: "Part 3 · Training the models"
+        thumb: "/assets/portfolio/tutorials/soil-moisture--fine-tuning-01--thumb.webp"
+        takeaway: "Fine-tuning lowers Prithvi's error in an unseen year from 0.061 to 0.057 m³/m³. Extra dates bring no reliable gain. Pretraining pays: a small network trained from scratch reaches only 0.070."
         minutes: 9
         gpu: true

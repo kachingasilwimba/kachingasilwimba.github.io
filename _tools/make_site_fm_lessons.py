@@ -26,10 +26,11 @@ TITLE = "Prithvi-EO-2.0 vs other Earth-observation foundation models"
 BLURB = ("Training Prithvi-EO-2.0 against TerraMind, DOFA, Satlas and SSL4EO with one fixed recipe on flood, landslide "
          "and crop mapping, then comparing frozen Prithvi, TerraMind-L and DOFA-L embeddings for hurricane damage and "
          "cloud filling, with geospatial checks against independent data, how far each model's uncertainty can "
-         "be trusted, and extensions: OlmoEarth, a recipe tuned for each model, terrain, and what dates add.")
+         "be trusted, and extensions: OlmoEarth, a recipe tuned for each model, terrain, what dates add, and filling everyday clouds.")
 P1, P2 = "Part 1 · Fine-tuned mapping", "Part 2 · Hurricanes with frozen encoders"
 P3 = "Part 3 · How sure are the models?"
 P4 = "Part 4 · Extensions: OlmoEarth, tuning, terrain and dates"
+P5 = "Part 5 · Filling everyday clouds"
 TRAIN = "Training: 1 A100 GPU, minutes per run; notebook: CPU"
 FROZEN = "Embeddings: 1 GPU; notebook: CPU"
 UQ_SEEDS = "No new training; seed predictions: 1 GPU; notebook: CPU"
@@ -172,6 +173,19 @@ LESSONS = [
      "Compare reading several dates in one input with reading each date alone and combining the embeddings afterwards.",
      "No consistent gain for damage, and for finding a place again separate dates are better (69 % and 62 % against 58 % "
      "and 53 %). Several dates do help, however they are read: one date alone finds about 30 %."),
+    ("everyday_cloud_filling_new_york", "everyday-cloud-filling", P5, "Advanced", "Training: GPU; notebook: CPU",
+     "HLS images around 121 New York weather stations, hidden with real cloud shapes; 80 stations to train, 30 others to test",
+     "Do foundation models fill everyday clouds better than a plain network that sees the same images?",
+     "Hide clear images with real cloud shapes, then compare a plain network, the same network with frozen Prithvi, TerraMind or "
+     "OlmoEarth features, and Prithvi's own decoder.",
+     "Prithvi's own decoder fills partly cloudy images best (error 131-138 against 157-160), but fails when everything is hidden. "
+     "Frozen features add almost nothing to a network that sees the pixels."),
+    ("combined_cloud_filling_new_york", "combined-cloud-filling", P5, "Advanced", "Training: GPU; notebook: CPU",
+     "The same images, clouds and test stations as in the lesson before",
+     "Can one method be best under both partial and full cloud cover?",
+     "Give the plain network Prithvi's filled image as a first guess and let it learn when to trust it.",
+     "Yes, for reflectance: the combination has the lowest error for every cloud size (126, 133 and 168). Prithvi's decoder alone "
+     "stays better for greenness under partial cloud, and soil moisture estimates do not improve."),
 ]
 START, SKIP_IMAGES = None, {}      # settings files only: text of lesson 0; {notebook: image numbers left out of the public page}
 SKIP_NOTE = ""

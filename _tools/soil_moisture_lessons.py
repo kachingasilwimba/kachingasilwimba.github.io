@@ -2,8 +2,8 @@
 TRACK = "soil-moisture"
 REPO_URL, BRANCH = "https://github.com/kachingasilwimba/soil-moisture-hls-prithvi", "main"
 TITLE = "Soil moisture from satellite images with Earth-observation foundation models"
-BLURB = ("Estimating soil moisture at 5 cm depth at New York State Mesonet stations from frozen Prithvi-EO-2.0, TerraMind "
-         "and OlmoEarth embeddings, tested on years and stations the models never saw, against weather and soil maps.")
+BLURB = ("Estimating soil moisture at 5 cm depth at New York State Mesonet stations with Prithvi-EO-2.0, TerraMind "
+         "and OlmoEarth, frozen and fine-tuned, tested on years and stations the models never saw, against weather and soil maps.")
 _CPU = "No training of the image models; notebook: CPU"
 _EMB = "Embeddings: 1 GPU; notebook: CPU"
 _P1, _P2 = "Part 1 · Pilot and baseline", "Part 2 · Comparing models and images"
@@ -42,6 +42,13 @@ LESSONS = [
      "of the place.",
      "No. Looking at 320 m instead of 960 m makes Prithvi and TerraMind-L worse. Comparing an image with the usual look of "
      "the station gives a small, reliable gain. TerraMind-L owes its Sentinel-2 result mostly to the extra bands."),
+    ("soil_moisture_fine_tuning", "fine-tuning", "Part 3 · Training the models", "Advanced", "Training: GPU; notebook: CPU",
+     "10,253 HLS images at 117 stations, each with two earlier clear images at most 60 days back",
+     "Does Prithvi read soil moisture better with several dates, or after light training on the task?",
+     "Give Prithvi-600M-TL one or three dates, frozen and lightly fine-tuned, and compare it with fine-tuned TerraMind-L and a "
+     "small network trained from scratch.",
+     "Fine-tuning lowers Prithvi's error in an unseen year from 0.061 to 0.057 m³/m³. Extra dates bring no reliable gain. "
+     "Pretraining pays: a small network trained from scratch reaches only 0.070."),
 ]
 # These figures plot single dated readings of named Mesonet stations. The data must be requested from the Mesonet, so they stay out of the public pages.
 SKIP_IMAGES = {"soil_moisture_pilot": (2, 4, 5)}
@@ -63,7 +70,7 @@ Satellites that take ordinary images see plants and bare ground, not the water i
 ## How the tests are kept honest
 
 - **Whole years or whole stations are left out**, never random days, because neighbouring days look alike.
-- **The image models are frozen.** They were pretrained on other data and never see a soil moisture reading. A simple regression sits on top.
+- **The image models are frozen in every lesson but the last.** They were pretrained on other data and never see a soil moisture reading; a simple regression sits on top. The last lesson trains them lightly.
 - **Every result is compared with a version without images:** weather with the known level, or weather with soil maps.
 - **Differences are paired by station**, with 95 % intervals. A difference is called reliable if its interval excludes zero.
 
@@ -74,6 +81,7 @@ Satellites that take ordinary images see plants and bare ground, not the water i
 3. **New places stay unsolved.** No image model reliably beats soil maps and weather there, because the average wetness of a new place cannot be read from the images.
 4. **The visible signal is local and weak.** Single colours follow moisture best within 200 m of the station.
 5. **Yet the models need the wide view.** Averaging their features over 320 m instead of 960 m does not help any model, and makes two of three worse.
+6. **Light training helps, extra dates do not.** Fine-tuning lowers the error of Prithvi on HLS in an unseen year from 0.061 to 0.057 m³/m³, from images alone. Two earlier images add nothing reliable.
 
 ## The lessons in this series
 

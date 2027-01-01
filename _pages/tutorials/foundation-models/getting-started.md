@@ -69,6 +69,8 @@ few minutes, without a GPU or satellite data.
 18. [What do Earth-observation encoders know about elevation and slope?](/geoai/foundation-models/elevation-and-slope/): Probe four frozen encoders for elevation, relief and slope, without giving any of them height or location.
 19. [What moves a Prithvi-EO-2.0-600M-TL embedding: the image, the date, the location, or the satellite?](/geoai/foundation-models/date-location-stability/): Switch the date and location inputs of Prithvi-600M-TL on and off, then measure how far its embedding of a place moves between clear days and between satellites.
 20. [Does Prithvi-EO-2.0-600M-TL see more when it reads several dates at once?](/geoai/foundation-models/several-dates/): Compare reading several dates in one input with reading each date alone and combining the embeddings afterwards.
+21. [Filling everyday clouds: do Prithvi, TerraMind and OlmoEarth help?](/geoai/foundation-models/everyday-cloud-filling/): Hide clear images with real cloud shapes, then compare a plain network, the same network with frozen Prithvi, TerraMind or OlmoEarth features, and Prithvi's own decoder.
+22. [Combining Prithvi's fill with a trained network](/geoai/foundation-models/combined-cloud-filling/): Give the plain network Prithvi's filled image as a first guess and let it learn when to trust it.
 
 ## Where things live
 
@@ -90,6 +92,7 @@ scripts/elevation_prep.py, elevation_embed.py, elevation_probe.py, elevation_com
 scripts/write_interpretations.py     Methods and interpretation cells of the landslide, crop and tuning notebooks (asserted)
 scripts/storm_embed.py, storm_compare.py, build_storm_notebook.py       storm embeddings
 scripts/cloud_prep.py, cloud_train.py, build_cloud_notebook.py           cloud reconstruction
+scripts/cloud_ny/          everyday cloud filling in New York State: plain network, frozen features, Prithvi's own decoder, and the combination (combo.py)
 scripts/*_geo_layers.py, geo_stats.py, build_*_geo_notebook.py          geospatial follow-up
 scripts/flood_ens_predict.py, flood_uq.py, build_flood_uq_notebook.py     flood-map uncertainty (seed ensembles)
 scripts/crop_uq.py, build_crop_uq_notebook.py                            crop-map uncertainty (seed ensembles)

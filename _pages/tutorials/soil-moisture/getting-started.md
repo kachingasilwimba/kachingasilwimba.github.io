@@ -25,7 +25,7 @@ Satellites that take ordinary images see plants and bare ground, not the water i
 ## How the tests are kept honest
 
 - **Whole years or whole stations are left out**, never random days, because neighbouring days look alike.
-- **The image models are frozen.** They were pretrained on other data and never see a soil moisture reading. A simple regression sits on top.
+- **The image models are frozen in every lesson but the last.** They were pretrained on other data and never see a soil moisture reading; a simple regression sits on top. The last lesson trains them lightly.
 - **Every result is compared with a version without images:** weather with the known level, or weather with soil maps.
 - **Differences are paired by station**, with 95 % intervals. A difference is called reliable if its interval excludes zero.
 
@@ -36,6 +36,7 @@ Satellites that take ordinary images see plants and bare ground, not the water i
 3. **New places stay unsolved.** No image model reliably beats soil maps and weather there, because the average wetness of a new place cannot be read from the images.
 4. **The visible signal is local and weak.** Single colours follow moisture best within 200 m of the station.
 5. **Yet the models need the wide view.** Averaging their features over 320 m instead of 960 m does not help any model, and makes two of three worse.
+6. **Light training helps, extra dates do not.** Fine-tuning lowers the error of Prithvi on HLS in an unseen year from 0.061 to 0.057 m³/m³, from images alone. Two earlier images add nothing reliable.
 
 ## The lessons in this series
 
@@ -44,6 +45,7 @@ Satellites that take ordinary images see plants and bare ground, not the water i
 3. [Which image model reads soil moisture best? Prithvi-600M-TL, TerraMind-L and OlmoEarth-L](/geoai/soil-moisture/model-comparison/): Compare frozen Prithvi-600M-TL, TerraMind-L and OlmoEarth-L on the same images, then repeat the test with original Sentinel-2 images.
 4. [What does the ground around the stations look like?](/geoai/soil-moisture/ground-from-above/): Look at the stations from above: dry and wet days, the seasons, land cover, and how far from the station the moisture signal reaches.
 5. [Where should the model look?](/geoai/soil-moisture/where-to-look/): Change what the models look at: windows from 160 m to 2.2 km, open ground only, and the departure from the usual look of the place.
+6. [Does Prithvi get better with several dates, or with fine-tuning?](/geoai/soil-moisture/fine-tuning/): Give Prithvi-600M-TL one or three dates, frozen and lightly fine-tuned, and compare it with fine-tuned TerraMind-L and a small network trained from scratch.
 
 ## Data and credits
 

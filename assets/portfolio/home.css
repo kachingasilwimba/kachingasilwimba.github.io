@@ -219,6 +219,39 @@ nav a:hover,
 .bio > * {
   pointer-events: auto;
 }
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6em;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(13px, 1vw, 15px);
+  line-height: 1.45;
+  font-weight: 750;
+}
+.roles li + li {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.roles li + li::before {
+  content: "";
+  width: 0.35em;
+  height: 0.35em;
+  border-radius: 50%;
+  background: var(--signal);
+}
+@media (max-width: 1199px) {
+  .roles {
+    flex-direction: column;
+    border-left: 2px solid var(--signal);
+    padding-left: 12px;
+    font-size: 14px;
+  }
+  .roles li + li::before {
+    display: none;
+  }
+}
 .eyebrow {
   display: flex;
   align-items: center;

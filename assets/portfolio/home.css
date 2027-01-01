@@ -548,7 +548,8 @@ h2 {
 }
 .project p,
 .pub-list p,
-.about-text > p {
+.about-text > p:not(.eyebrow),
+#contact p {
   font-size: clamp(15px, 1.12vw, 17px);
   letter-spacing: -0.01em;
   line-height: 1.72;
@@ -812,33 +813,14 @@ h2 {
 .about-text {
   max-width: 680px;
 }
-.profile-heading {
-  padding-bottom: 20px;
-  margin-bottom: 20px;
-  border-bottom: 1px solid var(--rule);
-}
-.profile-heading h2 {
-  margin: 17px 0 12px;
+.about-text h2 {
+  margin: 24px 0;
   font-size: clamp(36px, 3.7vw, 56px);
 }
-.appointment {
-  color: var(--muted);
-  font-size: clamp(15px, 1.12vw, 17px);
-  line-height: 1.55;
-}
-.appointment span {
-  display: inline-block;
-}
-.appointment strong {
-  display: block;
-  color: var(--ink);
-  font-size: 1.1em;
-  margin-bottom: 2px;
-}
-.about-text > p {
+.about-text > p:not(.eyebrow),
+#contact p {
   font-size: clamp(16px, 1.19vw, 18px);
   margin-top: 16px;
-  text-wrap: pretty;
 }
 .under,
 details a {
@@ -848,7 +830,9 @@ details a {
   color: var(--ink);
 }
 #contact {
-  scroll-margin-top: 80px;
+  scroll-margin-top: 40px;
+}
+#contact .actions {
   margin-top: 27px;
 }
 #contact .btn {
@@ -1289,9 +1273,9 @@ details p {
     object-position: 50% 26%;
     border-radius: 50%;
   }
-  .profile-heading h2 {
+  .about-text h2 {
     font-size: clamp(26px, 8.2vw, 43px);
-    margin: 12px 0;
+    margin: 15px 0 19px;
   }
   footer {
     padding: 29px 0;
@@ -1393,10 +1377,13 @@ main:focus {
 #studies {
   scroll-margin-top: 56px;
 }
+#contact {
+  scroll-margin-top: 80px;
+}
 #research .project h3 {
   text-wrap: balance;
 }
-#contact .primary:hover svg {
+#contact .actions .primary:hover svg {
   transform: none;
 }
 @media (max-width: 760px) {

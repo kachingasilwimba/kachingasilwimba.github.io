@@ -54,6 +54,8 @@
 .map-key i {width:.8em; height:.8em; border-radius:2px; background:var(--swatch); box-shadow:0 0 0 1px #76849244}
 
 /* Project navigation, search and additional filters */
+#lessons {scroll-margin-top:1.5rem}
+html:has(#lessons:target) {scroll-behavior:auto}
 .catalogue-tools {
   position:sticky; z-index:3; top:0; background:var(--paper);
   border-block:1px solid var(--line); font:720 .92rem/1.45 var(--font);
@@ -164,11 +166,19 @@
   .map-comparison {aspect-ratio:1.2}
   .map-label {font-size:.71rem;bottom:9px;left:9px;padding:5px 7px}
   .map-layer + .map-layer .map-label {right:9px}
-  .project-options .total {display:none}
   .row-figure {display:none}
   .lesson-row {grid-template-columns:26px minmax(0,1fr)}
   .library-actions {margin-top:1.2rem}
   .catalogue-header h1 {font-size:clamp(2.6rem,5.5vw,3rem)}
+}
+@media(max-width:1000px) {
+  .tool-row {align-items:stretch;flex-direction:column-reverse;gap:0}
+  .find-tools {margin-top:12px;gap:6px}
+  .library-search {width:auto; flex:1; padding:0 9px}
+  .library-search input {font-size:1rem}
+  .library-search kbd {display:none}
+  .project-options {justify-content:flex-start;gap:0 16px;flex-wrap:wrap}
+  .project-options button {padding:12px 0}
 }
 @media(max-width:780px) {
   .tutorials-index.reader-width {width:90%}
@@ -176,13 +186,6 @@
   .map-comparison {aspect-ratio:1.65}
   .crop-example {width:100%;max-width:510px;justify-self:center}
   .library-actions {gap:9px 17px}
-  .tool-row {align-items:stretch;flex-direction:column-reverse;gap:0}
-  .find-tools {margin-top:12px;gap:6px}
-  .library-search {width:auto; flex:1; padding:0 9px}
-  .library-search input {font-size:1rem}
-  .library-search kbd {display:none}
-  .project-options {justify-content:flex-start;gap:16px;max-width:100%;overflow-x:auto;scrollbar-width:none}
-  .project-options button {padding:15px 0}
   .lesson-filters {gap:8px}
   .lesson-filters div {gap:5px}
   .lesson-filters button {font-size:.77rem;height:36px;padding-inline:10px}
@@ -204,8 +207,8 @@
   .project-options .wide-only {display:none}
   .map-key {gap:5px 9px; font-size:.71rem}
   .map-key span {gap:4px}
-  .project-options .total {display:inline;margin-left:1px;font-size:.7rem}
-  .project-options {font-size:.8rem}
+  .project-options {column-gap:14px;font-size:.8rem}
+  .project-options button {padding-block:10px}
   .map-divider span {width:34px;height:34px}
   .catalogue-tools .filter-toggle {gap:5px;padding-inline:9px;font-size:.82rem}
   .catalogue-tools .view-controls button {min-width:30px;padding:3px}
@@ -213,7 +216,6 @@
   .lesson-group h3 {font-size:.7rem}
 }
 @media(max-width:375px) {
-  .project-options .total {display:none}
   .library-actions {font-size:.78rem; gap:12px}
   .library-actions .start-lesson {padding-inline:9px}
   .library-actions a svg:not(.viz-svg) {width:14px}
@@ -247,4 +249,4 @@
   .tool-banner .chart-lesson {grid-column:1/-1}
 }
 @media print {.tool-banner {display:none}}
-@media (min-width:761px) and (max-width:1180px) { .project-options .total {display:none} }
+@media (max-width:1250px) { .project-options .total {display:none} }

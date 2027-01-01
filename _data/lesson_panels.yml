@@ -138,3 +138,45 @@ restored:
   x: 429
   'y': 460
   size: 364
+cropAmbiguity:
+  label: Aleatoric uncertainty
+  src: foundation-models--crop-uncertainty-01.webp
+  width: 1695
+  x: 1024
+  'y': 365
+  size: 253
+cropDisagreement:
+  label: Epistemic uncertainty
+  src: foundation-models--crop-uncertainty-01.webp
+  width: 1695
+  x: 1360
+  'y': 365
+  size: 253
+cloudMask:
+  label: Visible ground
+  src: foundation-models--everyday-cloud-filling-03.webp
+  width: 1438
+  x: 331
+  'y': 476
+  size: 256
+cloudFill:
+  label: Prithvi’s estimate
+  src: foundation-models--everyday-cloud-filling-03.webp
+  width: 1438
+  x: 886
+  'y': 476
+  size: 256
+combinedFill:
+  label: Combined estimate
+  src: foundation-models--combined-cloud-filling-02.webp
+  width: 1438
+  x: 886
+  'y': 199
+  size: 256
+combinedReference:
+  label: Clear observation
+  src: foundation-models--combined-cloud-filling-02.webp
+  width: 1438
+  x: 1164
+  'y': 199
+  size: 256

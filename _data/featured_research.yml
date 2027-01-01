@@ -1,0 +1,74 @@
+# The homepage displays these projects in reading order.
+- title: Power grid forecasting
+  path: /research/#power-grid
+  summary: How much electricity will the grid deliver, and where might customers lose power? I study both questions using satellite, weather and infrastructure data.
+  image: /assets/portfolio/grid.webp
+  alt: New York City and surrounding communities lit up at night
+  width: 1024
+  height: 682
+
+- title: Satellite embeddings
+  path: /geoai/foundation-models/date-location-stability/
+  summary: An embedding is a model’s numerical description of a place. I compared Landsat and Sentinel-2 images to see how much that description changes with the sensor.
+  image: /assets/portfolio/autumn.jpg
+  alt: Autumn foliage in the Adirondack Mountains of New York
+  width: 720
+  height: 480
+  position: 50% 4%
+
+- title: Mapping crops from space
+  path: /crop-mapper/
+  summary: I fine-tuned Prithvi to identify 18 crop and land cover classes. Explore its predictions for individual fields and see where the model is uncertain.
+  image: /assets/portfolio/snake-river-small.webp
+  alt: Irrigated fields around American Falls Reservoir, Idaho
+  width: 840
+  height: 560
+
+- title: Comparing foundation models
+  path: /geoai/foundation-models/getting-started/
+  summary: I compared Prithvi, TerraMind and DOFA on five tasks. See how their rankings change between mapping crops, detecting floods and filling gaps in imagery.
+  image: /terratorch-learning-lab/assets/earth.webp
+  alt: A Landsat view of the Florida Keys and the surrounding shallow water
+  width: 1440
+  height: 700
+
+- title: Prediction uncertainty
+  path: /geoai/foundation-models/crop-uncertainty/
+  summary: How reliable are Prithvi’s crop predictions? Using all the training labels instead of 5% reduced calibration error from 7.3% to 1.5% on 771 test images.
+  image: /assets/portfolio/uq-crop-aleatoric.webp
+  alt: Model uncertainty in a crop map, with bright outlines along field boundaries
+  width: 400
+  height: 400
+
+- title: Cloud gap filling
+  path: /geoai/foundation-models/everyday-cloud-filling/
+  summary: I tested image reconstruction on 2,749 New York scenes. Prithvi’s decoder was more accurate than U-Net under partial cloud cover. U-Net led when the whole scene was hidden.
+  image: /assets/portfolio/clouds-over-champlain.webp
+  alt: Clouds partially covering farmland and forest around Lake Champlain
+  width: 840
+  height: 605
+
+- title: Estimating soil moisture
+  path: /geoai/soil-moisture/model-comparison/
+  summary: Adding Prithvi satellite features to weather data improved soil moisture estimates at 105 of 121 New York stations. The benefit was less clear at new sites.
+  image: /assets/portfolio/finger-lakes.webp
+  alt: The Finger Lakes in western New York seen from space
+  width: 840
+  height: 1254
+  position: 50% 12%
+
+- title: Detecting small landslides
+  path: /geoai/model-study/landslide-small-vs-baselines/
+  summary: At matched pixel precision, six models including four Prithvi variants detected only 8–11% of landslides smaller than 0.1 hectares.
+  image: /assets/portfolio/chilcotin-river.webp
+  alt: A landslide blocking the Chilcotin River in British Columbia
+  width: 840
+  height: 560
+
+- title: Elevation and slope
+  path: /geoai/foundation-models/elevation-and-slope/
+  summary: Using satellite imagery alone, a model trained on Prithvi embeddings explained 83% of the variation in slope in regions it had never seen.
+  image: /assets/portfolio/rockies.webp
+  alt: Snow tracing mountain ridges and valleys in the Colorado Rockies
+  width: 840
+  height: 560

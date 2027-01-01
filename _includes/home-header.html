@@ -23,13 +23,13 @@
       {% if page.url == "/" %}
       <a href="#research">Research</a>
       <a href="#publications">Publications</a>
-      <a href="#geoai">GeoAI Projects</a>
+      <a href="{{ '/geoai/' | relative_url }}#lessons">GeoAI Projects</a>
       <a href="#about">About</a>
       <a class="btn contact-btn" href="#contact">Get in touch <svg aria-hidden="true"><use href="#ne"/></svg></a>
       {% else %}
       <a href="#work" aria-current="page">Research</a>
       <a href="{{ '/publications/' | relative_url }}">Publications</a>
-      <a href="{{ '/geoai/' | relative_url }}">GeoAI Projects</a>
+      <a href="{{ '/geoai/' | relative_url }}#lessons">GeoAI Projects</a>
       <a href="{{ '/' | relative_url }}#about">About</a>
       <a class="btn contact-btn" href="{{ '/' | relative_url }}#contact">Get in touch <svg aria-hidden="true"><use href="#ne"/></svg></a>
       {% endif %}

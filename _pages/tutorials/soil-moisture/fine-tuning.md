@@ -20,6 +20,12 @@ compute: "Training: GPU; notebook: CPU"
 | **Compute** | Training: GPU; notebook: CPU |
 | **Level** | Advanced |
 
+## What you will learn
+
+- Design a fair comparison when only some satellite images have clear earlier observations.
+- Calculate the change in soil moisture error from fine-tuning and interpret its uncertainty.
+- Distinguish a model that tracks wetting and drying from one that estimates the average wetness of a new site.
+
 ## The question and the set-up
 
 **Question.** So far every soil moisture estimate used one image and a *frozen* model, which means that Prithvi itself was never trained on soil moisture. Two things could bring out more of what it can do: showing it how the ground changed over the last weeks, and training it lightly on the task (*fine-tuning*).
@@ -84,6 +90,8 @@ RMSE in m³/m³, images alone.
 - **The order of the models stays the same** with fine-tuning: Prithvi, TerraMind-L, small network. TerraMind-L also gains (-0.0021 [-0.0029, -0.0013]), but less than Prithvi.
 - **One date repeated three times is slightly worse than one date** when frozen. Three real dates beat the repeated one (-0.0012 [-0.0020, -0.0004]), so the earlier images do carry some information. It only makes up for the less suitable input.
 
+**Try the calculation.** In the “Unseen year” column, compare the two rows labelled “Prithvi, one date”. The reduction in root mean squared error (RMSE) is **0.0612 − 0.0572 = 0.0040 m³/m³**. Divide by 0.0612 to get a relative reduction of **6.5%**. Adding earlier dates to the fine-tuned model reduces error by just 0.0006 m³/m³. Which difference is large enough to distinguish from sampling variation?
+
 ## 3. The six main tests
 
 ![3. The six main tests](/assets/portfolio/tutorials/soil-moisture--fine-tuning-02.webp){: loading="lazy"}
@@ -103,6 +111,8 @@ RMSE in m³/m³, images alone.
 - **Fine-tuning, pretraining and the choice of model matter; the number of dates does not reliably.** If three dates help a fine-tuned Prithvi, the gain is at most about 0.0014.
 - **Why do earlier images add so little?** Likely reasons, not tested here: clear images are often many days apart, so rain in between wipes out what the earlier one showed; and the current image already reflects the past weeks through the state of the plants.
 - **The small network is not a fair measure of all training from scratch.** It is much smaller than Prithvi. A large one would need far more data than these stations offer.
+
+Read the intervals for T3 and T4 together. T3 stays below zero, so the evidence favours fine-tuning. T4 spans −0.0014 to +0.0002 m³/m³, leaving room for both a small gain and a small loss from adding dates.
 
 ## 4. Where fine-tuning helps
 
@@ -148,10 +158,16 @@ Change of RMSE, each image estimate averaged with the same weather model:
 - **At new stations the changes are now followed reliably better than with weather alone.** TerraMind-L, even fine-tuned, hardly improves on weather there.
 - This section was not one of the main tests.
 
+At new stations, the experiment measured only **changes around each station’s mean**. For example, a model that consistently overestimates moisture by 0.04 m³/m³ could still track every wetting and drying event perfectly. Removing the mean error would hide that offset.
+
+This explains why fine-tuning can help track changes at new stations while the [earlier comparison](/geoai/soil-moisture/model-comparison/) found it difficult to estimate their average wetness. A map of absolute soil moisture must get both right.
+
 ## 7. Conclusions
 - Light fine-tuning is the largest improvement to the image models found in this project so far, apart from giving TerraMind-L its full Sentinel-2 bands.
 - Extra dates are not worth their cost here: they triple the input for no reliable gain.
 - Pretraining matters: with this little data, Prithvi without fine-tuning already beats a network trained from scratch.
+
+The choice of imagery also matters. The [Sentinel-2 experiment](/geoai/soil-moisture/where-to-look/) found that frozen TerraMind-L benefited from extra spectral bands. A comparison of fine-tuned models on those twelve-band images would require a separate test.
 
 ## 8. Limits
 - **The average wetness of a new station is still unsolved.** The unseen station scores here cover the changes only.

@@ -26,21 +26,17 @@ lessons:
     <a class="link" id="research-index" href="{{ '/research/' | relative_url }}">All research <svg aria-hidden="true"><use href="#ne"/></svg></a>
   </div>
   <div class="projects">
-    <a class="project" href="{{ '/research/' | relative_url }}#power-grid">
-      <div class="landscape"><img loading="lazy" width="1024" height="682" src="{{ '/assets/portfolio/grid.webp' | relative_url }}" alt="New York City and surrounding communities lit up at night"></div>
-      <h3>Power grid forecasting <svg aria-hidden="true"><use href="#ne"/></svg></h3>
-      <p>How much electricity will the grid deliver, and where might customers lose power? I study both questions using satellite, weather and infrastructure data.</p>
-    </a>
-    <a class="project" href="{{ '/geoai/foundation-models/date-location-stability/' | relative_url }}">
-      <div class="landscape"><img loading="lazy" width="720" height="480" src="{{ '/assets/portfolio/autumn.jpg' | relative_url }}" alt="Autumn foliage in the Adirondack Mountains of New York"></div>
-      <h3>Satellite embeddings <svg aria-hidden="true"><use href="#ne"/></svg></h3>
-      <p>An embedding is a model’s numerical description of a place. I compared Landsat and Sentinel-2 images to see how much that description changes with the sensor.</p>
-    </a>
-    <a class="project" href="{{ '/crop-mapper/' | relative_url }}">
-      <div class="landscape"><img loading="lazy" width="840" height="560" src="{{ '/assets/portfolio/snake-river-small.webp' | relative_url }}" alt="Irrigated fields around American Falls Reservoir, Idaho"></div>
-      <h3>Mapping crops from space <svg aria-hidden="true"><use href="#ne"/></svg></h3>
-      <p>I fine-tuned Prithvi to identify 18 crop and land cover classes. Explore its predictions for individual fields and see where the model is uncertain.</p>
-    </a>
+    {% for project in site.data.featured_research %}
+      <a class="project" href="{{ project.path | relative_url }}">
+        <div class="landscape">
+          <img src="{{ project.image | relative_url }}" alt="{{ project.alt | escape }}"
+               width="{{ project.width }}" height="{{ project.height }}" loading="lazy"
+               {% if project.position %}style="object-position: {{ project.position }}"{% endif %}>
+        </div>
+        <h3>{{ project.title | escape }} <svg aria-hidden="true"><use href="#ne"/></svg></h3>
+        <p>{{ project.summary | escape }}</p>
+      </a>
+    {% endfor %}
   </div>
 </section>
 
@@ -69,7 +65,7 @@ lessons:
   <div class="wrap block">
     <div class="lab-grid" id="lab">
       <div class="lab-text">
-        <p class="eyebrow">GeoAI projects</p>
+        <a class="eyebrow" href="{{ '/geoai/' | relative_url }}#lessons">GeoAI Projects <svg aria-hidden="true"><use href="#ne"/></svg></a>
         <h2 id="learn">One landscape,<br>two seasons.</h2>
         <p>Compare the same fields in January and July. In my TerraTorch lab, select a patch to see how its vegetation index and Prithvi embedding change with the seasons.</p>
         <a class="btn" href="{{ '/terratorch-learning-lab/#explorer' | relative_url }}">Open the learning lab <svg aria-hidden="true"><use href="#ne"/></svg></a>
@@ -88,7 +84,7 @@ lessons:
     <div class="lessons">
       <div class="section-head">
         <h3>Hands-on lessons</h3>
-        <a class="link" href="{{ '/geoai/' | relative_url }}">{% assign total = 0 %}{% for track in site.data.tutorials.tracks %}{% assign total = total | plus: track.items.size %}{% endfor %}Browse all {{ total }} lessons <svg aria-hidden="true"><use href="#ne"/></svg></a>
+        <a class="link" href="{{ '/geoai/' | relative_url }}#lessons">{% assign total = 0 %}{% for track in site.data.tutorials.tracks %}{% assign total = total | plus: track.items.size %}{% endfor %}Browse all {{ total }} lessons <svg aria-hidden="true"><use href="#ne"/></svg></a>
       </div>
       {% for item in page.lessons %}
         {% assign lesson = site.pages | where: 'url', item.path | first %}

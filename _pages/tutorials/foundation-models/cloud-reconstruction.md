@@ -20,6 +20,10 @@ compute: "Embeddings: 1 GPU; notebook: CPU"
 | **Compute** | Embeddings: 1 GPU; notebook: CPU |
 | **Level** | Advanced |
 
+## Which cloud experiment do you need?
+
+This lesson tests whether a reconstruction preserves evidence of sudden damage. For a landscape changing over the growing season, start with [cloud gaps in New York](/geoai/foundation-models/everyday-cloud-filling/). To see if a trained network can refine Prithvi’s predictions, try [combining Prithvi and U-Net](/geoai/foundation-models/combined-cloud-filling/).
+
 ## The question and the set-up
 
 **Question.** After a hurricane the first clear satellite view is often days away; clouds hide part of the scene. The

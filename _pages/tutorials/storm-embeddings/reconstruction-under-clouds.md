@@ -18,8 +18,9 @@ compute: "1 GPU, minutes per storm"
 > real storm damage.
 
 | **Question** | If clouds hide part of a post-storm image, does Prithvi's reconstruction recover the damage? |
-| **Data** | Single-date HLS chips of all three storms (clear and partly cloudy, before and after landfall) |
+| **Data** | HLS images before and after landfall for Ida, Laura and Michael, with up to four dates in the follow-up test |
 | **Notebooks** | [`notebooks/<storm>/explained/02_reconstruction_before_after.ipynb`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/notebooks/ida2021/explained/02_reconstruction_before_after.ipynb) (Ida, Laura, Michael) |
+| **Follow-up** | [Cloud filling and confidence](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/notebooks/cross_storm/cloud_filling/cloud_filling_all_storms.ipynb) and [Prithvi capabilities, sections 5.7–5.10](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/prithvi_eo_capabilities/Prithvi_storm_capabilities.ipynb) |
 | **Compute** | 1 GPU, minutes per storm |
 | **Level** | Intermediate |
 
@@ -27,7 +28,7 @@ compute: "1 GPU, minutes per storm"
 
 - How a masked autoencoder works, and how to load Prithvi's decoder from the checkpoint.
 - How to design a test with a known answer: hide clear patches and compare the fill with the truth.
-- The difference between an **observation** and an **inference**.
+- How to decide which estimates to show on a map and which to flag as uncertain.
 
 ## Background
 
@@ -61,8 +62,9 @@ after-patches. It looks plausible, but nobody can check it here.
 
 ## Part D: A controlled test with known answers
 
-Take chips that are clear before **and** after the storm, hide part of the after-image, and compare each fill's NDVI
-change with the true change. Slope ≈ 1 = damage recovered; slope ≈ 0 = pre-storm landscape repeated.
+Take chips that are clear before **and** after the storm, hide part of the after-image, and compare the estimated
+change in vegetation greenness (NDVI) with the observed change. A slope near 1 means the model captures the
+size of the change on average. A slope near 0 means it captures little of the variation between patches.
 
 ![Controlled test](/assets/portfolio/tutorials/storm-embeddings--figures-ida2021-explained-e2-fig3-controlled-scatter.webp){: loading="lazy"}
 
@@ -77,9 +79,42 @@ change with the true change. Slope ≈ 1 = damage recovered; slope ≈ 0 = pre-s
 
 ![Block test](/assets/portfolio/tutorials/storm-embeddings--figures-ida2021-explained-e2-fig5-block-distance.webp){: loading="lazy"}
 
-Across all three storms, for patches that truly lost more than 0.1 NDVI: with no view of the post-storm land, Prithvi
-puts back only 5–9% of the loss; with part of the after-image visible, 94–97% (figure R4 in
+For patches that lost more than 0.1 NDVI, Prithvi recovered 5–9% of the median loss using the before-image
+alone and 94–97% with half the after-image visible. These percentages describe the size of the median
+loss. They do not tell us how many individual patches Prithvi identified correctly (figure R4 in
 [Tutorial 10](/geoai/storm-embeddings/publication-figures/)).
+
+## What if the entire chip is hidden?
+
+Give Prithvi up to four dates at the same location. Start with the before-image and the cloudy target,
+then add up to two more images taken after landfall. Hide an entire clear target chip so that you can
+check the predictions against the original. The table shows mean absolute error in NDVI. Lower is better.
+
+| Method | Ida | Laura | Michael |
+|---|---:|---:|---:|
+| Copy the nearest clear date | 0.025 | 0.046 | 0.018 |
+| Prithvi with several dates | 0.026 | 0.050 | 0.021 |
+| Add overlapping windows | 0.013 | 0.021 | 0.011 |
+| Also adapt Prithvi to the scene | 0.010 | 0.020 | 0.007 |
+
+**Look at Laura.** Copying a clear date beat the initial model. Shifting each window by half a chip
+and averaging predictions brought nearby clear ground into view and more than halved the model's
+error. Training briefly on clear parts of the same scene reduced it a little further. The test chips
+stayed out of training.
+
+Some of those extra images came from *after* the target date. In a separate test with larger cloud
+patterns and only images available by that day, the adapted model's error for Laura was 0.033.
+Use that test when planning a map for a response team.
+
+## Which estimates should appear on the map?
+
+In a separate confidence check, a model trained on Ida and Michael estimated the likely error of
+each fill for Laura. It kept patches whose predicted 80% upper bound on absolute error was at most
+0.05 NDVI. Across partly and fully hidden chips, **69% of patches passed**. Their mean absolute
+error was 0.021, compared with 0.077 for the flagged patches.
+
+Show the mask alongside the map. A reader needs to know where imagery was clear, where Prithvi
+estimated the missing values and where the estimate was too uncertain to display.
 
 ## Interpreting the result
 
@@ -87,20 +122,23 @@ puts back only 5–9% of the loss; with part of the after-image visible, 94–97
   landscape. It knows the date and place, but nothing about the storm.
 - **With partial views it infers damage:** the before-image says what kind of land each hidden patch is, and the visible
   after-patches say how that kind of land changed nearby. It does this better than a simple analogue rule.
-- **For the storm study:** score only pixels that were actually observed clear. Reconstruction would repeat the change
-  visible elsewhere and hide the unusual, local damage we want to find. Radar (Sentinel-1) is the way through clouds.
-- Reconstruction is useful for gap-free display images, or small holes, always flagged as filled.
+- **For the original county analysis**, the study used clear observations. For Laura, filling gaps in
+  the post-storm image could increase land coverage from 28% to 41%. The follow-up tested the
+  [embeddings of reconstructed patches](/geoai/storm-embeddings/publication-figures/) but did not
+  repeat the county analysis.
+- For a comparison using the same reconstruction head on different encoders, see
+  [Prithvi, TerraMind and DOFA under clouds](/geoai/foundation-models/cloud-reconstruction/).
 
 ## Try it yourself
 
-1. In Part D2, make the hidden block larger (12 × 12 patches). How fast does recovery fall toward the centre?
+1. For each storm, calculate how much error falls when you add overlapping windows. Which storm gains most from the extra training step?
 2. Run Part D on Laura's chips. Is recovery lower where the visible after-patches are mostly farmland?
 
 ## Key takeaways
 
-- A filled-in cloud is a prediction, not an observation.
-- Before-only reconstruction recovers 5–9% of real damage; with partial views, 94–97%, by inference from neighbours.
-- The main analysis is right to use only observed clear pixels.
+- Mark every reconstructed patch as an estimate.
+- Compare with copying a clear date, then test whether nearby clear ground improves the result.
+- Report the share of the map retained alongside the error on those patches.
 
 **Previous:** [Tutorial 8](/geoai/storm-embeddings/embeddings-step-by-step/) · **Next:** [Tutorial 10: Publication figures](/geoai/storm-embeddings/publication-figures/)
 {% endraw %}

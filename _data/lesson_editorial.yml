@@ -149,6 +149,7 @@
     - idaBefore
     - idaAfter
 /geoai/storm-embeddings/embeddings-and-storm-effect/:
+  minutes: 4
   title: Measuring change with Prithvi embeddings
   summary: >-
     Turn satellite images into numerical representations with a frozen encoder. Compare changes across
@@ -201,14 +202,16 @@
     - michaelBefore
     - michaelAfter
 /geoai/storm-embeddings/reconstruction-under-clouds/:
+  minutes: 6
   title: What can Prithvi recover under clouds?
   summary: >-
-    Hide parts of a clear image and compare the reconstruction with the original observations. Then examine
-    what the model produces when real clouds obscure the ground.
+    Hide clear patches to check Prithvi’s reconstruction. Test when extra dates and nearby clear ground help,
+    and see how filtering uncertain predictions changes map coverage.
   panels:
     - hidden
     - restored
 /geoai/storm-embeddings/publication-figures/:
+  minutes: 4
   title: Reading the hurricane study figures
   summary: >-
     Follow the evidence from satellite observations to maps of change. Examine how the choice of baseline and
@@ -224,3 +227,31 @@
   panels:
     - michaelBefore
     - michaelAfter
+/geoai/foundation-models/getting-started/:
+  title: Comparing Earth observation foundation models
+  minutes: 9
+  summary: >-
+    Compare Prithvi with TerraMind and DOFA on five tasks. Learn how to tell whether a score difference is reliable and when a simpler model can do just as well.
+/geoai/foundation-models/crop-uncertainty/:
+  title: How sure is Prithvi about a crop map?
+  summary: >-
+    Compare a crop map with its confidence estimates. See where three models trained with different random seeds disagree and how more labels affect uncertainty.
+  panels: [cropAmbiguity, cropDisagreement]
+/geoai/foundation-models/everyday-cloud-filling/:
+  title: Filling cloud gaps with Prithvi
+  summary: >-
+    What can a satellite image tell us about the ground hidden under a cloud? Test Prithvi against a locally trained U-Net on 2,749 images from New York.
+  panels: [cloudMask, cloudFill]
+/geoai/foundation-models/combined-cloud-filling/:
+  title: Combining Prithvi and U-Net for cloud reconstruction
+  summary: >-
+    Can a second model refine Prithvi’s first guess? Compare the reconstructed fields with clear observations and check the effects on greenness and soil moisture.
+  panels: [combinedFill, combinedReference]
+/geoai/soil-moisture/model-comparison/:
+  title: Which model best estimates soil moisture?
+  summary: >-
+    Compare Prithvi, TerraMind and OlmoEarth at 121 New York stations. Test how the choice of satellite and the availability of local observations affect the result.
+/geoai/soil-moisture/fine-tuning/:
+  title: Fine-tuning Prithvi for soil moisture
+  summary: >-
+    Compare one image with three, then test what changes when Prithvi learns from soil moisture observations at 117 New York stations.

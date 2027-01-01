@@ -88,29 +88,45 @@ Every run is scored on the same 2,074 landslides. The difference between two mod
 
 ![Equal precision](/assets/portfolio/tutorials/model-study--landslide-additional-600m-tl-figures-A3-small-landslides-vs-baselines-A3-2-size-recall-equal-precision.webp){: loading="lazy"}
 
-**At equal precision (0.60):** every model finds **8–11%** of the smallest landslides. U-Net minus Prithvi-300M is
-+0.4 percentage points, 95% interval [−2.0, +2.8]: no difference.
+With all training labels and a **pixel precision target of 0.60**, the six models averaged **8–11%**
+recall on the smallest landslides, depending on the model. How can a model reach 60% precision and
+still miss about nine in ten small landslides?
+
+## Count pixels and landslides separately
+
+The precision target means at least 60 of every 100 pixels marked as landslide overlap the reference map.
+For **object recall**, count each reference landslide once if the model finds even one of its pixels.
+Of the 2,074 mapped landslides, **383** were smaller than 0.1 ha.
+
+| Model | Small landslides found in each run | Mean recall |
+|---|---|---|
+| Prithvi-300M | 29, 40, 31, 44 | 9.4% |
+| U-Net | 51, 14, 48 | 9.8% |
+
+Prithvi found an average of 36 small landslides per run. Divide 36 by 383 to get 9.4%.
+U-Net led by 0.4 percentage points, with a 95% bootstrap interval from −2.0 to +2.8 points.
+The interval includes zero, so these results give no clear advantage to either model.
 
 ## Interpreting the result
 
-- **The "as run" advantage of U-Net disappears at equal precision.** U-Net found more small landslides because its
-  threshold made it predict more landslide pixels, not because it sees them better.
-- **Small landslides are hard for every model here.** At ~10 m resolution a landslide under 0.1 ha is a handful of
-  pixels, and its outline in the labels is uncertain. The limit is the data, not Prithvi's patch size.
-- **Where Prithvi does differ:** with only 5% of the labels (panel b), Prithvi-300M and U-Net are similar, while
-  ResNet-50 finds clearly fewer landslides of every size.
+- **The threshold matters.** The six-point gap between U-Net and Prithvi-300M at their original thresholds
+  shrinks to less than half a point when the models aim for the same pixel precision.
+- **Image resolution is a possible limit.** Each small landslide covers fewer than ten pixels.
+  A one-pixel shift in its outline can change whether it counts as a hit.
+- **The label budget matters too.** With only 5% of the training labels, U-Net found 9.9% of the smallest
+  landslides and Prithvi-300M found 5.9%. Check panel (b) before applying the full-data result to a new project.
 
 ## Try it yourself
 
 1. Repeat the equal-precision comparison at a precision of 0.5 and 0.7. Does the ranking change?
-2. Compare the models on **0.1–0.25 ha** landslides, where the table shows Prithvi-600M ahead of Prithvi-300M
-   (+5 points, interval [+2.5, +8.3]).
+2. Among the **514 landslides of 0.1–0.25 ha**, Prithvi-600M led Prithvi-300M by 5.3 percentage points
+   (95% interval from +2.5 to +8.3 points). How many extra landslides does that represent on average?
 
 ## Key takeaways
 
 - Compare detectors at equal precision (or along a full precision–recall curve), never at their own thresholds alone.
-- At equal precision, all six models find about the same 8–11% of landslides under 0.1 ha.
-- Improving small-landslide detection needs better data (resolution, labels), not a different backbone.
+- With all labels, the six models average 8–11% recall for landslides under 0.1 ha at matched pixel precision.
+- To test whether resolution limits detection, repeat the comparison with finer imagery of the same landslides.
 
 **Previous:** [Tutorial 8](/geoai/model-study/landslide-threshold/) · **Next:** [Tutorial 10: Errors by terrain](/geoai/model-study/landslide-terrain/)
 {% endraw %}

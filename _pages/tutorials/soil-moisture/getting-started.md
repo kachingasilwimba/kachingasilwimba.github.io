@@ -20,23 +20,23 @@ compute: ""
 
 ## Why this is hard
 
-Satellites that take ordinary images see plants and bare ground, not the water in the soil. Two different things must be predicted. The **level** is how wet a place is on average, which depends on soil, slope and drainage. The **changes** are the ups and downs with rain and drying. A model can do well on one and fail on the other.
+Two fields can both get wetter after rain and still hold very different amounts of water. The **level** is how wet each place is on average. The **changes** are the ups and downs as rain falls and the ground dries. Optical satellites see the vegetation and the ground surface. Can they help us infer both quantities at a depth of 5 cm?
 
 ## How the tests are kept honest
 
 - **Whole years or whole stations are left out**, never random days, because neighbouring days look alike.
-- **The image models are frozen in every lesson but the last.** They were pretrained on other data and never see a soil moisture reading; a simple regression sits on top. The last lesson trains them lightly.
-- **Every result is compared with a version without images:** weather with the known level, or weather with soil maps.
-- **Differences are paired by station**, with 95 % intervals. A difference is called reliable if its interval excludes zero.
+- **The first comparisons use frozen models.** Only the regression that maps image features to soil moisture learns from the station readings. The final lesson tests what changes when we also train small layers inside Prithvi.
+- **Weather sets the baseline.** We combine it with the station’s historical mean where a record exists and with soil maps at new sites.
+- **We compare errors at the same stations.** The 95% intervals show uncertainty across stations. The last two lessons also correct for multiple tests.
 
 ## What has been found so far
 
 1. **Where a station already has a record, images add to weather.** The error in an unseen year falls from 0.061 to 0.055 m³/m³ with Prithvi-600M-TL.
 2. **Which model is best depends on the image.** Prithvi leads on HLS, the kind it was pretrained on; TerraMind-L leads on original 10 m Sentinel-2 with all bands.
-3. **New places stay unsolved.** No image model reliably beats soil maps and weather there, because the average wetness of a new place cannot be read from the images.
+3. **A new site presents a different problem.** The frozen models struggle to estimate its average wetness. None reliably improves on soil maps and weather for estimating absolute soil moisture there.
 4. **The visible signal is local and weak.** Single colours follow moisture best within 200 m of the station.
-5. **Yet the models need the wide view.** Averaging their features over 320 m instead of 960 m does not help any model, and makes two of three worse.
-6. **Light training helps, extra dates do not.** Fine-tuning lowers the error of Prithvi on HLS in an unseen year from 0.061 to 0.057 m³/m³, from images alone. Two earlier images add nothing reliable.
+5. **The wider view helps.** Averaging image features over 320 m instead of 960 m increases error for two of the three models.
+6. **Fine-tuning helps even with a single image.** With images alone in a separate test, Prithvi’s average error fell from 0.061 to 0.057 m³/m³. Estimates improved at 91 of 117 stations. Adding two earlier images gave no reliable improvement.
 
 ## The lessons in this series
 

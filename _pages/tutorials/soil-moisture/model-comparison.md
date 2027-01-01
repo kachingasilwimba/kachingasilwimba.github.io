@@ -199,7 +199,7 @@ This explains sections 3 and 7: a model can follow the wetting and drying at a n
 ## 10. Is the lead of Prithvi a home advantage?
 **Why.** Prithvi was pretrained on HLS. TerraMind-L and OlmoEarth-L were pretrained on original Sentinel-2 images, with finer pixels and more bands. The comparison so far was played on Prithvi's home ground.
 
-**Methods.** HLS is made from Landsat and Sentinel-2. For the Sentinel-2 part, the original images (Level-2A) of the same overpasses were downloaded, for exactly the same ground. 9,398 image pairs were clear and complete; 119 stations have at least 30 of them. Each model reads three versions:
+**Methods.** HLS is made from Landsat and Sentinel-2. For the Sentinel-2 part, the original images (Level-2A) of the same overpasses were downloaded, for exactly the same ground. Of the 9,398 clear, complete pairs, 9,344 came from the 119 stations with at least 30 pairs each. We used those 9,344 pairs to compare three versions of each image.
 
 | Version | Pixels | Bands | What changes from the version before |
 |---|---|---|---|
@@ -211,7 +211,7 @@ Stations, days, folds, weather and the simple models on top are the same in all 
 
 ![10. Is the lead of Prithvi a home advantage?](/assets/portfolio/tutorials/soil-moisture--model-comparison-09.webp){: loading="lazy"}
 
-**Figure B9.** Is the lead of Prithvi a home advantage? The same 9,398 overpasses as HLS and as original Sentinel-2 images. a to c, error of each model; dashed: the best input without images. d to f, error of the other model minus that of Prithvi-600M-TL on the same kind of image; below zero, the other model is better. Bars: 95 % bootstrap intervals over stations. * At 10 m, TerraMind-L and OlmoEarth-L read all twelve bands, Prithvi its six.
+**Figure B9.** Is the lead of Prithvi a home advantage? Matched HLS and original Sentinel-2 images from 119 stations. a to c, error of each model; dashed: the best input without images. d to f, error of the other model minus that of Prithvi-600M-TL on the same kind of image; below zero, the other model is better. Bars: 95 % bootstrap intervals over stations. * At 10 m, TerraMind-L and OlmoEarth-L read all twelve bands, Prithvi its six.
 
 RMSE in m³/m³. P: Prithvi-600M-TL, T: TerraMind-L, O: OlmoEarth-L; S2: Sentinel-2.
 
@@ -231,7 +231,7 @@ RMSE in m³/m³. P: Prithvi-600M-TL, T: TerraMind-L, O: OlmoEarth-L; S2: Sentine
 - **New stations stay unsolved.** Better images do not change that: no model on any version is reliably better than soil maps and weather, nor predicts the level of a new station reliably better than a guess of the average.
 
 **What this does not show.**
-- *Whether the finer pixels or the extra bands help.* For TerraMind-L and OlmoEarth-L both change in the same step. TerraMind-L on six bands at 10 m would separate them.
+- *Whether the finer pixels or the extra bands help.* Both change in the same step here. A [follow-up experiment](/geoai/soil-moisture/where-to-look/) varied them separately. In a held-out year, TerraMind-L gained more from the extra bands, while OlmoEarth-L gained more from finer pixels.
 - *How good Prithvi could be at 10 m.* It was pretrained at 30 m and gets six bands, so the 10 m version is foreign to it.
 - *Anything about Landsat days.* HLS also has those, which gives more images per station. Original Sentinel-2 does not.
 
@@ -246,7 +246,7 @@ RMSE in m³/m³. P: Prithvi-600M-TL, T: TerraMind-L, O: OlmoEarth-L; S2: Sentine
 - **Clear days only,** April to October. Wet, cloudy days are missing for every model.
 - **Fixed 50:50 average** of weather and images; no weights were tuned.
 - **Many comparisons,** no correction. Differences near the edge of their interval should be read with care.
-- **Frozen models.** Fine-tuning on soil moisture was not tested and could change the order.
+- **Frozen models.** The [fine-tuning experiment](/geoai/soil-moisture/fine-tuning/) adapts Prithvi and TerraMind-L to soil moisture on HLS. It uses a smaller set of dates so that each image has two earlier clear observations.
 
 ## 13. Files
 `embed_all.py` and `embed_compare.py` compute the embeddings, `image_test_model.py` the scores of one model, `compare_models.py` the paired differences, similarity and probes, `size_check.py` the check of section 5, `download_s2.py`, `check_s2.py`, `embed_s2.py` and `compare_s2.py` the Sentinel-2 test of section 10, `figures_model_comparison.py` the figures (PNG at 600 dpi and PDF, at most 180 mm wide, in `figures/model_comparison/`), and `build_notebook_model_comparison.py` this notebook.

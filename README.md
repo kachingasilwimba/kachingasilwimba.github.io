@@ -20,6 +20,7 @@ Kachinga Silwimba’s research portfolio and GeoAI Projects lessons run on Jekyl
 
 ## Updating content
 
+- Edit the nine homepage research cards in reading order in `_data/featured_research.yml`. The GeoAI Projects links open the lesson list at `/geoai/#lessons`.
 - Add a paper to `publications` in `_data/research.yml`. Set `kind: Journal article` for journal articles. Use a consistent topic and list authors in publication order, separated by commas with “, and ” before the last author. The library builds its filters and citations from these fields.
 - Set the optional `study` field to the matching project ID to link a publication to a case study. For a new project, add its figures to `_data/research_gallery.yml` and a page under `_pages/` using `emulation.html` as a template. Keep project and figure IDs stable for shared links.
 - Add talks, training and datasets to the matching lists in `_data/activities.yml`. Keep the web résumé and PDF in sync.
@@ -35,6 +36,7 @@ The interactive globe in `assets/portfolio/globe.js` uses a local [NASA Blue Mar
 The two study repositories supply the original lessons and figures through `_tools/make_site_tutorials.py`. The following files keep presentation edits separate from regenerated content.
 
 - `_tools/make_site_fm_lessons.py` builds the model-comparison lessons from executed notebooks. With `_tools/soil_moisture_lessons.py` as its third argument it builds the soil moisture series.
+- The notebook generators replace the Markdown and figures for a series. Generate in a separate checkout and review the diff to preserve the worked examples, comparisons and links added to the website. The five-task overview figure comes from the first chart in `notebooks/publication_figures.ipynb`.
 - `_data/lesson_index.yml` lists the projects, levels and interactive charts. Keep the original project IDs for bookmarks.
 - `_data/lesson_editorial.yml` maps lesson URLs to display titles, summaries, optional reading times and either paired images or a chart. A lesson with no entry uses its original title and introduction.
 - `_data/lesson_figures.yml` holds captions and intrinsic dimensions by image filename. Check the dimensions after a figure is replaced. The layout reserves space for images while they load.

@@ -459,10 +459,23 @@ h2 {
 .projects {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(18px, 2.1vw, 34px);
+  column-gap: clamp(18px, 2.1vw, 34px);
+  row-gap: clamp(40px, 4vw, 64px);
 }
 .project {
   display: block;
+  min-width: 0;
+}
+/* Keep summaries aligned when a title wraps within a row. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 761px) {
+    .project {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+  }
 }
 .landscape {
   overflow: hidden;
@@ -475,9 +488,6 @@ h2 {
   height: 100%;
   object-fit: cover;
   transition: transform 0.5s ease;
-}
-.project:nth-child(2) img {
-  object-position: 50% 4%;
 }
 .project h3 {
   display: flex;
@@ -578,6 +588,13 @@ h2 {
   grid-template-columns: 42% 47%;
   justify-content: space-between;
   align-items: center;
+}
+.lab-text .eyebrow {
+  width: fit-content;
+  min-height: 30px;
+}
+.lab-text .eyebrow:hover {
+  color: #ffb592;
 }
 .lab-text .eyebrow:before {
   background: #f58552;
@@ -1305,10 +1322,6 @@ details p {
   font-weight: inherit;
 }
 @media (min-width: 761px) and (max-width: 960px) {
-  .project h3 {
-    min-height: 2.6em;
-    text-wrap: balance;
-  }
   .landscape {
     aspect-ratio: 1.7;
   }

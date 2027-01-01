@@ -19,6 +19,7 @@ compute: "1 GPU, about 7 minutes for Ida with 300M-TL (9 minutes with 600M-TL)"
 | **Question** | How do we turn four images of a place into one number for "how much more did it change than usual"? |
 | **Data** | The four composites per tile from Tutorial 1; for Ida, 5,376 chips × 4 windows |
 | **Code** | [`scripts/03_embed.py`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/scripts/03_embed.py) |
+| **Follow-up** | [Prithvi capabilities, section 5.2](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/prithvi_eo_capabilities/Prithvi_storm_capabilities.ipynb) |
 | **Compute** | 1 GPU, about 7 minutes for Ida with 300M-TL (9 minutes with 600M-TL) |
 | **Level** | Beginner |
 
@@ -82,11 +83,30 @@ of New Orleans, east of Ida's track, where a northward-moving hurricane's strong
   remains red is concentrated near landfall: Lafourche, Jefferson, Plaquemines and St. Charles.
 - Without the baseline, parish change still follows gust (ρ = +0.52) but not outages (partial on gust ρ = +0.09).
 
+## Does the baseline always help?
+
+The answer depends on the land cover. Harvest can change the appearance of a field every year.
+Subtracting a storm-free year helps remove that signal. In a forest with little seasonal change, the
+second year can add noise.
+
+To test this, compare pairs of forest patches from a US Forest Service aerial survey, one damaged and
+one undamaged. The area under the ROC curve (AUC) measures how often the damaged patch gets the higher
+score. An AUC of 0.50 corresponds to chance.
+
+| Forest survey | Storm-year change alone | After subtracting the baseline |
+|---|---:|---:|
+| Ida | 0.71 | 0.61 |
+| Laura | 0.82 | 0.69 |
+| Michael | 0.91 | 0.85 |
+
+For Michael, the raw change ranked the damaged patch higher in about 91 out of 100 pairs.
+Keep both scores when you build a map. The survey tested forest damage only, so these results
+cannot tell us which score works better on farmland or near power lines.
+
 ## Interpreting the result
 
-- Cosine distance ignores the length of the vectors and compares only their direction, so it measures *what kind* of
-  place the model describes, not image brightness.
-- The baseline year is essential: harvest, drying and sun angle change the landscape every year.
+- Cosine distance compares the directions of the vectors. A large value tells us the image features changed.
+  Identifying the cause requires other evidence.
 - Choose a baseline year with no storm near the area in those weeks (`base_note` in `storm_config.py` records the reasons).
 
 ## Try it yourself
@@ -97,7 +117,7 @@ of New Orleans, east of Ida's track, where a northward-moving hurricane's strong
 ## Key takeaways
 
 - A frozen encoder plus cosine distance gives a label-free change score per chip.
-- Storm effect = storm-year change − baseline-year change; without the baseline, harvest looks like damage.
+- Subtracting a baseline helps account for harvest. On surveyed forest, storm-year change alone ranked damage more accurately.
 - Filter chips on cloud gaps and water before scoring.
 
 **Previous:** [Tutorial 1](/geoai/storm-embeddings/hls-download-and-composites/) · **Next:** [Tutorial 3: Detecting Ida's footprint](/geoai/storm-embeddings/ida-detection/)

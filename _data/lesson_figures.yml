@@ -280,3 +280,51 @@ storm-embeddings--notebooks-cross-storm-encoder-blocks-figures-A1-storm-signal-b
   width: 2000
   height: 581
   caption: How the measured hurricane signal varies by encoder block and event.
+foundation-models--five-tasks-01.webp:
+  width: 1500
+  height: 922
+  caption: Scores relative to Prithvi-300M across five tasks. Points to the right of zero favour the model being compared.
+foundation-models--everyday-cloud-filling-01.webp:
+  width: 1405
+  height: 676
+  caption: Prithvi’s decoder gives the lowest error under partial cloud. U-Net performs better when the whole scene is hidden.
+foundation-models--everyday-cloud-filling-02.webp:
+  width: 1546
+  height: 702
+  caption: Changes in reflectance error at 30 stations. A second clear image helps U-Net more than adding frozen image features.
+foundation-models--everyday-cloud-filling-03.webp:
+  width: 1438
+  height: 1026
+  caption: Three 6.7 km scenes in spring, summer and autumn. Grey patches hide the target pixels. The rightmost column shows the actual observation.
+foundation-models--everyday-cloud-filling-04.webp:
+  width: 1352
+  height: 676
+  caption: Error in soil moisture changes at 5 cm depth. A reconstructed image is most useful when some of the current scene remains visible.
+foundation-models--combined-cloud-filling-01.webp:
+  width: 1408
+  height: 676
+  caption: The combined model has the lowest mean reflectance error for all three cloud sizes, with a small lead under full cover.
+foundation-models--combined-cloud-filling-02.webp:
+  width: 1438
+  height: 1026
+  caption: The same masked views of New York fields alongside U-Net, Prithvi and combined estimates. The last column shows the real scene.
+foundation-models--combined-cloud-filling-03.webp:
+  width: 1552
+  height: 567
+  caption: Under large clouds, the combination preserves more fine texture. Prithvi alone gives lower error in the vegetation index.
+soil-moisture--fine-tuning-01.webp:
+  width: 1380
+  height: 751
+  caption: Fine-tuning reduces error in held-out years, with little difference between one and three dates.
+soil-moisture--fine-tuning-02.webp:
+  width: 1366
+  height: 820
+  caption: Mean differences in soil moisture error across 117 stations with 95% bootstrap intervals. Negative values indicate lower error.
+soil-moisture--fine-tuning-03.webp:
+  width: 1206
+  height: 915
+  caption: Where fine-tuning lowers error in held-out years at known stations. Blue marks an improvement and grey an increase in error.
+soil-moisture--fine-tuning-04.webp:
+  width: 1416
+  height: 702
+  caption: Estimation errors after adding weather data. At new stations the test measures changes around the mean.

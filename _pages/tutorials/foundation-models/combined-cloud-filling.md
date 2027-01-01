@@ -20,11 +20,17 @@ compute: "Training: GPU; notebook: CPU"
 | **Compute** | Training: GPU; notebook: CPU |
 | **Level** | Advanced |
 
+## What you will learn
+
+- Design a control that tests whether a model benefits from Prithvi’s reconstruction.
+- Interpret error differences and their uncertainty across stations.
+- Choose a reconstruction method for reflectance, vegetation greenness or soil moisture.
+
 ## The question and the set-up
 
-**Question.** The notebook [everyday cloud filling new york](/geoai/foundation-models/everyday-cloud-filling/) left a split result. Prithvi's own decoder fills partly cloudy images best, and a plain network trained in New York is best when everything is hidden. Can one method do both?
+**Question.** In the [New York cloud experiment](/geoai/foundation-models/everyday-cloud-filling/), Prithvi’s decoder performed best under partial cover. A locally trained U-Net did better when clouds hid the entire scene. Can one method handle both conditions?
 
-**Idea.** Give the plain network Prithvi's filled image as a first guess, and let it learn when to trust it.
+**Idea.** Give the plain network (U-Net) the six bands reconstructed by Prithvi as a first guess. Compare it with a U-Net given a simpler guess from the last clear observation. Both networks have the same number of inputs. A difference between them tells us whether the source of that first guess matters.
 
 **Main findings**
 1. **The combination has the lowest error for every cloud size:** 126 under small clouds, 133 under large ones and 168 with full cover.
@@ -66,6 +72,8 @@ compute: "Training: GPU; notebook: CPU"
 | Prithvi's own decoder | 131.3 | 138.1 | 238.5 |
 | Plain network + Prithvi's fill | 126.2 | 133.3 | 168.1 |
 
+**Work through the large-cloud case.** Giving U-Net a simple guess reduces error by 2.2 units. Giving it Prithvi’s fill reduces error by 26.2 units. If you already use Prithvi alone, however, the additional benefit of U-Net is 138.1 − 133.3, or just 4.8 units. The baseline matters when deciding whether the extra computation is worthwhile.
+
 **Interpretation**
 - **The network learns when to trust Prithvi.** Under partial cloud it improves Prithvi's fill. With full cover, where that fill is poor (239), it largely ignores it and fills like the plain network.
 - **It also beats switching by hand,** that is, using Prithvi's decoder under partial cloud and the plain network under full cover: -3.6 [-5.7, -1.4] over the three sizes.
@@ -82,6 +90,8 @@ compute: "Training: GPU; notebook: CPU"
 - **All three hold,** also without the 151 images on which HLS missed a lake (-5.2 [-8.4, -1.7], -1.1 [-1.6, -0.6], -26.1 [-30.9, -22.1]).
 - **The gain over Prithvi's decoder is modest and not universal:** about 4 %, and at 8 of 30 stations the decoder alone is better.
 - **The third test shows that the kind of guess matters.** The simple guess uses the same visible pixels, but only shifts the colours of the whole image. Prithvi's fill adapts from place to place.
+
+With full cover, the gain over U-Net was less than 1%. Would that improvement justify running a second model for every scene?
 
 ## 4. What the filled ground looks like
 
@@ -113,10 +123,14 @@ Soil moisture error (m³/m³) when the filled image replaces the real one; the r
 - **Greenness is the price.** Its NDVI error is 0.016, against 0.012 for Prithvi alone. The network was trained on the error of the single bands, not on their ratio; that may be the reason, but it was not tested.
 - **Soil moisture does not gain.** Under large clouds the combination and Prithvi's decoder are level (+0.0002 [-0.0014, +0.0018]). Under small clouds it is even slightly behind the plain network (+0.0006 [+0.0002, +0.0011]).
 
+**Why can the scores disagree?** NDVI is the difference between near-infrared and red reflectance divided by their sum. A model can reduce average error across six bands and still distort the ratio of these two.
+
 ## 6. Conclusions
 - One method now covers all cloud sizes, with the lowest reflectance error of all methods tested.
 - Prithvi adds real value here as a complete model: its fill helps the network far more than its frozen features did in the earlier notebook.
 - A lower reflectance error does not automatically make a better NDVI or soil moisture estimate.
+
+For another use of the same imagery, see [fine-tuning Prithvi for soil moisture](/geoai/soil-moisture/fine-tuning/). To assess confidence in each filled pixel, see [uncertainty in cloud reconstruction](/geoai/foundation-models/cloud-uncertainty/).
 
 ## 7. Limits
 - **The idea came from results on the same 30 test stations.** The three tests were fixed before the new scores, but the gain should be confirmed on other places.

@@ -59,10 +59,12 @@ expected number of landslide pixels). Compare both with the reference area.
 
 ## Step 3: Flag pixels near the threshold
 
-Pixels with a probability close to the threshold are the ones the model is least sure about. Flag every pixel within
-± w of the threshold and measure what share of all errors falls inside the flag:
+For pixels close to the [decision threshold](/geoai/model-study/landslide-threshold/), a small change in
+probability could flip the predicted class. Flag pixels within a distance `w` of that threshold and measure
+what share of all errors falls inside the flagged area.
 
 ```python
+THR = 0.325  # selected on the validation set
 err = ((prob >= THR) != (mask == 1)) & valid
 for w in np.arange(0.02, 0.30, 0.02):
     flagged = (np.abs(prob - THR) < w) & valid
@@ -89,16 +91,32 @@ for w in np.arange(0.02, 0.30, 0.02):
   background probability summed over 16,384 pixels adds up.
 - **(c)** Flagging the **4.9%** of pixels closest to the threshold captures **62%** of all pixel errors.
 
+## How much of the map should you review?
+
+Suppose you can check up to **5% of the pixels**. Which row captures the most errors within that budget?
+
+| Distance from 0.325 | Pixels flagged | Share of all errors flagged |
+|---|---|---|
+| Under 0.10 | 1.2% | 29.0% |
+| Under 0.20 | 3.1% | 52.4% |
+| Under 0.24 | 4.9% | 61.8% |
+| Under 0.26 | 7.1% | 67.2% |
+
+Choose **0.24**. That flags pixels with probabilities between 0.085 and 0.565. For every 100 errors
+on the map, about 62 are inside the flagged area and 38 are outside. To find the fraction of flagged
+pixels that are wrong, divide the flagged error count by the number of flagged pixels.
+
+These figures describe the test tiles. For a new map, choose the width on validation data, then check
+how well it works on independent tiles.
+
 ## Interpreting the result
 
-- **The probabilities are informative but not literal.** A pixel at the tuned threshold (0.325) is landslide only about
-  a quarter of the time. Read the map as a ranking, not as calibrated odds.
-- **The flag works.** Reviewing 5% of pixels to catch most errors is a strong ratio. For an operational map, show the
-  flagged band as "uncertain".
-- **Use thresholded area, not summed probabilities, for area estimates** on tiles that may have no landslide, or the
-  background will inflate the totals.
-- **Calibration can be fixed without changing the map.** Temperature scaling (one parameter fitted on validation)
-  would move the curve onto the diagonal while keeping the ranking, and therefore every threshold-based map, the same.
+- **Check the bin around the threshold.** Among 68,376 pixels with probabilities from 0.3 to 0.4,
+  the mean prediction was 34.7% and the observed landslide share was 24.6%.
+- **Check empty tiles.** Compare the area above the threshold with the sum of probabilities. Small
+  background probabilities can inflate the total across an entire tile.
+- **Test recalibration.** Temperature scaling can improve calibration while preserving the ranking of
+  binary predictions. It changes the probabilities, so recheck the decision threshold on validation data.
 
 ## Try it yourself
 

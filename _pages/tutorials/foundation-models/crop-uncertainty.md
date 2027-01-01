@@ -20,6 +20,19 @@ compute: "No new training; seed predictions: 1 GPU; notebook: CPU"
 | **Compute** | No new training; seed predictions: 1 GPU; notebook: CPU |
 | **Level** | Advanced |
 
+## When can you trust a crop prediction?
+
+Imagine a crop map with 100 pixels marked as maize, each with 80% confidence. If the model is well calibrated for this group, about 80 should actually be maize. To check calibration across a map, group pixels by how confident the model is in its top prediction. Compare each group’s mean confidence with its accuracy and average the absolute gaps, weighting each group by its size. This gives the **expected calibration error** (ECE).
+
+On 771 test images, the Prithvi-300M ensemble produced these results.
+
+| Share of training chips labelled | Calibration error | Pixels classified incorrectly |
+|---|---:|---:|
+| 5% | 7.31% | 36.78% |
+| 100% | 1.51% | 30.03% |
+
+**How can calibration error be 1.51% when almost a third of the pixels are wrong?** A model can correctly estimate how often it will make mistakes. Calibration measures how closely its confidence matches its success rate. A map user still needs to know where the errors occur.
+
 ## The question and the set-up
 
 **Question.** The crop comparison scored every model by its mean IoU over 13 land-cover and crop classes. Here we ask

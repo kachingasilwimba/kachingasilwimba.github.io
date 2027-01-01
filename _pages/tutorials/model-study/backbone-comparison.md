@@ -18,7 +18,7 @@ compute: "8 training runs (one per backbone and task, 70–110 min each); the co
 
 | **Question** | Does a bigger encoder, or date/location pre-training (-TL), give better landslide or crop maps? |
 | **Data** | The test sets of Tutorials 1 and 2 (800 landslide tiles, 771 crop chips) |
-| **Notebooks** | [`landslide/model_comparison/landslide_model_comparison.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/landslide/model_comparison/landslide_model_comparison.ipynb), [`multicrop/model_comparison/multicrop_model_comparison.ipynb`](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/multicrop/model_comparison/multicrop_model_comparison.ipynb) |
+| **Notebooks** | [Landslide comparison](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/landslide/model_comparison/landslide_model_comparison.ipynb), [crop comparison](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/multicrop/model_comparison/multicrop_model_comparison.ipynb), [Prithvi capabilities, figure K8](https://github.com/kachingasilwimba/prithvi-eo2-model-study/blob/main/capabilities_step_by_step/prithvi_capabilities_step_by_step.ipynb) |
 | **Compute** | 8 training runs (one per backbone and task, 70–110 min each); the comparison notebooks run on CPU in minutes |
 | **Level** | Intermediate |
 
@@ -27,6 +27,7 @@ compute: "8 training runs (one per backbone and task, 70–110 min each); the co
 - How to set up a controlled comparison where **only** the encoder changes.
 - Why a **paired** bootstrap is far more sensitive than comparing two confidence intervals.
 - How to weigh accuracy against training time, memory and inference speed.
+- How to measure what fine-tuning adds to a pretrained encoder.
 
 ## Background
 
@@ -94,6 +95,26 @@ If the 95% interval of the difference excludes zero, the gap is larger than test
   [Tutorial 4](/geoai/model-study/landslide-seed-variance/) shows that retraining with another seed moves IoU by about 0.02,
   and the ranking disappears.
 - Validation is a poor guide: the best validation IoU ranks the models differently from the test set.
+
+## When does fine-tuning help?
+
+Start both runs with Prithvi-300M and vary which weights can change. In the **frozen** run, the
+pretrained encoder produces the same features throughout training. Only the decoder and prediction head learn
+from the labels. In the **fine-tuned** run, the encoder learns too.
+
+| Task and test metric | Frozen | Fine-tuned | Gain from tuning (95% interval) |
+|---|---|---|---|
+| [Floods](/geoai/foundation-models/flood-mapping/), water IoU | 0.819 | 0.823 | +0.005 (−0.002 to +0.011) |
+| Landslides, landslide IoU | 0.400 | 0.419 | +0.019 (−0.004 to +0.044) |
+| Crops, mean IoU over 13 classes | 0.478 | 0.510 | +0.032 (+0.029 to +0.035) |
+
+Read across each row. The gains use unrounded scores. Flood scores average three training seeds, while
+the landslide and crop comparisons use seed 0.
+
+For crops, even the lower end of the interval shows a gain of 0.029. That exceeds the 0.020 gain from
+doubling the size of the fine-tuned encoder. For floods and landslides, the intervals include zero.
+If you have limited compute for either task, try a frozen encoder first and check the gain from tuning
+on your own validation set.
 
 ## Interpreting the result
 

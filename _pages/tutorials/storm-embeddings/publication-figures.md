@@ -19,6 +19,7 @@ compute: "1 GPU, a few minutes"
 | **Question** | How do the project's results fit into a small set of figures, and where does each one come from? |
 | **Data** | Single-date Michael chips (E1–E3, R1–R3, computed live); saved patch and parish tables of all three storms (E4, E5, R4) |
 | **Code** | [`scripts/make_pub_figures.py`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/scripts/make_pub_figures.py), [`notebooks/publication/publication_figures.ipynb`](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/notebooks/publication/publication_figures.ipynb) |
+| **Follow-up** | [Prithvi capabilities, sections 5.10 and 5.11](https://github.com/kachingasilwimba/Prithvi_Storm_Embeddings/blob/main/prithvi_eo_capabilities/Prithvi_storm_capabilities.ipynb) |
 | **Compute** | 1 GPU, a few minutes |
 | **Level** | Beginner |
 
@@ -78,6 +79,38 @@ hidden, it paints back the healthy pre-storm forest.
 | Michael | 0.08 [0.08–0.09] | 0.97 [0.94–0.99] |
 
 ![R4](/assets/portfolio/tutorials/storm-embeddings--figures-publication-R4-how-much-damage-prithvi-paints-back.webp){: loading="lazy"}
+
+## Can the reconstructed image support a change map?
+
+For Laura, R4 shows that Prithvi recovered 94% of the median loss with a partial view.
+The next question is whether it located that loss correctly. A follow-up hid entire chips and
+compared **embeddings** from three versions of the same scene. The score (AUC) is the probability
+that a patch with a drop in greenness above 0.1 NDVI ranks higher than one without such a drop.
+
+| Image used to compute change | Laura AUC |
+|---|---:|
+| Nearest clear date copied into the gap | 0.56 |
+| Prithvi reconstruction with several dates and overlapping windows | 0.86 |
+| Original clear image | 0.89 |
+
+The reconstructed image preserved much of the ranking. This experiment measured loss of
+greenness, which can also follow harvest. It cannot establish what caused the loss.
+
+## What can radar recover?
+
+When clouds hide every optical view after landfall, Sentinel-1 radar provides another measurement.
+Researchers trained Prithvi to use radar and wind data on other tiles from the same hurricane.
+They then compared the estimates with clear observations they had withheld.
+
+| Mean absolute NDVI error | Michael | Laura |
+|---|---:|---:|
+| Copy the pre-storm image | 0.089 | 0.063 |
+| Prithvi with radar and wind | 0.040 | 0.035 |
+| TerraMind images generated from radar | 0.098 | 0.079 |
+
+Two details matter. Prithvi detected only 61% of patches with strong loss for Michael and 58% for
+Laura, even with the lower average error. And the comparison used 30 m radar with TerraMind as
+released, although its training data used 10 m radar. A test at its native resolution could differ.
 
 ## Interpreting the figures
 

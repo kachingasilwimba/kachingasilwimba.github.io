@@ -128,9 +128,8 @@
 
     // Store filters in the URL. Leave unrelated query parameters and the initial deep link alone.
     function filter() {
-      const header = root.querySelector(".catalogue-header");
-      const top = header.getBoundingClientRect().bottom + window.scrollY;
-      const scrolled = window.scrollY > top;
+      const lessons = root.querySelector("#lessons");
+      const scrolled = lessons.getBoundingClientRect().bottom < 0;
       apply();
       const url = new URL(location.href);
       const values = {
@@ -141,9 +140,9 @@
         if (value) url.searchParams.set(key, value);
         else url.searchParams.delete(key);
       }
-      url.hash = "";
+      if (url.hash !== "#lessons") url.hash = "";
       history.replaceState(null, "", url);
-      if (scrolled) window.scrollTo({top, behavior:"instant"});
+      if (scrolled) lessons.scrollIntoView({behavior:"instant"});
     }
     let timer;
     q.addEventListener("input", () => {

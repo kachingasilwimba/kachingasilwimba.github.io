@@ -11,7 +11,7 @@ series:
   foundation-models:
     title: Prithvi vs other foundation models
     short: Model comparison
-    description: Train Prithvi-EO-2.0 against TerraMind, DOFA, Satlas and SSL4EO with the same recipe. See where Prithvi leads, where it ties, where a U-Net trained from scratch does just as well, how far each model’s uncertainty can be trusted, and what OlmoEarth, tuning and extra dates change. Then fill everyday clouds.
+    description: Compare Prithvi with TerraMind, DOFA, Satlas, SSL4EO and OlmoEarth. Test how labels and training choices affect map accuracy, prediction uncertainty and cloud gap filling.
   soil-moisture:
     title: Soil moisture from space
     short: Soil moisture

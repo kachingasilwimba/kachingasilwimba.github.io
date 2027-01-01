@@ -115,7 +115,7 @@
       <a href="{{ '/' | relative_url }}#work"{% if page.layout == 'study' %} aria-current="location"{% endif %}>Work</a>
       <a href="{{ '/publications/' | relative_url }}"{% if page.url == '/publications/' %} aria-current="page"{% endif %}>Publications</a>
       <a href="{{ '/terratorch-learning-lab/' | relative_url }}">Lab</a>
-      <a href="{{ '/geoai/' | relative_url }}"{% if page.url == '/geoai/' %} aria-current="page"{% elsif page.layout == 'tutorial' %} aria-current="location"{% endif %}>GeoAI Projects</a>
+      <a href="{{ '/geoai/' | relative_url }}#lessons"{% if page.url == '/geoai/' %} aria-current="page"{% elsif page.layout == 'tutorial' %} aria-current="location"{% endif %}>GeoAI Projects</a>
       <a href="{{ '/cv/' | relative_url }}"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>Résumé</a>
       <a href="{{ '/contact/' | relative_url }}" class="outline"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact <svg aria-hidden="true"><use href="#up"/></svg></a>
     </nav>

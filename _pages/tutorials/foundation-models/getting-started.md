@@ -1,12 +1,12 @@
 ---
 layout: tutorial
-title: "Getting started"
+title: "Comparing Earth observation foundation models"
 permalink: /geoai/foundation-models/getting-started/
 description: "How the comparison is set up: which foundation models, what is held fixed, how the statistics work and where the code and results live."
 track: foundation-models
 number: 0
 source: https://github.com/kachingasilwimba/prithvi-vs-eo-foundation-models/blob/main/README.md
-image: /assets/portfolio/tutorials/foundation-models--getting-started.webp
+image: /assets/portfolio/tutorials/foundation-models--five-tasks-01.webp
 minutes: 7
 level: "Beginner"
 compute: ""
@@ -18,17 +18,29 @@ compute: ""
 | **Repository** | [prithvi-vs-eo-foundation-models](https://github.com/kachingasilwimba/prithvi-vs-eo-foundation-models) |
 | **Level** | Beginner |
 
-## What this project asks
+## How to read a model comparison
 
-The repository started with flood mapping (below) and now covers five tasks: floods, landslides, crop types, hurricane
-damage from embeddings, and cloud reconstruction. The full write-up is `Prithvi_vs_EO_Foundation_Models_Report.pdf`.
+Suppose you have enough computing time to train one model. Should you choose the same one for mapping floodwater and identifying crops? Start by checking how the models perform on each task and how much their scores vary.
 
-**Start here:** [`prithvi_eo_capabilities/`](https://github.com/kachingasilwimba/prithvi-vs-eo-foundation-models/tree/main/prithvi_eo_capabilities/) brings every study together in one notebook,
-`Prithvi_EO_capabilities.ipynb`: methods, analysis and interpretation of what Prithvi-EO-2.0 can and cannot do, with 21
-publication figures and 5 image plates (PNG 600 dpi and PDF, in `prithvi_eo_capabilities/figures/`). It runs from a plain clone in a
-few minutes, without a GPU or satellite data.
+Prithvi-300M, TerraMind-L and DOFA-L have roughly 300 million encoder parameters each. In three mapping experiments we fine-tuned them on the same training examples. For the other two tasks we kept the encoders frozen and tested how well their features captured change or helped reconstruct missing pixels.
 
-## How the comparison is kept fair
+![Five tasks compared with Prithvi-300M](/assets/portfolio/tutorials/foundation-models--five-tasks-01.webp){: loading="lazy"}
+
+The blue line marks the reference model, Prithvi-300M for mapping and its 300M-TL variant for the frozen tests. Points to the right favour the other model. The horizontal lines show 95% intervals. If a line crosses zero, the comparison leaves room for either model to be better. Each panel has its own scale.
+
+| Task | What the comparison shows |
+|---|---|
+| [Flood mapping](/geoai/foundation-models/flood-mapping/) | Prithvi scored 0.823 for water overlap. A U-Net trained from scratch scored 0.828, a close result worth checking before paying for a larger model. |
+| [Landslide mapping](/geoai/foundation-models/landslide-mapping/) | TerraMind-L scored 0.438 against 0.408 for Prithvi. The interval for the difference crossed zero. |
+| [Crop mapping](/geoai/foundation-models/crop-mapping/) | Prithvi scored 0.508 across 13 classes, ahead of TerraMind-L at 0.502 and DOFA-L at 0.491. The lead grew with fewer labels. |
+| [Hurricane damage](/geoai/foundation-models/storm-embeddings-geospatial/) | Changes in Prithvi’s embeddings separated damaged and undamaged forest more clearly than changes in the two other encoders. |
+| [Cloud reconstruction](/geoai/foundation-models/cloud-reconstruction/) | Using the same reconstruction network, Prithvi’s features gave the smallest error of the three on partly hidden images. |
+
+**Try comparing panels b and c.** TerraMind’s lead on landslides is larger than Prithvi’s lead on crops. Which difference is more reliable? The crop result has a tighter interval that stays on one side of zero. The size of a difference alone cannot tell you how certain it is.
+
+For a closer look at how the choice of experiment changes a conclusion, see [tuning each model separately](/geoai/foundation-models/recipe-tuning/) and [testing cloud filling against a local U-Net](/geoai/foundation-models/everyday-cloud-filling/).
+
+## How the flood comparison is kept fair
 
 * **Same everything but the encoder.** Data, official splits, 224 px random crops with flips/turns, UperNet decoder,
   AdamW (weight decay 0.1), StepLR, 100 epochs, batch 16, bf16, best checkpoint on validation mIoU, tiled inference

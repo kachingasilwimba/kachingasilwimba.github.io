@@ -20,11 +20,19 @@ compute: "Training: GPU; notebook: CPU"
 | **Compute** | Training: GPU; notebook: CPU |
 | **Level** | Advanced |
 
+## What you will learn
+
+- Test a reconstruction by hiding pixels whose true values you know.
+- Distinguish a model that fills missing pixels from one that supplies features to a second network.
+- Check how a change in the amount of visible ground affects the choice of method.
+
 ## The question and the set-up
 
-**Question.** Clouds hide the ground on most days. Can the three foundation models fill the gaps better than an ordinary network that sees the same images?
+Imagine you have two clear satellite images of a field from earlier this season. Today a cloud covers most of the field. Would you get a better estimate by copying the last image, training a network on local data, or using Prithvi as it is?
 
-The earlier cloud study in this repository compared the models with each other after hurricanes. It had no ordinary network as a yardstick, and its trained parts saw only the models' compressed features, not the pixels. This study closes both gaps, with everyday clouds in New York State.
+Start with a **clear** image from the Harmonized Landsat Sentinel-2 (HLS) archive. Lay a cloud shape from another day over it. This gives you the one thing a real cloudy image cannot provide, a reference observation of the ground on that same day.
+
+The [earlier reconstruction study](/geoai/foundation-models/cloud-reconstruction/) compared the features that different models extracted after hurricanes. Here we train a U-Net directly on pixels from New York State. This gives us a baseline for testing whether a foundation model adds information.
 
 **Main findings**
 1. **Prithvi's own decoder is the best way to fill a partly cloudy image.** Without any training here, it has an error of 131 under small and 138 under large clouds. The plain network trained on local images has 157 and 160.
@@ -36,7 +44,7 @@ The earlier cloud study in this repository compared the models with each other a
 **In practice:** use Prithvi's decoder when part of the ground is visible, and a small trained network when nothing is.
 
 ## 1. Methods
-**Images.** HLS, 30 m, six bands, 224 x 224 pixels (6.7 km) around 121 weather stations, April to October 2017-2024. Every image has two earlier clear images of the same year, at most 60 days back.
+**Images.** Harmonized Landsat Sentinel-2 (HLS), 30 m, six bands, 224 x 224 pixels (6.7 km) around 121 weather stations, April to October 2017-2024. Every image has two earlier clear images of the same year, at most 60 days back.
 
 **Hiding.** We take clear images and hide parts of them, so the truth is known. The shapes are real clouds from other days, in patches of 16 pixels: *small* hides 10-40 % of the image, *large* 60-90 %, *full* everything.
 
@@ -74,6 +82,8 @@ The earlier cloud study in this repository compared the models with each other a
 | Plain network + TerraMind | 156.8 | 159.1 | 169.0 |
 | Plain network + OlmoEarth | 156.9 | 159.4 | 169.2 |
 
+**Read the last two columns together.** Under large clouds, Prithvi reduces error by 21.4 units compared with U-Net (159.5 − 138.1). Hide the last visible patches and the result reverses. U-Net now leads by 69.4 units.
+
 **Interpretation**
 - **The visible part is worth a lot.** Simply shifting the colours of the last image to match it cuts the error of a copy from 230 to 177 under large clouds.
 - **Prithvi's decoder uses the visible part best.** A likely reason is its pretraining, which was exactly this task on images from all over the world. Haze and light differ between dates, and the visible patches show by how much. This explanation was not tested.
@@ -101,6 +111,8 @@ The earlier cloud study in this repository compared the models with each other a
 - **Data beat features:** one more earlier image lowers the error by about 6 %.
 
 ## 4. What the filled ground looks like
+
+Cover the rightmost column in the figure and look at the May scene. Which hillside turned green since the previous clear observation? Uncover the reference and check your answer.
 
 ![4. What the filled ground looks like](/assets/portfolio/tutorials/foundation-models--everyday-cloud-filling-03.webp){: loading="lazy"}
 
@@ -135,6 +147,8 @@ Change of the soil moisture error (m³/m³), exploratory:
 - **With everything hidden, the plain network's fill still beats having no image** (0.067 against 0.079). It cannot know that day's weather, so this gain must come from the earlier images and the date.
 - **Only changes are scored here,** not the average wetness of a new station.
 
+This test assumes the station’s mean is known. The [soil moisture comparison](/geoai/soil-moisture/model-comparison/) shows why estimating that mean at a new location is a different problem.
+
 ## 6. Check: lakes that the satellite product missed
 Water is left out of the score, using the water flag of HLS. On some dates the flag misses a lake, for example because of sun glint. We dropped the 151 test images with at least 1 % of missed water and repeated the main tests.
 
@@ -151,7 +165,9 @@ Water is left out of the score, using the water flag of HLS. On some dates the f
 ## 7. Conclusions
 - Prithvi's strength in cloud filling lies in its complete, pretrained encoder and decoder, not in its frozen features.
 - TerraMind and OlmoEarth features, used frozen, are not worth their cost for this task.
-- No single method wins everywhere. A natural next step is to give the plain network the decoder's fill as an extra input, or to train the decoder lightly on fully hidden dates.
+- The best method depends on how much ground you can see. The [next experiment](/geoai/foundation-models/combined-cloud-filling/) tests what happens when U-Net gets Prithvi’s reconstruction as a first guess.
+
+**Try it yourself.** A forecast needs an image every week. Which method would you choose for a fully hidden week? What happens if the fields changed rapidly since the last clear observation? Compare your reasoning with the [test of sudden landscape change](/geoai/foundation-models/cloud-reconstruction/).
 
 ## 8. Limits
 - **Simulated clouds.** Real clouds also cast shadows and leave haze at their edges, which hidden clear images do not show.

@@ -57,7 +57,13 @@
       terrain: [metric.id === "slope-r2" ? "slope" : "relief"]
     };
     const key = examples[task.id][metric.category === "uncertainty" ? 1 : 0];
-    root.querySelectorAll("[data-scene]").forEach(el => el.hidden = el.dataset.scene !== key);
+    root.querySelectorAll("[data-scene]").forEach(el => {
+      el.hidden = el.dataset.scene !== key;
+      if (el.hidden) return;
+      // Cropped images sit outside their clipped window until they load, so
+      // the browser never sees them as on screen. Load the open scene directly.
+      el.querySelectorAll("img").forEach(img => img.loading = "eager");
+    });
   }
 
   function render() {

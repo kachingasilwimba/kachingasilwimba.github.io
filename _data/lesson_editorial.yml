@@ -231,7 +231,7 @@
   title: Comparing Earth observation foundation models
   minutes: 9
   summary: >-
-    Compare Prithvi with TerraMind and DOFA on five tasks. Learn how to tell whether a score difference is reliable and when a simpler model can do just as well.
+    Compare Prithvi, TerraMind, DOFA and OlmoEarth. See which models were tested on each task and how to tell whether a difference in scores is reliable.
 /geoai/foundation-models/crop-uncertainty/:
   title: How sure is Prithvi about a crop map?
   summary: >-

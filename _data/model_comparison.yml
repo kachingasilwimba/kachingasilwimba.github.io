@@ -6,6 +6,103 @@
 # Cloud scores and costs use prithvi600_storm_cloud plus the matching
 # Prithvi-300M-TL results from olmoearth_vs_prithvi300tl (same test masks).
 # Moisture uses model-comparison sections 3 and 10. Terrain uses elevation/scores.
+- id: landslides
+  title: Landslide mapping
+  dataset: Landslide4Sense · 800 test tiles
+  description: Landslides cover 1.9% of the test pixels. Mapping scores average three runs at a probability threshold of 0.5, while uncertainty uses their combined predictions.
+  metrics:
+  - id: iou
+    label: Landslide IoU
+    category: performance
+    unit: ''
+    decimals: 3
+    direction: higher
+    meaning: Landslide IoU divides correctly mapped landslide area by the area marked as landslide in either map.
+    finding: TerraMind-L and OlmoEarth-L were within 0.004 of each other with all labels. This comparison uses the same training schedule for each model.
+    lesson: /geoai/foundation-models/olmoearth-landslides/
+    scores:
+      Prithvi-600M-TL: 0.391
+      Prithvi-300M: 0.408
+      TerraMind-L: 0.438
+      OlmoEarth-L: 0.434
+      DOFA-L: 0.364
+  - id: iou-5
+    label: IoU · 5% labels
+    category: performance
+    unit: ''
+    decimals: 3
+    direction: higher
+    meaning: Overlap between predicted and mapped landslides after training on 5% of the labelled tiles.
+    finding: TerraMind-L had the highest mean score. OlmoEarth-L came close, with more variation across its three runs.
+    lesson: /geoai/foundation-models/olmoearth-landslides/
+    scores:
+      Prithvi-600M-TL: 0.285
+      Prithvi-300M: 0.312
+      TerraMind-L: 0.346
+      OlmoEarth-L: 0.333
+      DOFA-L: 0.224
+  - id: ece
+    label: Calibration error
+    category: uncertainty
+    unit: ''
+    decimals: 4
+    direction: lower
+    meaning: Expected calibration error (ECE) compares predicted landslide probabilities with observed frequencies in 15 groups.
+    finding: Prithvi-300M had the lowest error here. All four ensembles assigned too much risk to pixels where landslides were extremely rare.
+    lesson: /geoai/foundation-models/landslide-uncertainty/
+    scores:
+      Prithvi-600M-TL: 0.0622
+      Prithvi-300M: 0.0616
+      TerraMind-L: 0.0646
+      DOFA-L: 0.0653
+    note: The uncertainty study did not evaluate OlmoEarth-L.
+  - id: auroc
+    label: Error detection
+    category: uncertainty
+    unit: ''
+    decimals: 4
+    direction: higher
+    meaning: AUROC measures how often the ensemble assigns more uncertainty to a wrong pixel than to a correct one.
+    finding: TerraMind-L and Prithvi-600M-TL scored near 0.98. Uncertainty highlighted errors around landslide edges but often missed entire small landslides.
+    lesson: /geoai/foundation-models/landslide-uncertainty/
+    scores:
+      Prithvi-600M-TL: 0.9781
+      Prithvi-300M: 0.9446
+      TerraMind-L: 0.9786
+      DOFA-L: 0.9688
+    note: The uncertainty study did not evaluate OlmoEarth-L.
+  - id: epoch-time
+    label: Time per epoch
+    category: compute
+    unit: s
+    decimals: 2
+    direction: lower
+    meaning: Seconds for one pass through the full training set on an 80 GB A100 GPU.
+    finding: DOFA-L and TerraMind-L each took under 47 seconds per epoch. OlmoEarth-L took about twice as long.
+    lesson: /geoai/foundation-models/olmoearth-landslides/
+    scores:
+      Prithvi-600M-TL: 103.72
+      Prithvi-300M: 71.83
+      TerraMind-L: 46.16
+      OlmoEarth-L: 92.28
+      DOFA-L: 44.15
+    note: One run per model. Other jobs shared the machines, so timings are approximate.
+  - id: memory
+    label: Peak GPU memory
+    category: compute
+    unit: GB
+    decimals: 2
+    direction: lower
+    meaning: Peak GPU memory used in one training run with all labels on an 80 GB A100.
+    finding: OlmoEarth-L and Prithvi-600M-TL each used about 19 GB. The other models stayed close to 10 GB.
+    lesson: /geoai/foundation-models/olmoearth-landslides/
+    scores:
+      Prithvi-600M-TL: 19.22
+      Prithvi-300M: 9.47
+      TerraMind-L: 10.08
+      OlmoEarth-L: 19.01
+      DOFA-L: 10.05
+
 - id: crops
   title: Crop mapping
   dataset: HLS · 771 test images
@@ -193,103 +290,6 @@
       TerraMind-L: 10.09
       DOFA-L: 10.03
       U-Net: 1.17
-
-- id: landslides
-  title: Landslide mapping
-  dataset: Landslide4Sense · 800 test tiles
-  description: Landslides cover 1.9% of the test pixels. Mapping scores average three runs at a probability threshold of 0.5, while uncertainty uses their combined predictions.
-  metrics:
-  - id: iou
-    label: Landslide IoU
-    category: performance
-    unit: ''
-    decimals: 3
-    direction: higher
-    meaning: Landslide IoU divides correctly mapped landslide area by the area marked as landslide in either map.
-    finding: TerraMind-L and OlmoEarth-L were within 0.004 of each other with all labels. This comparison uses the same training schedule for each model.
-    lesson: /geoai/foundation-models/olmoearth-landslides/
-    scores:
-      Prithvi-600M-TL: 0.391
-      Prithvi-300M: 0.408
-      TerraMind-L: 0.438
-      OlmoEarth-L: 0.434
-      DOFA-L: 0.364
-  - id: iou-5
-    label: IoU · 5% labels
-    category: performance
-    unit: ''
-    decimals: 3
-    direction: higher
-    meaning: Overlap between predicted and mapped landslides after training on 5% of the labelled tiles.
-    finding: TerraMind-L had the highest mean score. OlmoEarth-L came close, with more variation across its three runs.
-    lesson: /geoai/foundation-models/olmoearth-landslides/
-    scores:
-      Prithvi-600M-TL: 0.285
-      Prithvi-300M: 0.312
-      TerraMind-L: 0.346
-      OlmoEarth-L: 0.333
-      DOFA-L: 0.224
-  - id: ece
-    label: Calibration error
-    category: uncertainty
-    unit: ''
-    decimals: 4
-    direction: lower
-    meaning: Expected calibration error (ECE) compares predicted landslide probabilities with observed frequencies in 15 groups.
-    finding: Prithvi-300M had the lowest error here. All four ensembles assigned too much risk to pixels where landslides were extremely rare.
-    lesson: /geoai/foundation-models/landslide-uncertainty/
-    scores:
-      Prithvi-600M-TL: 0.0622
-      Prithvi-300M: 0.0616
-      TerraMind-L: 0.0646
-      DOFA-L: 0.0653
-    note: The uncertainty study did not evaluate OlmoEarth-L.
-  - id: auroc
-    label: Error detection
-    category: uncertainty
-    unit: ''
-    decimals: 4
-    direction: higher
-    meaning: AUROC measures how often the ensemble assigns more uncertainty to a wrong pixel than to a correct one.
-    finding: TerraMind-L and Prithvi-600M-TL scored near 0.98. Uncertainty highlighted errors around landslide edges but often missed entire small landslides.
-    lesson: /geoai/foundation-models/landslide-uncertainty/
-    scores:
-      Prithvi-600M-TL: 0.9781
-      Prithvi-300M: 0.9446
-      TerraMind-L: 0.9786
-      DOFA-L: 0.9688
-    note: The uncertainty study did not evaluate OlmoEarth-L.
-  - id: epoch-time
-    label: Time per epoch
-    category: compute
-    unit: s
-    decimals: 2
-    direction: lower
-    meaning: Seconds for one pass through the full training set on an 80 GB A100 GPU.
-    finding: DOFA-L and TerraMind-L each took under 47 seconds per epoch. OlmoEarth-L took about twice as long.
-    lesson: /geoai/foundation-models/olmoearth-landslides/
-    scores:
-      Prithvi-600M-TL: 103.72
-      Prithvi-300M: 71.83
-      TerraMind-L: 46.16
-      OlmoEarth-L: 92.28
-      DOFA-L: 44.15
-    note: One run per model. Other jobs shared the machines, so timings are approximate.
-  - id: memory
-    label: Peak GPU memory
-    category: compute
-    unit: GB
-    decimals: 2
-    direction: lower
-    meaning: Peak GPU memory used in one training run with all labels on an 80 GB A100.
-    finding: OlmoEarth-L and Prithvi-600M-TL each used about 19 GB. The other models stayed close to 10 GB.
-    lesson: /geoai/foundation-models/olmoearth-landslides/
-    scores:
-      Prithvi-600M-TL: 19.22
-      Prithvi-300M: 9.47
-      TerraMind-L: 10.08
-      OlmoEarth-L: 19.01
-      DOFA-L: 10.05
 
 - id: clouds
   title: Cloud gap filling

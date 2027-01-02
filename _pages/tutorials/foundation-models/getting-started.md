@@ -22,7 +22,9 @@ compute: ""
 
 Suppose you have enough computing time to train one model. Should you choose the same one for mapping floodwater and identifying crops? Start by checking how the models perform on each task and how much their scores vary. [Compare the results by task](/research/model-comparison/) to explore accuracy, uncertainty and GPU use.
 
-Prithvi-300M, TerraMind-L and DOFA-L have roughly 300 million encoder parameters each. In three mapping experiments we fine-tuned them on the same training examples. For the other two tasks we kept the encoders frozen and tested how well their features captured change or helped reconstruct missing pixels.
+The original comparison used Prithvi-300M, TerraMind-L and DOFA-L. These encoders have roughly 300 million encoder parameters each. In three mapping experiments we fine-tuned them on the same training examples. For the other two tasks we kept the encoders frozen and tested how well their features captured change or helped reconstruct missing pixels.
+
+Later experiments added **OlmoEarth-L** for [landslide mapping](/geoai/foundation-models/olmoearth-landslides/) and for [forest damage and cloud reconstruction](/geoai/foundation-models/olmoearth-hurricanes-clouds/). The figure below shows the original comparison. The [updated results table](/research/#foundation-models) includes OlmoEarth-L wherever it was tested.
 
 ![Five tasks compared with Prithvi-300M](/assets/portfolio/tutorials/foundation-models--five-tasks-01.webp){: loading="lazy"}
 
@@ -31,10 +33,10 @@ The blue line marks the reference model, Prithvi-300M for mapping and its 300M-T
 | Task | What the comparison shows |
 |---|---|
 | [Flood mapping](/geoai/foundation-models/flood-mapping/) | Prithvi scored 0.823 for water overlap. A U-Net trained from scratch scored 0.828, a close result worth checking before paying for a larger model. |
-| [Landslide mapping](/geoai/foundation-models/landslide-mapping/) | TerraMind-L scored 0.438 against 0.408 for Prithvi. The interval for the difference crossed zero. |
+| [Landslide mapping](/geoai/foundation-models/landslide-mapping/) | TerraMind-L scored 0.438 and Prithvi scored 0.408. The interval for that difference crossed zero. OlmoEarth-L scored 0.434 in the follow-up study. |
 | [Crop mapping](/geoai/foundation-models/crop-mapping/) | Prithvi scored 0.508 across 13 classes, ahead of TerraMind-L at 0.502 and DOFA-L at 0.491. The lead grew with fewer labels. |
 | [Hurricane damage](/geoai/foundation-models/storm-embeddings-geospatial/) | Changes in Prithvi’s embeddings separated damaged and undamaged forest more clearly than changes in the two other encoders. |
-| [Cloud reconstruction](/geoai/foundation-models/cloud-reconstruction/) | Using the same reconstruction network, Prithvi’s features gave the smallest error of the three on partly hidden images. |
+| [Cloud reconstruction](/geoai/foundation-models/cloud-reconstruction/) | Prithvi-300M-TL had the lowest error in the original comparison. OlmoEarth-L reduced RMSE from 223.56 to 219.54 on the same partly hidden images. |
 
 **Try comparing panels b and c.** TerraMind’s lead on landslides is larger than Prithvi’s lead on crops. Which difference is more reliable? The crop result has a tighter interval that stays on one side of zero. The size of a difference alone cannot tell you how certain it is.
 

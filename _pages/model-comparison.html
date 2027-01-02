@@ -4,7 +4,8 @@ layout: portfolio
 permalink: /research/model-comparison/
 comparison: true
 description: Compare Prithvi, TerraMind, DOFA and OlmoEarth on six Earth observation tasks. Explore model scores, uncertainty, training costs and satellite imagery from each study.
-image: /assets/portfolio/tutorials/foundation-models--five-tasks-01.webp
+image: /assets/portfolio/tutorials/foundation-models--prithvi-600m-hurricanes-clouds-07.webp
+image_alt: Original satellite scenes and cloud reconstructions by Prithvi, OlmoEarth, TerraMind and DOFA.
 ---
 {% assign tasks = site.data.model_comparison %}
 <div class="wrap benchmark" data-comparison-dashboard>
@@ -54,6 +55,9 @@ image: /assets/portfolio/tutorials/foundation-models--five-tasks-01.webp
           <table class="bench-chart">
             <caption class="bench-sr"></caption>
             <tbody></tbody>
+            <tfoot hidden>
+              <tr><th scope="row">OlmoEarth-L</th><td colspan="2">Not evaluated</td></tr>
+            </tfoot>
           </table>
           <div class="bench-finding">
             <h2>What the results show</h2>
@@ -63,7 +67,7 @@ image: /assets/portfolio/tutorials/foundation-models--five-tasks-01.webp
         <a class="bench-lesson" id="bench-lesson" href="{{ tasks.first.metrics.first.lesson | relative_url }}">Read the lesson <svg aria-hidden="true"><use href="#icon-next"/></svg></a>
       </section>
       <section class="bench-scenes" aria-label="Study examples">
-        {% assign pairs = 'crop,uncertainty,flood,flood_uncertainty,landslide,landslide_uncertainty,cloud,cloud_uncertainty,slope,relief' | split: ',' %}
+        {% assign pairs = 'crop,uncertainty,flood,flood_uncertainty,landslide,landslide_uncertainty,cloud_olmoearth,cloud_uncertainty,slope,relief' | split: ',' %}
         {% for key in pairs %}
         {% assign scene = site.data.image_comparisons[key] %}
         <div data-scene="{{ key }}" hidden>
@@ -97,7 +101,7 @@ image: /assets/portfolio/tutorials/foundation-models--five-tasks-01.webp
         <h2 id="bench-dataset"></h2>
         <p id="bench-description"></p>
         <p id="bench-note"></p>
-        <p>Each chart includes only the models measured in that experiment. The images show individual examples. Scores summarize the full evaluation for the selected measure.</p>
+        <p>The images show individual examples. Scores summarize the full evaluation for the selected measure. Rankings and CSV downloads include only measured results.</p>
         <a href="{{ '/geoai/foundation-models/getting-started/' | relative_url }}">How the models were compared <svg aria-hidden="true"><use href="#icon-next"/></svg></a>
       </div>
       <div class="bench-export">
@@ -123,7 +127,9 @@ image: /assets/portfolio/tutorials/foundation-models--five-tasks-01.webp
       <details>
         <summary>{{ metric.label }} · {{ metric.direction }} is better</summary>
         <p>{{ metric.meaning }}</p>
-        <ul>{% for score in metric.scores %}<li>{{ score[0] }} — {{ score[1] }} {{ metric.unit }}</li>{% endfor %}</ul>
+        <ul>{% for score in metric.scores %}<li>{{ score[0] }} — {{ score[1] }} {{ metric.unit }}</li>{% endfor %}
+          {% unless metric.scores['OlmoEarth-L'] %}<li>OlmoEarth-L — Not evaluated</li>{% endunless %}
+        </ul>
         <p>{{ metric.finding }} {{ metric.note }}</p>
         <a href="{{ metric.lesson | relative_url }}">Read the lesson</a>
       </details>

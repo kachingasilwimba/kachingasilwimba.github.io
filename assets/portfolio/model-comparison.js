@@ -24,6 +24,8 @@
     find("#bench-unit").textContent = (gap ? "Gap" : "Score") + unit;
     find(".bench-chart caption").textContent = [task.title, metric.label, gap ? "Gap from best" : "Score", metric.unit].join(" ");
     const table = find(".bench-chart tbody");
+    // Keep missing measurements out of the ranking, gap calculation and export.
+    find(".bench-chart tfoot").hidden = "OlmoEarth-L" in metric.scores;
     table.replaceChildren();
     ordered.forEach(([model, score], index) => {
       const row = table.insertRow();
@@ -50,7 +52,7 @@
       crops: ["crop", "uncertainty"],
       floods: ["flood", "flood_uncertainty"],
       landslides: ["landslide", "landslide_uncertainty"],
-      clouds: ["cloud", "cloud_uncertainty"],
+      clouds: ["cloud_olmoearth", "cloud_uncertainty"],
       moisture: ["moisture"],
       terrain: [metric.id === "slope-r2" ? "slope" : "relief"]
     };

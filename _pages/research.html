@@ -72,27 +72,27 @@ description: "Power grid forecasting, satellite embeddings, Earth observation fo
       <div class="description">
         <p class="tag">GeoAI · Foundation models</p>
         <h2>Is Prithvi better than other Earth-observation foundation models?</h2>
-        <p>I trained NASA and IBM’s Prithvi-EO-2.0 and the two open models closest to it in size, TerraMind-L and DOFA-L, with the same recipe on five tasks: mapping floods, landslides and crops, detecting hurricane damage, and filling in ground hidden by clouds.</p>
-        <p>Prithvi was strongest on crops, hurricane damage and cloud filling, where its pretraining on the same Landsat and Sentinel-2 imagery pays off. On floods and landslides the models were close, and none was reliably ahead of Prithvi.</p>
-        <p>I then extended the comparison. Prithvi’s lead on crops grows when every model gets its own tuned recipe. A newer model, OlmoEarth-L, separates hurricane-damaged forest better than Prithvi-600M-TL in two of three storms. Prithvi’s features hold the most about terrain.</p>
+        <p>I compared NASA and IBM’s Prithvi-EO-2.0 with TerraMind-L and DOFA-L on five tasks. I then added OlmoEarth-L to the landslide, forest damage and cloud reconstruction experiments.</p>
+        <p>TerraMind-L and OlmoEarth-L scored 0.438 and 0.434 on landslide mapping. The difference was too small to establish a clear winner. OlmoEarth-L had the lowest reconstruction error of the four on partly hidden images.</p>
+        <p>Prithvi led on crop mapping, and its advantage grew when I tuned each model separately. In a separate test that accounted for seasonal change, OlmoEarth-L separated damaged forest better than Prithvi-600M-TL in two of three hurricanes. Prithvi’s features captured the most information about terrain.</p>
         <p>For everyday clouds in New York State I added an ordinary network as a yardstick. Frozen features from Prithvi, TerraMind or OlmoEarth barely improve it. Giving it the image that Prithvi’s own decoder fills in works best: the pixel error under large clouds falls from <strong>160 to 133</strong> (reflectance × 10,000).</p>
         <div class="links"><a class="link" href="{{ '/research/model-comparison/' | relative_url }}">Compare models <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/foundation-models/getting-started/' | relative_url }}">Read the series <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/foundation-models/storm-embeddings-geospatial/' | relative_url }}">Hurricane damage test <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/foundation-models/recipe-tuning/' | relative_url }}">Tuned recipes <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/foundation-models/prithvi-600m-hurricanes-clouds/' | relative_url }}">OlmoEarth and Prithvi-600M <svg aria-hidden="true"><use href="#icon-next"/></svg></a><a class="link" href="{{ '/geoai/foundation-models/combined-cloud-filling/' | relative_url }}">Filling everyday clouds <svg aria-hidden="true"><use href="#icon-next"/></svg></a></div>
       </div>
-      <figure class="scoreboard">
-        <p class="scoreboard-title">Same recipe, three encoders of about 300 M parameters</p>
-        <div class="table" tabindex="0" role="region" aria-label="Scores of Prithvi-EO-2.0, TerraMind-L and DOFA-L on five tasks">
-        <table>
-          <thead><tr><th scope="col">Task</th><th scope="col">Prithvi</th><th scope="col">TerraMind-L</th><th scope="col">DOFA-L</th></tr></thead>
+      <figure class="scoreboard model-scores">
+        <p class="scoreboard-title">Four foundation models across five tasks</p>
+        <div class="table">
+        <table aria-label="Prithvi, TerraMind-L, DOFA-L and OlmoEarth-L scores by task">
+          <thead><tr><th scope="col">Task</th><th scope="col">Prithvi</th><th scope="col">TerraMind-L</th><th scope="col">DOFA-L</th><th scope="col">OlmoEarth-L</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Floods <small>water IoU ↑</small></th><td class="best">0.823</td><td>0.820</td><td>0.810</td></tr>
-            <tr><th scope="row">Landslides <small>IoU ↑</small></th><td>0.408</td><td class="best">0.438</td><td>0.364</td></tr>
-            <tr><th scope="row">Crops <small>mIoU ↑</small></th><td class="best">0.508</td><td>0.502</td><td>0.491</td></tr>
-            <tr><th scope="row">Forest damage, Michael <small>AUC ↑</small></th><td class="best">0.94</td><td>0.85</td><td>0.72</td></tr>
-            <tr><th scope="row">Cloud filling <small>error ↓</small></th><td class="best">224</td><td>243</td><td>293</td></tr>
+            <tr><th scope="row">Landslides <small>IoU ↑</small></th><td>0.408</td><td class="best">0.438</td><td>0.364</td><td>0.434</td></tr>
+            <tr><th scope="row">Cloud filling <small>RMSE ↓</small></th><td>223.56</td><td>243.02</td><td>292.85</td><td class="best">219.54</td></tr>
+            <tr><th scope="row">Forest damage, Michael <small>AUC ↑</small></th><td class="best">0.938</td><td>0.851</td><td>0.717</td><td>0.933</td></tr>
+            <tr><th scope="row">Floods <small>Water IoU ↑</small></th><td class="best">0.823</td><td>0.820</td><td>0.810</td><td aria-label="Not evaluated">—</td></tr>
+            <tr><th scope="row">Crops <small>mIoU ↑</small></th><td class="best">0.508</td><td>0.502</td><td>0.491</td><td aria-label="Not evaluated">—</td></tr>
           </tbody>
         </table>
         </div>
-        <figcaption>Mapping tasks: all training data, mean of three seeds. Highlighted: best of the three. Forest damage is the storm-year change against the US Forest Service aerial survey; cloud filling is RMSE on partly hidden chips. Foundation models do not always add much: on floods a U-Net trained from scratch scores 0.828, and for hurricane damage plain NDVI loss is as strong as any encoder.</figcaption>
+        <figcaption>Green marks the best score in each row. A dash means the model was not evaluated. Mapping scores average three runs with all labels and use Prithvi-300M. The other tests use Prithvi-300M-TL. Cloud error covers partly hidden images. Forest damage compares unadjusted change in 2018 with the US Forest Service survey. <a href="{{ '/geoai/foundation-models/olmoearth-hurricanes-clouds/' | relative_url }}">See the OlmoEarth comparison</a>.</figcaption>
       </figure>
     </article>
   <article class="row" id="crop-mapper">

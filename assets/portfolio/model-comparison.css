@@ -103,8 +103,10 @@
 .bench-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .bench-chart tr + tr { border-top: 1px solid #e3e6e2; }
 .bench-chart th, .bench-chart td { padding: 13px 0; text-align: left; font-weight: 650; white-space: nowrap; }
-.bench-chart td:first-of-type { padding-inline: 26px; width: 100%; }
+.bench-chart tbody td:first-of-type { padding-inline: 26px; width: 100%; }
 .bench-chart td:last-child { text-align: right; font-weight: 750; }
+.bench-chart tfoot { border-top: 1px solid var(--rule); }
+.bench-chart tfoot :is(th, td) { color: var(--muted); font-weight: 600; }
 .bench-chart td span { display: block; background: #e5e9e6; border-radius: 2px; }
 .bench-chart td span::before {
   content: "";
@@ -149,7 +151,7 @@
 @media (max-width: 1020px) {
   .bench-tasks svg { display: none; }
   .bench-view button { padding-inline: 12px; }
-  .bench-chart td:first-of-type { padding-inline: 18px; }
+  .bench-chart tbody td:first-of-type { padding-inline: 18px; }
 }
 @media (max-width: 850px) {
   .bench-mobile { display: flex; align-items: center; gap: 1rem; border-block: 1px solid var(--rule); font-weight: 750; padding-block: 13px; margin-top: 24px; }
@@ -171,7 +173,7 @@
   #bench-metric { max-width: none; padding-inline: 6px; }
   .bench-view button { padding-inline: 10px; }
   .bench-chart th, .bench-chart td { font-size: .84rem; padding-block: 12px; }
-  .bench-chart td:first-of-type { padding-inline: 12px; }
+  .bench-chart tbody td:first-of-type { padding-inline: 12px; }
   .bench-chart td span::before { height: 10px; }
   .bench-legend { font-size: .74rem; }
   .bench-lesson { justify-content: center; width: 100%; }

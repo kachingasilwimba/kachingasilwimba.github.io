@@ -47,9 +47,9 @@ landslide:
   side: 212
   views:
     - { label: Prithvi-300M, x: 757 }
+    - { label: OlmoEarth-L, x: 522 }
     - { label: TerraMind-L, x: 992 }
     - { label: DOFA-L, x: 1226 }
-    - { label: OlmoEarth-L, x: 522 }
     - { label: Prithvi-600M-TL, x: 1460 }
     - { label: Reference, x: 287 }
     - { label: Sentinel-2, x: 52 }
@@ -306,3 +306,37 @@ slope:
     - { label: Reflectance, x: 1215 }
     - { label: HLS imagery, x: 36 }
   caption: Darker patches mark steeper slopes. Compare model predictions with slopes derived from Copernicus elevation data. Each square spans 480 m.
+
+cloud_olmoearth:
+  lessons:
+    - /geoai/foundation-models/prithvi-600m-hurricanes-clouds/
+  name: Cloud reconstruction after Hurricane Laura, 2020
+  src: foundation-models--prithvi-600m-hurricanes-clouds-07.webp
+  width: 1671
+  'y': 282
+  side: 220
+  views:
+    - { label: Prithvi-600M-TL, x: 738 }
+    - { label: OlmoEarth-L, x: 972 }
+    - { label: Original, x: 504 }
+    - { label: Masked input, x: 270 }
+    - { label: TerraMind-L, x: 1206 }
+    - { label: DOFA-L, x: 1440 }
+    - { label: Before Laura, x: 37 }
+  caption: White lines outline the hidden patches. Switch one side to Original to find the bright field that both Prithvi and OlmoEarth missed.
+
+cloud_olmoearth_300:
+  lessons:
+    - /geoai/foundation-models/olmoearth-hurricanes-clouds/
+  name: Cloud reconstruction after Hurricane Ida, 2021
+  src: foundation-models--olmoearth-hurricanes-clouds-04.webp
+  width: 1282
+  'y': 34
+  side: 234
+  views:
+    - { label: Prithvi-300M-TL, x: 787 }
+    - { label: OlmoEarth-L, x: 1037 }
+    - { label: Original, x: 537 }
+    - { label: Masked input, x: 287 }
+    - { label: Before Ida, x: 37 }
+  caption: Inside the white outlines, Prithvi spreads some bright spots too widely. OlmoEarth leaves some areas grey. Compare each reconstruction with the original image.

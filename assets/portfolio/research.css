@@ -355,3 +355,16 @@ td.best {
     padding: 9px 6px;
   }
 }
+
+/* On narrow screens put the task above the scores so all four models stay visible. */
+.model-scores { container-type: inline-size; }
+.model-scores .table { max-height: none; }
+.model-scores :is(th, td) { padding-inline: 5px; }
+@container (max-width: 436px) {
+  .model-scores tr { display: grid; grid-template-columns: .8fr 1.2fr .8fr 1.2fr; }
+  .model-scores :is(th, td) { text-align: center; padding: 7px 0; }
+  .model-scores thead th { font-size: clamp(10px, 3.35cqi, 12px); }
+  .model-scores thead th:first-child { position: absolute; clip-path: inset(50%); }
+  .model-scores tbody th { grid-column: 1/-1; text-align: left; padding: 12px 0 4px; border: none; }
+  .model-scores th small { display: inline; padding-left: 4px; }
+}
